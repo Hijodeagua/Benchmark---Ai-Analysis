@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "commit": "a6ea333",
+  "fingerprint": "a5a84769f3d05778d1c9b8596fd04668d7969aa22a22b62356a294ba54a0d216",
+  "source": "origin remote",
+  "make_all_exit_code": 0,
+  "minutes": 16.9,
+  "tests_in_clone": {
+    "passed": 37,
+    "failed": 0,
+    "skipped": 0
+  },
+  "outputs_compared": [
+    "reports/writeup.md",
+    "reports/explainer_notes.md",
+    "reports/results.json",
+    "reports/tables/writeup_numbers.csv",
+    "reports/figures/"
+  ],
+  "outputs_that_differ": [],
+  "other_tracked_files_changed": [],
+  "python": "3.13.18",
+  "ran_at_utc": "2026-12-11T17:24:39Z"
+}
