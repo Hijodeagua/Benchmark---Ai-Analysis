@@ -1,0 +1,4 @@
+benchmark,rows,mean_score,Best score (across scorers),stderr,Release date,Organization,Started at,Logs,Log viewer,Training compute (FLOP)
+GPQA Diamond,351,0,0,0,2,8,1,9,9,254
+OTIS Mock AIME 2024-2025,329,0,0,0,2,8,1,5,5,246
+MATH Level 5,108,0,0,0,0,0,0,0,108,65

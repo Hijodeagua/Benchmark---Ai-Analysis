@@ -1,0 +1,22 @@
+{
+  "retrieved_at_utc": "2026-12-11T15:04:21Z",
+  "zip_sha256": "5b1415ac62119acf1bc7cc1f463045cf7942b2761cae1663d1e0ab8c81e3be90",
+  "n_files": 92,
+  "n_internal_files": 18,
+  "n_external_files": 67,
+  "external_rows": 5842,
+  "analysis_rows": 788,
+  "rows_with_2plus_runs": 504,
+  "rows_single_run": 233,
+  "rows_degenerate": 21,
+  "rows_unverified": 30,
+  "files_with_repeated_runs": [
+    "frontiermath.csv",
+    "furniture_assembly.csv",
+    "gpqa_diamond.csv",
+    "math_level_5.csv",
+    "otis_mock_aime_2024_2025.csv"
+  ],
+  "run_count_exact_share": 0.875,
+  "run_count_half_share": 0.115
+}

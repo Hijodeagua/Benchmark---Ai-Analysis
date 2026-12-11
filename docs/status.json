@@ -1,0 +1,241 @@
+{
+  "project": "Benchmark uncertainty analysis",
+  "repo_url": "https://github.com/Hijodeagua/Benchmark---Ai-Analysis",
+  "updated_at_utc": "2026-12-11T15:12:39Z",
+  "commit": {
+    "hash": "none (first commit)",
+    "note": "HEAD when this file was generated. The commit that contains this file is its child."
+  },
+  "phase": {
+    "current": 2,
+    "state": "waiting",
+    "label": "Phase 1 done. Waiting on TW before Phase 2 (Model).",
+    "phases": [
+      {
+        "number": 1,
+        "name": "Data and progress page",
+        "status": "done"
+      },
+      {
+        "number": 2,
+        "name": "Model",
+        "status": "not started"
+      },
+      {
+        "number": 3,
+        "name": "Figures and write-up",
+        "status": "in progress"
+      },
+      {
+        "number": 4,
+        "name": "Refinements (only on TW's go)",
+        "status": "on hold"
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": 1,
+      "title": "Download script with retrieval date and file hashes",
+      "status": "done",
+      "detail": "Snapshot retrieved 2026-12-11, 92 files, hashes verified.",
+      "evidence": [
+        "src/download.py",
+        "data/raw/manifest.json",
+        "data/raw/benchmark_data.zip"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Data audit and benchmark choice",
+      "status": "done",
+      "detail": "3 benchmarks chosen (gpqa_diamond, math_level_5, otis_mock_aime), 788 model rows.",
+      "evidence": [
+        "reports/data_audit.md",
+        "data/processed/analysis_set.csv",
+        "src/audit.py"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Run-to-run and question-sampling variance, estimated separately",
+      "status": "not started",
+      "detail": "",
+      "evidence": []
+    },
+    {
+      "id": 4,
+      "title": "Hierarchical model with posterior means and 90% intervals",
+      "status": "not started",
+      "detail": "",
+      "evidence": []
+    },
+    {
+      "id": 5,
+      "title": "Raw vs shrunken ranking and adjacent-pair probabilities",
+      "status": "not started",
+      "detail": "",
+      "evidence": []
+    },
+    {
+      "id": 6,
+      "title": "Minimum detectable gap as a curve over N",
+      "status": "not started",
+      "detail": "",
+      "evidence": []
+    },
+    {
+      "id": 7,
+      "title": "Four figures, PNG and SVG",
+      "status": "not started",
+      "detail": "",
+      "evidence": []
+    },
+    {
+      "id": 8,
+      "title": "Write-up, 800 to 1,200 words, no em dashes",
+      "status": "not started",
+      "detail": "",
+      "evidence": []
+    },
+    {
+      "id": 9,
+      "title": "Progress page generated from real outputs",
+      "status": "done",
+      "detail": "Single self-contained file, reads status.json, no external resources.",
+      "evidence": [
+        "docs/index.html",
+        "src/update_status.py",
+        "docs/status.json"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "README: one command, pinned dependencies, citation",
+      "status": "in progress",
+      "detail": "Missing: make all covers every stage (not yet: variance.py, model.py, figures.py, writeup.py)",
+      "evidence": [
+        "README.md",
+        "requirements.txt",
+        "Makefile"
+      ]
+    }
+  ],
+  "verification": [
+    {
+      "id": 1,
+      "title": "make all runs clean from a fresh clone",
+      "status": "not run",
+      "detail": ""
+    },
+    {
+      "id": 2,
+      "title": "Sampler diagnostics: R-hat below 1.01, no divergences",
+      "status": "not run",
+      "detail": ""
+    },
+    {
+      "id": 3,
+      "title": "Simulation: 90% intervals cover about 90%",
+      "status": "not run",
+      "detail": ""
+    },
+    {
+      "id": 4,
+      "title": "Shrinkage sanity test",
+      "status": "not run",
+      "detail": ""
+    },
+    {
+      "id": 5,
+      "title": "Progress page renders at 390px with no console errors",
+      "status": "pass",
+      "detail": "Rendered at 390px, 0 console errors, 3 done items matched to files."
+    },
+    {
+      "id": 6,
+      "title": "Every number in the write-up traces to an output file",
+      "status": "not run",
+      "detail": ""
+    }
+  ],
+  "tests": {
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0
+  },
+  "headline_numbers": [],
+  "open_questions": [
+    {
+      "id": "summary-only-data",
+      "blocking": true,
+      "question": "The download has one row per model per benchmark (a mean and a standard error over all runs), not one row per run. Run counts and run-to-run variance can still be recovered from those two numbers. OK to proceed on that basis?",
+      "default": "Proceed as proposed in section 8 of the data audit.",
+      "where": "reports/data_audit.md"
+    },
+    {
+      "id": "audit-review",
+      "blocking": true,
+      "question": "Review the data audit and the benchmark choice (GPQA Diamond, OTIS Mock AIME 2024-2025, MATH Level 5) before modeling starts.",
+      "default": "None. Phase 2 waits for your go.",
+      "where": "reports/data_audit.md"
+    },
+    {
+      "id": "unverified-rows",
+      "blocking": false,
+      "question": "30 rows have rounded or irregular scores, so their run counts cannot be checked. Some sit near the top of GPQA Diamond. Keep them in the ranking or drop them?",
+      "default": "Keep them in the ranking using the published standard error. Leave them out of the variance split.",
+      "where": "reports/tables/audit_flagged_rows.csv"
+    },
+    {
+      "id": "pages",
+      "blocking": false,
+      "question": "Turn on GitHub Pages so this page is reachable: Settings, Pages, Deploy from a branch, main, /docs.",
+      "default": "Yours to do. I do not change repo settings.",
+      "where": null
+    },
+    {
+      "id": "visibility",
+      "blocking": false,
+      "question": "The repo is public, so work in progress is visible. Make it private until the write-up is done?",
+      "default": "Stay public.",
+      "where": null
+    },
+    {
+      "id": "cross-benchmark",
+      "blocking": false,
+      "question": "Include the cross-benchmark model (refinement 11) in the first version?",
+      "default": "No. Hard requirements first, then ask again.",
+      "where": null
+    },
+    {
+      "id": "language",
+      "blocking": false,
+      "question": "Python or R?",
+      "default": "Python, with NumPyro for the hierarchical model.",
+      "where": "reports/decisions.md"
+    }
+  ],
+  "figures": [
+    {
+      "title": "Raw scores vs shrunken estimates",
+      "path": "figures/fig1_raw_vs_shrunken.png",
+      "exists": false
+    },
+    {
+      "title": "Probability A beats B",
+      "path": "figures/fig2_pairwise_heatmap.png",
+      "exists": false
+    },
+    {
+      "title": "Minimum detectable gap",
+      "path": "figures/fig3_min_detectable_gap.png",
+      "exists": false
+    },
+    {
+      "title": "Ranked dot plot for non-specialists",
+      "path": "figures/fig4_ranked_dots.png",
+      "exists": false
+    }
+  ]
+}

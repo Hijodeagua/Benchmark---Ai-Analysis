@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "viewport_width": 390,
+  "console_errors": 0,
+  "external_requests": 0,
+  "requests": [
+    "/index.html",
+    "/status.json"
+  ],
+  "document_width": 390,
+  "done_items_checked": 3,
+  "status_updated_at_utc": "2026-12-11T15:12:39Z",
+  "problems": [],
+  "checked_at_utc": "2026-12-11T15:12:40Z",
+  "index_sha256": "4aa487210430af30eb65c840ce8de9a4c788be5f8db5504a1c0425a7eb6ff938"
+}

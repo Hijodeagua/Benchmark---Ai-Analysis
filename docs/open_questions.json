@@ -1,0 +1,51 @@
+[
+  {
+    "id": "summary-only-data",
+    "blocking": true,
+    "question": "The download has one row per model per benchmark (a mean and a standard error over all runs), not one row per run. Run counts and run-to-run variance can still be recovered from those two numbers. OK to proceed on that basis?",
+    "default": "Proceed as proposed in section 8 of the data audit.",
+    "where": "reports/data_audit.md"
+  },
+  {
+    "id": "audit-review",
+    "blocking": true,
+    "question": "Review the data audit and the benchmark choice (GPQA Diamond, OTIS Mock AIME 2024-2025, MATH Level 5) before modeling starts.",
+    "default": "None. Phase 2 waits for your go.",
+    "where": "reports/data_audit.md"
+  },
+  {
+    "id": "unverified-rows",
+    "blocking": false,
+    "question": "30 rows have rounded or irregular scores, so their run counts cannot be checked. Some sit near the top of GPQA Diamond. Keep them in the ranking or drop them?",
+    "default": "Keep them in the ranking using the published standard error. Leave them out of the variance split.",
+    "where": "reports/tables/audit_flagged_rows.csv"
+  },
+  {
+    "id": "pages",
+    "blocking": false,
+    "question": "Turn on GitHub Pages so this page is reachable: Settings, Pages, Deploy from a branch, main, /docs.",
+    "default": "Yours to do. I do not change repo settings.",
+    "where": null
+  },
+  {
+    "id": "visibility",
+    "blocking": false,
+    "question": "The repo is public, so work in progress is visible. Make it private until the write-up is done?",
+    "default": "Stay public.",
+    "where": null
+  },
+  {
+    "id": "cross-benchmark",
+    "blocking": false,
+    "question": "Include the cross-benchmark model (refinement 11) in the first version?",
+    "default": "No. Hard requirements first, then ask again.",
+    "where": null
+  },
+  {
+    "id": "language",
+    "blocking": false,
+    "question": "Python or R?",
+    "default": "Python, with NumPyro for the hierarchical model.",
+    "where": "reports/decisions.md"
+  }
+]

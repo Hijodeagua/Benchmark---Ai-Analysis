@@ -1,0 +1,4 @@
+benchmark,questions,model versions,organizations,with 2+ runs,single run,degenerate,unverified,median runs (2+),runs started,model releases,score min / median / max
+GPQA Diamond,198,351,25,227,107,0,17,8,2025-01-27 to 2026-12-03,2023-03-14 to 2026-12-01,0.093 / 0.768 / 0.968
+OTIS Mock AIME 2024-2025,45,329,21,186,110,21,12,8,2025-02-25 to 2026-12-08,2023-03-14 to 2026-12-01,0.000 / 0.711 / 1.000
+MATH Level 5,1324,108,15,91,16,0,1,8,2025-01-27 to 2025-10-30,2023-06-13 to 2025-10-15,0.033 / 0.594 / 0.981

@@ -1,0 +1,13 @@
+benchmark,period,1 run,2 to 7 runs,8 runs,9 to 15 runs,16 runs,degenerate,unverified
+GPQA Diamond,2025 H1,16,6,28,0,53,0,5
+GPQA Diamond,2025 H2,7,9,14,0,0,0,3
+GPQA Diamond,2026 H1,0,3,11,0,0,0,8
+GPQA Diamond,2026 H2,84,16,87,0,0,0,0
+GPQA Diamond,unknown,0,0,0,0,0,0,1
+MATH Level 5,2025 H1,15,32,50,1,0,0,0
+MATH Level 5,2025 H2,1,8,0,0,0,0,1
+OTIS Mock AIME 2024-2025,2025 H1,18,2,29,0,28,1,0
+OTIS Mock AIME 2024-2025,2025 H2,9,4,20,0,0,0,3
+OTIS Mock AIME 2024-2025,2026 H1,0,4,7,0,0,2,8
+OTIS Mock AIME 2024-2025,2026 H2,83,9,83,0,0,18,0
+OTIS Mock AIME 2024-2025,unknown,0,0,0,0,0,0,1

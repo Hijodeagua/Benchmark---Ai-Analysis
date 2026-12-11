@@ -1,0 +1,53 @@
+# How much of the gap between AI models on benchmarks is real?
+
+Public leaderboards rank AI models by benchmark score. This project asks how much of the gap between two models is signal and how much is noise, using Epoch AI's published results for the benchmarks it runs itself. It separates run-to-run variance from question-sampling variance, fits a hierarchical model that partially pools model scores within each benchmark, and reports rankings with uncertainty intervals.
+
+**Status:** Phase 1 of 4 (data and audit) is complete. Modeling has not started. Live progress is in [`docs/status.json`](docs/status.json), rendered by [`docs/index.html`](docs/index.html).
+
+## Reproduce
+
+```bash
+make all
+```
+
+This creates a virtual environment from the pinned `requirements.txt`, verifies the committed data snapshot against its recorded hashes, regenerates the audit and tables, runs the tests, and rewrites the status file. It needs Python 3.11 or later (developed on 3.12) and no API keys or network access beyond installing packages.
+
+Other targets:
+
+| Command | What it does |
+|---|---|
+| `make test` | Run the test suite |
+| `make refresh` | Download the current ZIP from Epoch and rewrite the manifest. Epoch updates the file daily, so results will then differ from the committed reports. |
+| `make check-page` | Browser check of the progress page at 390px. Needs Node with Playwright. |
+
+## What is here
+
+| Path | Contents |
+|---|---|
+| `data/raw/` | The Epoch ZIP exactly as downloaded, plus `manifest.json` with retrieval time and SHA-256 hashes |
+| `data/processed/analysis_set.csv` | One row per model version for the chosen benchmarks, with inferred run counts |
+| `reports/data_audit.md` | What the data contains, which benchmarks were chosen, and why |
+| `reports/decisions.md` | Each routine choice and the alternative that was rejected |
+| `reports/tables/` | CSV tables behind the reports |
+| `src/` | `download.py`, `audit.py`, `epochdata.py` (shared loading and run-count inference), `update_status.py` |
+| `tests/` | Tests, plus the browser check for the progress page |
+| `docs/` | Static progress page and its `status.json` |
+
+## Data and citation
+
+The data comes from Epoch AI's AI Benchmarking Hub and is used under the [Creative Commons Attribution license](https://creativecommons.org/licenses/by/4.0/). The snapshot in `data/raw/` was retrieved on 11 Dec 2026 and is redistributed unmodified.
+
+> Epoch AI, 'Capabilities & benchmarking'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/benchmarks/use-this-data' [online resource]. Accessed 11 Dec 2026.
+
+```bibtex
+@misc{EpochLLMBenchmarkingHub2024,
+  title = {{Capabilities & benchmarking}},
+  author = {{Epoch AI}},
+  year = {2026},
+  month = {12},
+  url = {https://epoch.ai/benchmarks/use-this-data},
+  note = {Accessed: 11 Dec 2026}
+}
+```
+
+Benchmark questions and answers belong to their creators. This project uses scores and metadata only. It does not use question content and does not run any model.

@@ -1,0 +1,52 @@
+benchmark,model_version,score,stderr,structure,reason,started_at
+GPQA Diamond,gpt-5.5-pro-pre-release_xhigh,0.9392135642135643,0.015832823810775415,unverified,irregular sample count,2026-04-24T16:01:38.000Z
+GPQA Diamond,gpt-5.4-nano-2026-03-17_high,0.7847,0.0244,unverified,rounded entry,2026-04-14T15:07:20.513Z
+GPQA Diamond,muse-spark,0.898,0.022,unverified,rounded entry,2026-04-08T16:29:51.099Z
+GPQA Diamond,gpt-5.4-pro-2026-03-05_xhigh,0.946,0.016,unverified,rounded entry,2026-03-20T00:19:39.820Z
+GPQA Diamond,gpt-5.4-2026-03-05_xhigh,0.933,0.018,unverified,rounded entry,2026-03-06T02:57:02.864Z
+GPQA Diamond,gemini-3.1-pro-preview,0.941,0.017,unverified,rounded entry,2026-02-20T05:01:02.541Z
+GPQA Diamond,glm-5,0.8781725888324873,0.02336331210092387,unverified,irregular sample count,2026-02-12T17:19:26.257Z
+GPQA Diamond,fireworks/kimi-k2p5,0.876,0.019,unverified,rounded entry,2026-02-02T11:01:01.260Z
+GPQA Diamond,deepseek-reasoner,0.8342352092352093,0.0201537212608744,unverified,irregular sample count,2025-12-16T14:32:07.252Z
+GPQA Diamond,gpt-5.2-2025-12-11_xhigh,0.914,0.018,unverified,rounded entry,2025-12-13T09:04:00.000Z
+GPQA Diamond,claude-sonnet-4-5-20250929_32K,0.817258883248731,0.027603867020557334,unverified,irregular sample count,2025-10-21T15:15:58.761Z
+GPQA Diamond,claude-3-7-sonnet-20250219_64K,0.7973484848484849,0.026506883123060064,unverified,scorers disagree,2025-05-26T22:53:45.927Z
+GPQA Diamond,grok-3-mini-beta_high,0.7550505050505051,0.027675521820041432,unverified,scorers disagree,2025-05-26T18:38:04.231Z
+GPQA Diamond,DeepSeek-R1,0.7171717171717171,0.03070485693321271,unverified,scorers disagree,2025-05-26T18:38:03.702Z
+GPQA Diamond,claude-sonnet-4-20250514_59K,0.7918781725888325,0.02674821434321096,unverified,scorers disagree,2025-05-26T18:38:03.090Z
+GPQA Diamond,grok-3-beta,0.7575757575757576,0.026863078746340353,unverified,scorers disagree,2025-05-26T17:42:41.696Z
+GPQA Diamond,grok-4-0709,0.87,0.02,unverified,rounded entry,
+OTIS Mock AIME 2024-2025,gpt-6.2-sol_max,1.0,0.0,degenerate,all questions right or all wrong,2026-11-27T20:58:34.000Z
+OTIS Mock AIME 2024-2025,qwen4-max_xhigh,1.0,0.0,degenerate,all questions right or all wrong,2026-11-20T18:07:43.000Z
+OTIS Mock AIME 2024-2025,gemini-4-neon_xhigh,1.0,0.0,degenerate,all questions right or all wrong,2026-11-19T21:24:50.000Z
+OTIS Mock AIME 2024-2025,gemini-4-hydrogen_xhigh,1.0,0.0,degenerate,all questions right or all wrong,2026-11-13T22:31:13.000Z
+OTIS Mock AIME 2024-2025,kimi-k3.1-pro-together_max,1.0,0.0,degenerate,all questions right or all wrong,2026-11-06T00:59:23.000Z
+OTIS Mock AIME 2024-2025,gemini-4-carbon_high,1.0,0.0,degenerate,all questions right or all wrong,2026-11-02T23:17:42.000Z
+OTIS Mock AIME 2024-2025,gpt-6.2-astra_max,1.0,0.0,degenerate,all questions right or all wrong,2026-10-27T18:46:38.000Z
+OTIS Mock AIME 2024-2025,gpt-6.1-terra_max,1.0,0.0,degenerate,all questions right or all wrong,2026-10-26T20:00:37.000Z
+OTIS Mock AIME 2024-2025,gemini-4-argon_high,1.0,0.0,degenerate,all questions right or all wrong,2026-10-13T17:14:57.000Z
+OTIS Mock AIME 2024-2025,gpt-6.1-sol_max,1.0,0.0,degenerate,all questions right or all wrong,2026-09-29T22:00:34.000Z
+OTIS Mock AIME 2024-2025,claude-sonnet-5-5_max,1.0,0.0,degenerate,all questions right or all wrong,2026-09-29T15:15:14.000Z
+OTIS Mock AIME 2024-2025,gpt-6-sol_max,1.0,0.0,degenerate,all questions right or all wrong,2026-09-22T19:59:24.000Z
+OTIS Mock AIME 2024-2025,claude-opus-5-5_max,1.0,0.0,degenerate,all questions right or all wrong,2026-09-22T18:27:39.000Z
+OTIS Mock AIME 2024-2025,qwen3.8-max-0902_xhigh,1.0,0.0,degenerate,all questions right or all wrong,2026-09-02T18:04:58.000Z
+OTIS Mock AIME 2024-2025,claude-fable-5-1_max,1.0,0.0,degenerate,all questions right or all wrong,2026-09-01T18:32:00.000Z
+OTIS Mock AIME 2024-2025,gpt-6-astra_max,1.0,0.0,degenerate,all questions right or all wrong,2026-08-30T14:57:43.000Z
+OTIS Mock AIME 2024-2025,claude-fable-5_high,1.0,0.0,degenerate,all questions right or all wrong,2026-08-06T22:18:19.000Z
+OTIS Mock AIME 2024-2025,gpt-5.6-sol_max,1.0,0.0,degenerate,all questions right or all wrong,2026-07-09T02:07:13.000Z
+OTIS Mock AIME 2024-2025,gpt-5.5-pro-pre-release_xhigh,1.0,0.0,degenerate,all questions right or all wrong,2026-04-24T23:38:07.000Z
+OTIS Mock AIME 2024-2025,gpt-5.5-pre-release_xhigh,1.0,0.0,degenerate,all questions right or all wrong,2026-04-24T14:06:46.000Z
+OTIS Mock AIME 2024-2025,claude-opus-4-7_xhigh,0.978,0.022,unverified,rounded entry,2026-04-17T18:26:45.000Z
+OTIS Mock AIME 2024-2025,gpt-5.4-nano-2026-03-17_high,0.8778,0.0394,unverified,rounded entry,2026-04-14T15:08:33.525Z
+OTIS Mock AIME 2024-2025,muse-spark,0.889,0.047,unverified,rounded entry,2026-04-08T16:30:04.184Z
+OTIS Mock AIME 2024-2025,gpt-5.4-2026-03-05_xhigh,0.953,0.032,unverified,rounded entry,2026-03-06T03:24:03.099Z
+OTIS Mock AIME 2024-2025,claude-sonnet-4-6_32K,0.857936507936508,0.04539927553202047,unverified,irregular sample count,2026-02-20T16:18:28.678Z
+OTIS Mock AIME 2024-2025,gemini-3.1-pro-preview,0.956,0.031,unverified,rounded entry,2026-02-20T04:39:36.998Z
+OTIS Mock AIME 2024-2025,glm-5,0.8,0.06,unverified,rounded entry,2026-02-12T16:08:22.578Z
+OTIS Mock AIME 2024-2025,fireworks/kimi-k2p5,0.922,0.039,unverified,rounded entry,2026-02-02T10:53:14.986Z
+OTIS Mock AIME 2024-2025,deepseek-reasoner,0.878174603174603,0.041306766974863386,unverified,irregular sample count,2025-12-16T14:32:17.922Z
+OTIS Mock AIME 2024-2025,gpt-5.2-2025-12-11_xhigh,0.961,0.027,unverified,rounded entry,2025-12-13T15:56:00.000Z
+OTIS Mock AIME 2024-2025,gemini-2.5-pro,0.8472222222222222,0.048143196054711346,unverified,scorers disagree,2025-11-16T19:00:06.794Z
+OTIS Mock AIME 2024-2025,Llama-2-70b-chat-hf,0.0,0.0,degenerate,all questions right or all wrong,2025-02-25T14:05:09.775Z
+OTIS Mock AIME 2024-2025,grok-4-0709,0.84,0.05,unverified,rounded entry,
+MATH Level 5,claude-haiku-4-5-20251001_32K,0.9636087945413192,0.00515811348923114,unverified,irregular sample count,2025-10-22T13:37:59.284Z

@@ -1,0 +1,478 @@
+{
+  "source_url": "https://epoch.ai/data/benchmark_data.zip",
+  "landing_page": "https://epoch.ai/benchmarks/use-this-data",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "retrieved_at_utc": "2026-12-11T15:04:21Z",
+  "http_headers": {
+    "last-modified": null,
+    "etag": "\"cdaef3bf9f6ae8cdfcad515584618234\"",
+    "content-length": "2361741"
+  },
+  "zip": {
+    "path": "benchmark_data.zip",
+    "bytes": 2361741,
+    "sha256": "5b1415ac62119acf1bc7cc1f463045cf7942b2761cae1663d1e0ab8c81e3be90"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 582,
+      "sha256": "a93c1f87f12536180b0a83658d67844b3b4a40146e90b06f0abb71a5800c5e3a"
+    },
+    {
+      "path": "adversarial_nli_external.csv",
+      "bytes": 7856,
+      "sha256": "d4ff30fc512c5568f8910b22d53218ae6c91ccc01d4efa266f5199886774cebf"
+    },
+    {
+      "path": "aider_polyglot_external.csv",
+      "bytes": 27739,
+      "sha256": "65e7eeea3b35435d5c7bc1ab55fa440b58b8dc0c311c54c140b93fbf01806f92"
+    },
+    {
+      "path": "ale_bench_external.csv",
+      "bytes": 31161,
+      "sha256": "4d652e3b087f82fcc9ff711e10882cbe42b4a26a8f819208fdabbf82b03b7484"
+    },
+    {
+      "path": "algotune_external.csv",
+      "bytes": 3887,
+      "sha256": "8e255a1ddc34bf49781f75d235c1d474b8be5c7a10757ce714805c973f95d8c9"
+    },
+    {
+      "path": "apex_agents_external.csv",
+      "bytes": 13913,
+      "sha256": "0af64409aa6f506d5148e3170a48a16c5b4c06b58500c438b50775d85584354e"
+    },
+    {
+      "path": "arc_agi_2_external.csv",
+      "bytes": 60208,
+      "sha256": "35d893c016f32a811a3bb90c21e241bc226e97a02b2edcbbd1bb01e1851213c3"
+    },
+    {
+      "path": "arc_agi_external.csv",
+      "bytes": 73268,
+      "sha256": "9fad0c1aaa5dd8c5811892f5b1591958b67fbc58063e859f8f988168869b21e5"
+    },
+    {
+      "path": "arc_ai2_external.csv",
+      "bytes": 47496,
+      "sha256": "de14411538d2c8fb879d0623edc2f6a1f637769399b71176f1c94d9457fc3c05"
+    },
+    {
+      "path": "balrog_external.csv",
+      "bytes": 19160,
+      "sha256": "c6a775c92abd194973cd01355879b7b3e474913d931fc4bd5dbe82907050eba4"
+    },
+    {
+      "path": "bbh_external.csv",
+      "bytes": 27620,
+      "sha256": "fa536f0eb125ce6574ad3b3ab7e2e2535f2a70eb14581d5c4c6e915b0c4a8c41"
+    },
+    {
+      "path": "benchmark_metadata.csv",
+      "bytes": 6452,
+      "sha256": "6fad6e9ee680ff3715f7777253af196189708091aefe860d72ce3c4c17cde7db"
+    },
+    {
+      "path": "blueprint_bench_2_external.csv",
+      "bytes": 7678,
+      "sha256": "4b7a14b2739bb3a61e0b184636ececf3c2c9d3c28b8211ae459dcd03201756ef"
+    },
+    {
+      "path": "bool_q_external.csv",
+      "bytes": 57081,
+      "sha256": "0a0e9633d28bec775ab2db0153190e9a7e5a869785799b9609fd751f8433ef9b"
+    },
+    {
+      "path": "btf3_external.csv",
+      "bytes": 3541,
+      "sha256": "4f8b3678c840770d904c0a6284d853a23a44f96318a2eb49d72e56f330a293b5"
+    },
+    {
+      "path": "cad_eval_external.csv",
+      "bytes": 5518,
+      "sha256": "bbdb9610edb3a9dddf3aac4a3fc5b182986519e24fdc04de0605f59938d27496"
+    },
+    {
+      "path": "chess_puzzles.csv",
+      "bytes": 78949,
+      "sha256": "0d7d04a988ded04ce6b10b34314504b0a788168c129f02d2f1f7872ed0056cff"
+    },
+    {
+      "path": "cl_bench_external.csv",
+      "bytes": 6892,
+      "sha256": "d05a8ad3fad268c407c9c44aa648f74781f375a19f784eecc29724e93f04ba7e"
+    },
+    {
+      "path": "cl_bench_life_external.csv",
+      "bytes": 4875,
+      "sha256": "a89c7e55d87cb0861df86660deefaadfd06f9deef12634213de58f24ab676584"
+    },
+    {
+      "path": "common_sense_qa_2_external.csv",
+      "bytes": 3537,
+      "sha256": "19373551d52c9b68eaa760521573247206c0da3aadacc4bb8e71656c1d680f0a"
+    },
+    {
+      "path": "critpt_external.csv",
+      "bytes": 54742,
+      "sha256": "80ed4d6e3ea91a920cc8ab11648b0057f8a69ec3587d5250b596ed9063bb73ff"
+    },
+    {
+      "path": "cursorbench_external.csv",
+      "bytes": 8204,
+      "sha256": "0f7bfff887de1fe27dd8e0fdedb438c7109768d9fe1d1b11ae07a6f573e68628"
+    },
+    {
+      "path": "cybench_external.csv",
+      "bytes": 10969,
+      "sha256": "58a64c603ee77d89228ce4aa605188c0bc4055aa3572d2325b37c74bb25a055c"
+    },
+    {
+      "path": "deepresearchbench_external.csv",
+      "bytes": 8408,
+      "sha256": "8a1e4f5d083f76b69aafe63f5519f750c42e3b359459785ce8bab1913f68a535"
+    },
+    {
+      "path": "deepswe_external.csv",
+      "bytes": 20634,
+      "sha256": "1cf010b60a9ab513cee9330ad2315b0f766b2854399cd310e7ccb0e52f60f048"
+    },
+    {
+      "path": "dtbench_external.csv",
+      "bytes": 59179,
+      "sha256": "8ecbd193f844983263ce9cc3df64e60b2bef76636f12e2fdf1c613c49faa8380"
+    },
+    {
+      "path": "ebr_bench.csv",
+      "bytes": 8570,
+      "sha256": "61af9d98ef3435b2bf1b36223dc2e24bd116a2c7406785ce51760dce7f6d30df"
+    },
+    {
+      "path": "enigma_eval_external.csv",
+      "bytes": 15403,
+      "sha256": "4dd784ed5fc2349b1070e63cf2080e4f0f496efcfd388e00135780cfb6aaef27"
+    },
+    {
+      "path": "epoch_capabilities_index/eci_bootstraps.json",
+      "bytes": 3760281,
+      "sha256": "6f26ffc9ef3885eaada59d1df0c31a6901aa7ff2c703b6b2cc3551b42db8bcac"
+    },
+    {
+      "path": "epoch_capabilities_index/eci_scores.csv",
+      "bytes": 32490,
+      "sha256": "cce4d3b2a28fec971ec19fee4f910560a493436b21175869f0f1a460c34e89b8"
+    },
+    {
+      "path": "epoch_capabilities_index/edi_scores.csv",
+      "bytes": 3991,
+      "sha256": "6a9b0f2cebabf50e66ef58ff2b92410367a71b81511a86409dda19bd4e2b7853"
+    },
+    {
+      "path": "epoch_capabilities_index/processed_data_for_eci.csv",
+      "bytes": 379584,
+      "sha256": "c501951a24cf1373300ccc978cb34cdb665228bbb8b74e420235d96e805f6a25"
+    },
+    {
+      "path": "exploitbench_external.csv",
+      "bytes": 3123,
+      "sha256": "f9c9556febdd8975d997636da196fb94b7558f462f7ffdf8470840539353abd9"
+    },
+    {
+      "path": "fictionlivebench_external.csv",
+      "bytes": 26068,
+      "sha256": "89dbd70094a544ed83c5e823427a14cf56193e558ffe08743a3d79324030c693"
+    },
+    {
+      "path": "forecastbench_external.csv",
+      "bytes": 30295,
+      "sha256": "a0834884762b4226c356fde0408f5795fe311e036985e8fcec2f07c819896223"
+    },
+    {
+      "path": "frontiercode_external.csv",
+      "bytes": 10829,
+      "sha256": "72bc2d10ceb47004d9052217e7d6095cc7ceb36e409e2655030c1bd77284996f"
+    },
+    {
+      "path": "frontiermath.csv",
+      "bytes": 36580,
+      "sha256": "f5c92f0f0b9103abb02308fd428c0806e7c21b91e8a14d43edb8af77ce941598"
+    },
+    {
+      "path": "frontiermath_erdos.csv",
+      "bytes": 4576,
+      "sha256": "7e55219f3d88d20c718561615b7eb8082bd8f4cf9bbea9208b39dd6ce381ae5d"
+    },
+    {
+      "path": "frontiermath_tier_4.csv",
+      "bytes": 21777,
+      "sha256": "c928e5adccd6e0995d50ede183fb99728d6c5be01951434a3077429ffb5802b2"
+    },
+    {
+      "path": "frontiermath_tier_4_v2.csv",
+      "bytes": 32750,
+      "sha256": "03766021114fd7704acafd7d30e1325679f2eab35858af1f6756e6b495e843b0"
+    },
+    {
+      "path": "frontiermath_tiers_1_3_v2.csv",
+      "bytes": 52801,
+      "sha256": "8bb5702ef795ee0c52103a0ea173242f3af6b157e1cb205f42080d24e533fe4a"
+    },
+    {
+      "path": "frontierswe_external.csv",
+      "bytes": 7814,
+      "sha256": "cf5a370fea2c4893bc630fef2bb46d9389c823c72e7f8d72991024bc6912a1ea"
+    },
+    {
+      "path": "furniture_assembly.csv",
+      "bytes": 11552,
+      "sha256": "d6860b1c3b830d1add7bbd7ceac4deb2ef12ee1a22c4791f59f9b7ee29e4471b"
+    },
+    {
+      "path": "gbaeval_external.csv",
+      "bytes": 10939,
+      "sha256": "cfb1094b212f44e7ee44c11f5ff3a945d850020888a22ac6d98a8233ee66fa54"
+    },
+    {
+      "path": "gdp_pdf_external.csv",
+      "bytes": 7769,
+      "sha256": "b02f01bda1e06a7394b10e4dfdab47250468480019978f7959623f63e3a140e8"
+    },
+    {
+      "path": "gdpval_external.csv",
+      "bytes": 2806,
+      "sha256": "0421e702386009e334aa5608c970400f1a795d36c19126f715ae8bfcac71de4c"
+    },
+    {
+      "path": "geobench_external.csv",
+      "bytes": 15298,
+      "sha256": "8bdc256807e54b1f870d50666eaae18e65de404ba8835bdbf2a4844d820b8248"
+    },
+    {
+      "path": "gpqa_diamond.csv",
+      "bytes": 179225,
+      "sha256": "6072a81aa65532b95447625094715317d5197c5dbe703f7008004ec893ea91ff"
+    },
+    {
+      "path": "gsm8k_external.csv",
+      "bytes": 61569,
+      "sha256": "40c91da7669730d49717b15371c97997402f570285145ad6b4d79f17b80962fb"
+    },
+    {
+      "path": "gso_external.csv",
+      "bytes": 10502,
+      "sha256": "1d0a25874d72ab1b3e62ab50ea4eed244350c907a87c8eba4f7af9e4dfec4cb7"
+    },
+    {
+      "path": "hella_swag_external.csv",
+      "bytes": 43332,
+      "sha256": "1919978390adc02a1c890db031f81499b04a7d97a8d67a21e0fae3fa3818dca3"
+    },
+    {
+      "path": "hle_external.csv",
+      "bytes": 14159,
+      "sha256": "c1c5d974c5f3fc5f13b2d18228151591fca40bd0d0964b5b7c6db50b6cfbb372"
+    },
+    {
+      "path": "lambada_external.csv",
+      "bytes": 20880,
+      "sha256": "f178e797a392e20755a1f314aa6bc6c0308f080c76009c1009cbb86dcb7f51f2"
+    },
+    {
+      "path": "lech_mazur_writing_external.csv",
+      "bytes": 27283,
+      "sha256": "591ff9b605f7130924d5fe69c29c849a942262e680b253e31c1043e1552374fd"
+    },
+    {
+      "path": "live_bench_external.csv",
+      "bytes": 21283,
+      "sha256": "c743a6af489cf5c8052a22928924059fc3ab68eac2b2df92da40b687171039dc"
+    },
+    {
+      "path": "lmca_external.csv",
+      "bytes": 43086,
+      "sha256": "49ea91178747021807d6f7674c7554104e3a31327bc221c7e5d4cddd1c22b037"
+    },
+    {
+      "path": "math_level_5.csv",
+      "bytes": 49104,
+      "sha256": "a22829149dd32f11bf475e410067a787b7687cf95e09aaac13f5d57f448ff5a2"
+    },
+    {
+      "path": "metr_time_horizons_external.csv",
+      "bytes": 18705,
+      "sha256": "71702e086a4d18927927ec824717aec9728cc00bb19c8265148f4b6881dff15c"
+    },
+    {
+      "path": "mindcube_external.csv",
+      "bytes": 1124,
+      "sha256": "c21d9a3d5ed20d584aa82d1b46402c5763eee9c34999126f5d499a2f22d55fc0"
+    },
+    {
+      "path": "mirrorcode.csv",
+      "bytes": 18075,
+      "sha256": "c52d2115321987583e121b4b17611ec2dcfc385d6105bf5909e15c1f4cc8023b"
+    },
+    {
+      "path": "mmlu_external.csv",
+      "bytes": 79823,
+      "sha256": "dd1c6138a8fed2cef7ca25318a23c2f4fc216ada94c1aeb995aaa098dcf9b857"
+    },
+    {
+      "path": "model_metadata.csv",
+      "bytes": 138921,
+      "sha256": "24b84daa9111ff489cb0b791bd9a0400e56eadd6fde10ddff5547faa1a064c11"
+    },
+    {
+      "path": "mystery_game_puzzles.csv",
+      "bytes": 40878,
+      "sha256": "b97c06c9104b1b92bf6a184ceb7ea6ce4fd6f17f0b8c0692200492b258e0b7a2"
+    },
+    {
+      "path": "open_book_qa_external.csv",
+      "bytes": 27871,
+      "sha256": "4642e5b02a41cfea2ec0cd26b1a5d44a22d212c8e854813202ede798324f66bf"
+    },
+    {
+      "path": "os_world_external.csv",
+      "bytes": 9434,
+      "sha256": "ba86a536e49028f75def7fb65151767173057c5b8903f4c86c5d11bf35d09657"
+    },
+    {
+      "path": "osworld_2_external.csv",
+      "bytes": 2870,
+      "sha256": "c032d6754876e28792bf654ba9cb3a7cf02b2dadd7b2b9fd0c9e476a37d1a115"
+    },
+    {
+      "path": "otis_mock_aime_2024_2025.csv",
+      "bytes": 165797,
+      "sha256": "6b246ff9583ff5eeec14f0065e7e500282f7ffdd38ffabfb6dc8827989f6de64"
+    },
+    {
+      "path": "piqa_external.csv",
+      "bytes": 44827,
+      "sha256": "424cf28399a07bf06e81aaf37d90c45ef85462aedb9572c6338358b220f3bf71"
+    },
+    {
+      "path": "posttrainbench_external.csv",
+      "bytes": 4663,
+      "sha256": "2dbcc6edc3fe3fbbe77ccc884968afcdbc8c17e0382af464110ec476f90289ed"
+    },
+    {
+      "path": "proofbench_external.csv",
+      "bytes": 29844,
+      "sha256": "5afb8587cfe9dc98f47142a090e60d85dcfac146e4649f8ce865b8d796971ee9"
+    },
+    {
+      "path": "rli_external.csv",
+      "bytes": 3558,
+      "sha256": "3cd156affa66e09546dd297863ba90fc22c09a1dfa0769f5cf91281788a2b005"
+    },
+    {
+      "path": "scicode_external.csv",
+      "bytes": 62441,
+      "sha256": "008de887570588720020c273bd3e9a8074854867ee7ca15737e66717e4238276"
+    },
+    {
+      "path": "science_qa_external.csv",
+      "bytes": 16537,
+      "sha256": "7829478ee0ebdfb42013ccb84bb91e4c86d3417abfb1a3b6f2975dedb1423862"
+    },
+    {
+      "path": "simplebench_external.csv",
+      "bytes": 30948,
+      "sha256": "591f7ca462a972f37015266b78423927820f332893406dd2eca2c3e9637bd125"
+    },
+    {
+      "path": "simpleqa_verified.csv",
+      "bytes": 49693,
+      "sha256": "1a52fb3e41ac936535b2d195b95737910b6f3a68dba0991d1849401bdf83cca6"
+    },
+    {
+      "path": "spatialviz_bench_external.csv",
+      "bytes": 3740,
+      "sha256": "709ff308ee856feaf8a7842b5f39f67d332d381d87ba5de13f7e9edc934533c3"
+    },
+    {
+      "path": "spireclimb.csv",
+      "bytes": 4945,
+      "sha256": "9386819b43401b2ee7579a3a4b17516a5718b445bcf1c2c682ca5da8b1f20f27"
+    },
+    {
+      "path": "spireclimb_sts1_a20_heart.csv",
+      "bytes": 4078,
+      "sha256": "52b04dd93bb2077ec97440a0e9d223d15e2348ee52a284fdd2ba37980a53ac87"
+    },
+    {
+      "path": "spireclimb_sts2_a10.csv",
+      "bytes": 4217,
+      "sha256": "941fe42a40cd79c9969f8c705c3666ac07721e7f6a827535db9492e650ac3ae7"
+    },
+    {
+      "path": "superglue_external.csv",
+      "bytes": 3281,
+      "sha256": "cc8024909446cbbbcfaa727dea2753a2401616eb9eec560d47bc56519dd89143"
+    },
+    {
+      "path": "surface_evolver_bench_external.csv",
+      "bytes": 8417,
+      "sha256": "cd702ba924ec0a799d39f088a297daa0e6c575b27061b55fcfb3cf3c32de6aef"
+    },
+    {
+      "path": "swe_bench_verified.csv",
+      "bytes": 16671,
+      "sha256": "6480176a5d9b1573676fcacc5df5e8c58f9e5fce34025600a19b3bf60617561c"
+    },
+    {
+      "path": "terminalbench_external.csv",
+      "bytes": 65591,
+      "sha256": "6af36d4a6dba184e8fb3308daff42843268a4e7365c6e62de0ce09177d735efb"
+    },
+    {
+      "path": "the_agent_company_external.csv",
+      "bytes": 9425,
+      "sha256": "fdc459c051a06ba8a4b316f11d291532e18aaa9c9a49b0bd6ff716a0bc83ba20"
+    },
+    {
+      "path": "trivia_qa_external.csv",
+      "bytes": 42584,
+      "sha256": "39f98187506371e7e4c24392acb523a28b0a6c8e7fcace4bc704da344224de3d"
+    },
+    {
+      "path": "vending_bench_2_external.csv",
+      "bytes": 11721,
+      "sha256": "42f4dcd976edd90a8e4466722432072a4b4c51c2f4c5deb8c8a2899a6e255da2"
+    },
+    {
+      "path": "video_mme_external.csv",
+      "bytes": 12967,
+      "sha256": "85321054d9c7374a2e0f5ef44938e7a1d9b6e87309989630a3927e9e679790b0"
+    },
+    {
+      "path": "vpct_external.csv",
+      "bytes": 9136,
+      "sha256": "02d50564b13f06ff6e499acddcdb1dea2b18c4e699c8ab9385e2cbbaafdc4c43"
+    },
+    {
+      "path": "webdev_arena_external.csv",
+      "bytes": 31519,
+      "sha256": "8360125f19d518462541c16d1a64e4e220fb7b2c48e3b82e04b51274f955382c"
+    },
+    {
+      "path": "weirdml_external.csv",
+      "bytes": 51512,
+      "sha256": "ffbb171209b196ef7441570b2df602ac0d552930c54f44d89a098cbb3f3ce324"
+    },
+    {
+      "path": "weirdml_v3_external.csv",
+      "bytes": 11292,
+      "sha256": "73b8d9effb7b5dd93979d025a01620344952d6bfb8e6778c763b19a5a9d79c4a"
+    },
+    {
+      "path": "wino_grande_external.csv",
+      "bytes": 53104,
+      "sha256": "e6e7fedd3e333bac93f54c0788c17f9a4e77aa9a9bdd4e6fd5e431f4c2c179b0"
+    }
+  ]
+}
