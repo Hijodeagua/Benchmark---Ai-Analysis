@@ -1,24 +1,31 @@
 [
   {
-    "id": "summary-only-data",
+    "id": "phase2-review",
     "blocking": true,
-    "question": "The download has one row per model per benchmark (a mean and a standard error over all runs), not one row per run. Run counts and run-to-run variance can still be recovered from those two numbers. OK to proceed on that basis?",
-    "default": "Proceed as proposed in section 8 of the data audit.",
+    "question": "Review the model diagnostics and the four figures before the write-up starts.",
+    "default": "None. The write-up waits for your go.",
+    "where": "reports/model_diagnostics.md"
+  },
+  {
+    "id": "single-run-finding",
+    "blocking": true,
+    "question": "You asked for a finding that evaluation shifted to single runs in 2026 H2, so run-to-run variance cannot be estimated for most recent models. The data does not show a shift. The 167 single-run rows are one batch from July and August 2026, 133 of them models released earlier, and every row started since September 2026 has two or more runs. OK to write it that way?",
+    "default": "Write what the data shows: about a third of GPQA Diamond and OTIS rows have a single run and no run-to-run estimate, most of them from one batch.",
     "where": "reports/data_audit.md"
   },
   {
-    "id": "audit-review",
-    "blocking": true,
-    "question": "Review the data audit and the benchmark choice (GPQA Diamond, OTIS Mock AIME 2024-2025, MATH Level 5) before modeling starts.",
-    "default": "None. Phase 2 waits for your go.",
-    "where": "reports/data_audit.md"
-  },
-  {
-    "id": "unverified-rows",
+    "id": "otis-ceiling",
     "blocking": false,
-    "question": "30 rows have rounded or irregular scores, so their run counts cannot be checked. Some sit near the top of GPQA Diamond. Keep them in the ranking or drop them?",
-    "default": "Keep them in the ranking using the published standard error. Leave them out of the variance split.",
-    "where": "reports/tables/audit_flagged_rows.csv"
+    "question": "20 OTIS versions score 100% with a standard error of 0. The model counts each as 45 of 45, which ranks them below 8-run versions at 99.7%. Keep that conservative treatment, or assume they had 8 runs like other rows from the same months?",
+    "default": "Keep it, and say in the limitations that the order at the top of OTIS is not informative.",
+    "where": "reports/model_diagnostics.md"
+  },
+  {
+    "id": "otis-top-coverage",
+    "blocking": false,
+    "question": "In simulation, the 90% intervals for the top 15 on OTIS cover the truth about 75% of the time (89% on GPQA Diamond, 88% on MATH Level 5). Near the ceiling the published standard errors rest on one or two missed questions. Add a smoothing step for those standard errors, or leave it and say so?",
+    "default": "Leave it and say so. Figures 2 and 4 use GPQA Diamond, and the write-up will not draw conclusions from the top of OTIS.",
+    "where": "reports/model_diagnostics.md"
   },
   {
     "id": "pages",
@@ -40,12 +47,5 @@
     "question": "Include the cross-benchmark model (refinement 11) in the first version?",
     "default": "No. Hard requirements first, then ask again.",
     "where": null
-  },
-  {
-    "id": "language",
-    "blocking": false,
-    "question": "Python or R?",
-    "default": "Python, with NumPyro for the hierarchical model.",
-    "where": "reports/decisions.md"
   }
 ]

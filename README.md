@@ -1,8 +1,8 @@
 # How much of the gap between AI models on benchmarks is real?
 
-Public leaderboards rank AI models by benchmark score. This project asks how much of the gap between two models is signal and how much is noise, using Epoch AI's published results for the benchmarks it runs itself. It separates run-to-run variance from question-sampling variance, fits a hierarchical model that partially pools model scores within each benchmark, and reports rankings with uncertainty intervals.
+Public leaderboards rank AI models by benchmark score. This project asks how much of the gap between two models is signal and how much is noise, using Epoch AI's published results for the benchmarks it runs itself. It separates run-to-run variance from question-sampling variance, fits a hierarchical model that partially pools model scores within each benchmark toward a release-date trend and a model-family effect, and reports rankings with uncertainty intervals.
 
-**Status:** Phase 1 of 4 (data and audit) is complete. Modeling has not started. Live progress is in [`docs/status.json`](docs/status.json), rendered by [`docs/index.html`](docs/index.html).
+**Status:** the data audit, variance decomposition, model, simulation check and figures are done. The write-up is not written yet. Live progress is in [`docs/status.json`](docs/status.json), rendered by [`docs/index.html`](docs/index.html).
 
 ## Reproduce
 
@@ -10,7 +10,9 @@ Public leaderboards rank AI models by benchmark score. This project asks how muc
 make all
 ```
 
-This creates a virtual environment from the pinned `requirements.txt`, verifies the committed data snapshot against its recorded hashes, regenerates the audit and tables, runs the tests, and rewrites the status file. It needs Python 3.11 or later (developed on 3.12) and no API keys or network access beyond installing packages.
+This creates a virtual environment from the pinned `requirements.txt`, verifies the committed data snapshot against its recorded hashes, then regenerates the audit, the variance tables, the model fits, the simulation check, the diagnostics report and the figures, runs the tests, and rewrites the status file. It takes about 16 minutes on 4 cores once the packages are installed, most of it the model fits and the simulation. It needs Python 3.11 or later (developed on 3.13) and no API keys or network access beyond installing packages.
+
+The sampler is seeded, so a rerun on the same machine reproduces the tables. On other hardware the last digits of the posterior summaries can differ by Monte Carlo error.
 
 Other targets:
 
@@ -27,9 +29,13 @@ Other targets:
 | `data/raw/` | The Epoch ZIP exactly as downloaded, plus `manifest.json` with retrieval time and SHA-256 hashes |
 | `data/processed/analysis_set.csv` | One row per model version for the chosen benchmarks, with inferred run counts |
 | `reports/data_audit.md` | What the data contains, which benchmarks were chosen, and why |
+| `reports/model_diagnostics.md` | Model specification, convergence, how much pooling moves the estimates, simulation coverage, known weak points |
+| `reports/figures/` | The four figures, PNG and SVG |
+| `reports/results.json` | The numbers the reports quote, collected from the tables |
+| `reports/verification/` | Machine-readable results of the verification checks |
 | `reports/decisions.md` | Each routine choice and the alternative that was rejected |
 | `reports/tables/` | CSV tables behind the reports |
-| `src/` | `download.py`, `audit.py`, `epochdata.py` (shared loading and run-count inference), `update_status.py` |
+| `src/` | In pipeline order: `download.py`, `audit.py`, `variance.py`, `model.py`, `simulate.py`, `summarize.py`, `figures.py`, `update_status.py`. Shared code: `epochdata.py` (loading, run-count inference), `hmodel.py` (the model and sampler) |
 | `tests/` | Tests, plus the browser check for the progress page |
 | `docs/` | Static progress page and its `status.json` |
 

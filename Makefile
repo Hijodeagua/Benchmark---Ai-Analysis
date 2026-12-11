@@ -3,10 +3,10 @@ PYTHON ?= python3
 VENV := .venv
 PY := $(VENV)/bin/python
 
-.PHONY: all setup data audit status test check-page refresh clean
+.PHONY: all setup data audit variance model simulate summary figures status test check-page refresh clean
 
-# Phase 1 pipeline. Later stages (variance, model, figures, writeup) are added here as they are built.
-all: setup data audit status
+# The write-up stage (src/writeup.py) is added in phase 3.
+all: setup data audit variance model simulate summary figures status
 
 setup: $(VENV)/.installed
 
@@ -22,8 +22,27 @@ data: setup
 audit: data
 	$(PY) src/audit.py
 
+# Run-to-run vs question-sampling variance, minimum detectable gap.
+variance: audit
+	$(PY) src/variance.py
+
+# Hierarchical model: trend comparison, main fits, sensitivity and robustness refits. About 6 minutes on 4 cores.
+model: variance
+	$(PY) src/model.py
+
+# Simulation check of interval coverage. About 9 minutes on 4 cores.
+simulate: model
+	$(PY) src/simulate.py
+
+# reports/results.json and reports/model_diagnostics.md
+summary: simulate
+	$(PY) src/summarize.py
+
+figures: summary
+	$(PY) src/figures.py
+
 # Runs the tests and rewrites docs/status.json from what exists on disk.
-status: setup
+status: figures
 	$(PY) src/update_status.py
 
 test: setup

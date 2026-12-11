@@ -1,0 +1,40 @@
+{
+  "trend": "linear",
+  "sampler": {
+    "chains": 4,
+    "warmup": 1500,
+    "draws": 4000,
+    "target_accept": 0.9
+  },
+  "fits": 21,
+  "max_rhat": 1.0058794768086559,
+  "divergences": 0,
+  "min_ess_bulk": 694.6145426741759,
+  "min_ess_tail": 524.2977305556146,
+  "main_fits": [
+    {
+      "benchmark": "gpqa_diamond",
+      "divergences": 0,
+      "max_rhat": 1.0014504195737486,
+      "min_ess_bulk": 3103.249214807205,
+      "min_ess_tail": 5291.738172271019,
+      "n_parameters": 592
+    },
+    {
+      "benchmark": "otis_mock_aime",
+      "divergences": 0,
+      "max_rhat": 1.0018619269457816,
+      "min_ess_bulk": 1747.9388855333561,
+      "min_ess_tail": 2105.6393574800713,
+      "n_parameters": 554
+    },
+    {
+      "benchmark": "math_level_5",
+      "divergences": 0,
+      "max_rhat": 1.001231708848406,
+      "min_ess_bulk": 1988.2927633466877,
+      "min_ess_tail": 2896.6863934029016,
+      "n_parameters": 206
+    }
+  ]
+}

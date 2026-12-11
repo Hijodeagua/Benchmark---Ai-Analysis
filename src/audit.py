@@ -173,7 +173,14 @@ def main() -> None:
     assert (within > -1e-12).all()
     n16 = {b.key: int(((ver.benchmark == b.key) & (ver.runs == 16)).sum()) for b in ed.CHOSEN}
     tot = {b.key: int((aset.benchmark == b.key).sum()) for b in ed.CHOSEN}
-    single_2026h2 = aset[(aset.period == "2026 H2") & (aset.bucket == "1 run") & aset.benchmark.isin(["gpqa_diamond", "otis_mock_aime"])]
+    two = aset[aset.benchmark.isin(["gpqa_diamond", "otis_mock_aime"])]
+    single_2026h2 = two[(two.period == "2026 H2") & (two.bucket == "1 run")]
+    batch_start, batch_end = (pd.to_datetime(single_2026h2.started_at, utc=True).agg(f) for f in ("min", "max"))
+    batch_older = int((single_2026h2.release_date < "2026-07").sum())
+    batch_low = int(single_2026h2.model_version.str.contains(r"_(?:low|none|minimal|medium)$").sum())
+    after_batch = two[two.started_at >= "2026-09"]
+    after_batch_single = int((after_batch.bucket == "1 run").sum())
+    no_release = aset[aset.release_date.isna()]
     perfect_otis = int(((aset.benchmark == "otis_mock_aime") & (aset.score == 1.0)).sum())
     math_last = pd.to_datetime(aset[aset.benchmark == "math_level_5"].started_at, utc=True).max()
     gpqa = aset[aset.benchmark == "gpqa_diamond"]
@@ -308,7 +315,11 @@ Rows by half-year in which the run started.
 
 {md_table(over_time)}
 
-The "16 runs" on Epoch's site describes early 2025. Only {n16['gpqa_diamond']} of {tot['gpqa_diamond']} GPQA Diamond rows and {n16['otis_mock_aime']} of {tot['otis_mock_aime']} OTIS rows have 16 runs. Since then the norm is 8, and {len(single_2026h2)} rows started in the second half of 2026 on those two benchmarks have a single run. MATH Level 5 has no runs after {math_last:%Y-%m-%d}, so it has no 2026 models.
+The "16 runs" on Epoch's site describes early 2025. Only {n16['gpqa_diamond']} of {tot['gpqa_diamond']} GPQA Diamond rows and {n16['otis_mock_aime']} of {tot['otis_mock_aime']} OTIS rows have 16 runs. Since then the norm is 8.
+
+Single-run rows on those two benchmarks cluster in one batch: {len(single_2026h2)} were started between {batch_start:%Y-%m-%d} and {batch_end:%Y-%m-%d}, and {batch_older} of those are models released before July 2026. Of the {len(single_2026h2)}, {batch_low} carry a `_low`, `_none`, `_minimal` or `_medium` reasoning suffix. This looks like a one-off batch of extra settings for existing models, not a change of practice: of the {len(after_batch)} rows started since September 2026, {after_batch_single} have a single run. Run-to-run variance cannot be estimated for any single-run row.
+
+MATH Level 5 has no runs after {math_last:%Y-%m-%d}, so it has no 2026 models.
 
 ## 6. Missingness and flagged rows
 
@@ -316,7 +327,7 @@ Missing values in the raw files of the chosen benchmarks:
 
 {md_table(missing)}
 
-No row is missing a score or a standard error, so no model is dropped for lack of data. Training compute is mostly empty and is not used. MATH Level 5 has no public log viewer links.
+No row is missing a score or a standard error. {len(no_release)} rows have no release date ({', '.join(f"`{m}` on {b}" for b, m in zip(no_release.benchmark, no_release.model_version))}). The ranking model pools toward a release-date trend, so those rows are dropped from it and listed in `reports/tables/model_dropped_rows.csv`. They stay in the variance decomposition. Training compute is mostly empty and is not used. MATH Level 5 has no public log viewer links.
 
 Flagged rows (full list in `reports/tables/audit_flagged_rows.csv`):
 

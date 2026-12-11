@@ -126,7 +126,11 @@ Rows by half-year in which the run started.
 | OTIS Mock AIME 2024-2025 | 2026 H2 | 83 | 9 | 83 | 0 | 0 | 18 | 0 |
 | OTIS Mock AIME 2024-2025 | unknown | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 
-The "16 runs" on Epoch's site describes early 2025. Only 53 of 351 GPQA Diamond rows and 28 of 329 OTIS rows have 16 runs. Since then the norm is 8, and 167 rows started in the second half of 2026 on those two benchmarks have a single run. MATH Level 5 has no runs after 2025-10-30, so it has no 2026 models.
+The "16 runs" on Epoch's site describes early 2025. Only 53 of 351 GPQA Diamond rows and 28 of 329 OTIS rows have 16 runs. Since then the norm is 8.
+
+Single-run rows on those two benchmarks cluster in one batch: 167 were started between 2026-07-11 and 2026-08-28, and 133 of those are models released before July 2026. Of the 167, 101 carry a `_low`, `_none`, `_minimal` or `_medium` reasoning suffix. This looks like a one-off batch of extra settings for existing models, not a change of practice: of the 81 rows started since September 2026, 0 have a single run. Run-to-run variance cannot be estimated for any single-run row.
+
+MATH Level 5 has no runs after 2025-10-30, so it has no 2026 models.
 
 ## 6. Missingness and flagged rows
 
@@ -138,7 +142,7 @@ Missing values in the raw files of the chosen benchmarks:
 | OTIS Mock AIME 2024-2025 | 329 | 0 | 0 | 0 | 2 | 8 | 1 | 5 | 5 | 246 |
 | MATH Level 5 | 108 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 108 | 65 |
 
-No row is missing a score or a standard error, so no model is dropped for lack of data. Training compute is mostly empty and is not used. MATH Level 5 has no public log viewer links.
+No row is missing a score or a standard error. 4 rows have no release date (`glm-4.7-flash_none` on gpqa_diamond, `glm-4.7-flash` on gpqa_diamond, `glm-4.7-flash` on otis_mock_aime, `glm-4.7-flash_none` on otis_mock_aime). The ranking model pools toward a release-date trend, so those rows are dropped from it and listed in `reports/tables/model_dropped_rows.csv`. They stay in the variance decomposition. Training compute is mostly empty and is not used. MATH Level 5 has no public log viewer links.
 
 Flagged rows (full list in `reports/tables/audit_flagged_rows.csv`):
 

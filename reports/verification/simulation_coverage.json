@@ -1,0 +1,40 @@
+{
+  "coverage": 0.8908801020408164,
+  "target": 0.9,
+  "intervals": 31360,
+  "replicates_per_benchmark": 40,
+  "by_benchmark": {
+    "gpqa_diamond": 0.8996418338108882,
+    "otis_mock_aime": 0.8806574923547401,
+    "math_level_5": 0.8935185185185185
+  },
+  "coverage_single_run_rows": 0.8960300429184549,
+  "coverage_boundary_rows": 0.9101497504159733,
+  "coverage_true_top15_rows": 0.85,
+  "coverage_estimated_top15_rows": 0.8383333333333334,
+  "pairs_called_at_90": 885,
+  "pairs_called_share_correct": 0.9559322033898305,
+  "shared_questions": {
+    "rho": 0.5,
+    "replicates_per_benchmark": 20,
+    "coverage": 0.8938137755102041,
+    "coverage_lowest_replicate": 0.6481481481481481,
+    "coverage_highest_replicate": 0.9629629629629629,
+    "pairs_mean_stated_p": 0.5540235275288092,
+    "pairs_share_correct": 0.5605633802816902,
+    "pairs_called_at_90": 400,
+    "pairs_called_share_correct": 0.9925
+  },
+  "independent_pairs_mean_stated_p": 0.5539218950064021,
+  "independent_pairs_share_correct": 0.5528169014084507,
+  "sampler": {
+    "warmup": 500,
+    "draws": 500,
+    "chains": 4
+  },
+  "divergences": 23,
+  "fits_with_divergences": 1,
+  "draws": 360000,
+  "fits": 180,
+  "seed": 7
+}

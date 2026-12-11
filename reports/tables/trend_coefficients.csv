@@ -1,0 +1,7 @@
+benchmark,trend,coefficient,mean
+gpqa_diamond,linear,0,1.0459593579090043
+gpqa_diamond,linear,1,1.2174774096896246
+otis_mock_aime,linear,0,0.8243859911596187
+otis_mock_aime,linear,1,2.9080556903576404
+math_level_5,linear,0,0.41971757148396704
+math_level_5,linear,1,2.837423850079997

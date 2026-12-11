@@ -1,0 +1,5 @@
+benchmark,model_version,score,stderr,reason
+gpqa_diamond,glm-4.7-flash_none,0.4513888888888889,0.021751012010888356,no release date
+gpqa_diamond,glm-4.7-flash,0.6054292929292929,0.02934798760577577,no release date
+otis_mock_aime,glm-4.7-flash,0.5833333333333334,0.06564078093085213,no release date
+otis_mock_aime,glm-4.7-flash_none,0.25,0.049460472943941645,no release date

@@ -1,15 +1,15 @@
 {
   "project": "Benchmark uncertainty analysis",
   "repo_url": "https://github.com/Hijodeagua/Benchmark---Ai-Analysis",
-  "updated_at_utc": "2026-12-11T15:12:39Z",
+  "updated_at_utc": "2026-12-11T16:18:30Z",
   "commit": {
-    "hash": "none (first commit)",
+    "hash": "cb885fc",
     "note": "HEAD when this file was generated. The commit that contains this file is its child."
   },
   "phase": {
-    "current": 2,
+    "current": 3,
     "state": "waiting",
-    "label": "Phase 1 done. Waiting on TW before Phase 2 (Model).",
+    "label": "Phase 3: Figures and write-up. In progress, with questions waiting on TW.",
     "phases": [
       {
         "number": 1,
@@ -19,7 +19,7 @@
       {
         "number": 2,
         "name": "Model",
-        "status": "not started"
+        "status": "done"
       },
       {
         "number": 3,
@@ -59,37 +59,59 @@
     {
       "id": 3,
       "title": "Run-to-run and question-sampling variance, estimated separately",
-      "status": "not started",
+      "status": "done",
       "detail": "",
-      "evidence": []
+      "evidence": [
+        "src/variance.py",
+        "reports/tables/variance_components.csv"
+      ]
     },
     {
       "id": 4,
       "title": "Hierarchical model with posterior means and 90% intervals",
-      "status": "not started",
+      "status": "done",
       "detail": "",
-      "evidence": []
+      "evidence": [
+        "src/model.py",
+        "reports/tables/posterior_summary.csv"
+      ]
     },
     {
       "id": 5,
       "title": "Raw vs shrunken ranking and adjacent-pair probabilities",
-      "status": "not started",
+      "status": "done",
       "detail": "",
-      "evidence": []
+      "evidence": [
+        "src/model.py",
+        "reports/tables/ranking_comparison.csv",
+        "reports/tables/adjacent_pairs.csv"
+      ]
     },
     {
       "id": 6,
       "title": "Minimum detectable gap as a curve over N",
-      "status": "not started",
+      "status": "done",
       "detail": "",
-      "evidence": []
+      "evidence": [
+        "src/variance.py",
+        "reports/tables/min_detectable_gap.csv"
+      ]
     },
     {
       "id": 7,
       "title": "Four figures, PNG and SVG",
-      "status": "not started",
+      "status": "done",
       "detail": "",
-      "evidence": []
+      "evidence": [
+        "reports/figures/fig1_raw_vs_shrunken.png",
+        "reports/figures/fig2_pairwise_heatmap.png",
+        "reports/figures/fig3_min_detectable_gap.png",
+        "reports/figures/fig4_ranked_dots.png",
+        "reports/figures/fig1_raw_vs_shrunken.svg",
+        "reports/figures/fig2_pairwise_heatmap.svg",
+        "reports/figures/fig3_min_detectable_gap.svg",
+        "reports/figures/fig4_ranked_dots.svg"
+      ]
     },
     {
       "id": 8,
@@ -113,7 +135,7 @@
       "id": 10,
       "title": "README: one command, pinned dependencies, citation",
       "status": "in progress",
-      "detail": "Missing: make all covers every stage (not yet: variance.py, model.py, figures.py, writeup.py)",
+      "detail": "Missing: make all covers every stage (not yet: writeup.py)",
       "evidence": [
         "README.md",
         "requirements.txt",
@@ -131,26 +153,26 @@
     {
       "id": 2,
       "title": "Sampler diagnostics: R-hat below 1.01, no divergences",
-      "status": "not run",
-      "detail": ""
+      "status": "pass",
+      "detail": "Max R-hat 1.006, 0 divergences."
     },
     {
       "id": 3,
       "title": "Simulation: 90% intervals cover about 90%",
-      "status": "not run",
-      "detail": ""
+      "status": "pass",
+      "detail": "90% intervals covered the truth 89.1% of the time."
     },
     {
       "id": 4,
       "title": "Shrinkage sanity test",
-      "status": "not run",
-      "detail": ""
+      "status": "pass",
+      "detail": "4 tests passed."
     },
     {
       "id": 5,
       "title": "Progress page renders at 390px with no console errors",
       "status": "pass",
-      "detail": "Rendered at 390px, 0 console errors, 3 done items matched to files."
+      "detail": "Rendered at 390px, 0 console errors, 8 done items matched to files."
     },
     {
       "id": 6,
@@ -160,32 +182,52 @@
     }
   ],
   "tests": {
-    "passed": 21,
+    "passed": 29,
     "failed": 0,
     "skipped": 0
   },
-  "headline_numbers": [],
+  "headline_numbers": [
+    {
+      "label": "Model versions that cannot be separated from the top of GPQA Diamond at 90% confidence, leader included",
+      "value": "17 of 349"
+    },
+    {
+      "label": "Smallest gap a 198-question benchmark can resolve at 80% accuracy, one run per model",
+      "value": "5.2 points"
+    },
+    {
+      "label": "Share of one run's variance on GPQA Diamond that is run-to-run noise (lower bound needing no run count)",
+      "value": "40% (35%)"
+    }
+  ],
   "open_questions": [
     {
-      "id": "summary-only-data",
+      "id": "phase2-review",
       "blocking": true,
-      "question": "The download has one row per model per benchmark (a mean and a standard error over all runs), not one row per run. Run counts and run-to-run variance can still be recovered from those two numbers. OK to proceed on that basis?",
-      "default": "Proceed as proposed in section 8 of the data audit.",
+      "question": "Review the model diagnostics and the four figures before the write-up starts.",
+      "default": "None. The write-up waits for your go.",
+      "where": "reports/model_diagnostics.md"
+    },
+    {
+      "id": "single-run-finding",
+      "blocking": true,
+      "question": "You asked for a finding that evaluation shifted to single runs in 2026 H2, so run-to-run variance cannot be estimated for most recent models. The data does not show a shift. The 167 single-run rows are one batch from July and August 2026, 133 of them models released earlier, and every row started since September 2026 has two or more runs. OK to write it that way?",
+      "default": "Write what the data shows: about a third of GPQA Diamond and OTIS rows have a single run and no run-to-run estimate, most of them from one batch.",
       "where": "reports/data_audit.md"
     },
     {
-      "id": "audit-review",
-      "blocking": true,
-      "question": "Review the data audit and the benchmark choice (GPQA Diamond, OTIS Mock AIME 2024-2025, MATH Level 5) before modeling starts.",
-      "default": "None. Phase 2 waits for your go.",
-      "where": "reports/data_audit.md"
-    },
-    {
-      "id": "unverified-rows",
+      "id": "otis-ceiling",
       "blocking": false,
-      "question": "30 rows have rounded or irregular scores, so their run counts cannot be checked. Some sit near the top of GPQA Diamond. Keep them in the ranking or drop them?",
-      "default": "Keep them in the ranking using the published standard error. Leave them out of the variance split.",
-      "where": "reports/tables/audit_flagged_rows.csv"
+      "question": "20 OTIS versions score 100% with a standard error of 0. The model counts each as 45 of 45, which ranks them below 8-run versions at 99.7%. Keep that conservative treatment, or assume they had 8 runs like other rows from the same months?",
+      "default": "Keep it, and say in the limitations that the order at the top of OTIS is not informative.",
+      "where": "reports/model_diagnostics.md"
+    },
+    {
+      "id": "otis-top-coverage",
+      "blocking": false,
+      "question": "In simulation, the 90% intervals for the top 15 on OTIS cover the truth about 75% of the time (89% on GPQA Diamond, 88% on MATH Level 5). Near the ceiling the published standard errors rest on one or two missed questions. Add a smoothing step for those standard errors, or leave it and say so?",
+      "default": "Leave it and say so. Figures 2 and 4 use GPQA Diamond, and the write-up will not draw conclusions from the top of OTIS.",
+      "where": "reports/model_diagnostics.md"
     },
     {
       "id": "pages",
@@ -207,35 +249,28 @@
       "question": "Include the cross-benchmark model (refinement 11) in the first version?",
       "default": "No. Hard requirements first, then ask again.",
       "where": null
-    },
-    {
-      "id": "language",
-      "blocking": false,
-      "question": "Python or R?",
-      "default": "Python, with NumPyro for the hierarchical model.",
-      "where": "reports/decisions.md"
     }
   ],
   "figures": [
     {
       "title": "Raw scores vs shrunken estimates",
       "path": "figures/fig1_raw_vs_shrunken.png",
-      "exists": false
+      "exists": true
     },
     {
       "title": "Probability A beats B",
       "path": "figures/fig2_pairwise_heatmap.png",
-      "exists": false
+      "exists": true
     },
     {
       "title": "Minimum detectable gap",
       "path": "figures/fig3_min_detectable_gap.png",
-      "exists": false
+      "exists": true
     },
     {
       "title": "Ranked dot plot for non-specialists",
       "path": "figures/fig4_ranked_dots.png",
-      "exists": false
+      "exists": true
     }
   ]
 }
