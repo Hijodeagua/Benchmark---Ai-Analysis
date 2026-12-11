@@ -2,8 +2,8 @@
 
 fig1_raw_vs_shrunken     published score vs model estimate with 90% intervals, top 15 per benchmark
 fig2_pairwise_heatmap    P(row model beats column model) among the top 15 on GPQA Diamond
-fig3_min_detectable_gap  smallest gap a benchmark of N questions can resolve, with the
-                         question-correlation sensitivity
+fig3_min_detectable_gap  observed score gap at which P(higher-scoring model is truly better)
+                         reaches 90%, by benchmark size, with the question-correlation sensitivity
 fig4_ranked_dots         plain-language ranked dot plot for GPQA Diamond
 
 Titles and annotations are built from the tables, so a figure cannot state a number the
@@ -38,6 +38,7 @@ ORDINAL3 = ["#84b9f3", "#257de0", "#0e3d7e"]
 ORDINAL4 = ["#0e3d7e", "#1b64be", "#338ced", "#84b9f3"]
 
 FOCUS = "gpqa_diamond"          # benchmark for figures 2 and 4
+CEILING = "otis_mock_aime"      # benchmark whose top rows sit at 100%; figure 1 carries a caveat
 FOCUS_PLAIN = "science"         # plain-language description of its subject
 RANKED_ROWS = 25
 CALLED = 0.90
@@ -108,9 +109,9 @@ def interval_marks(ax, y, mean, lo, hi, color) -> None:
 # ------------------------------------------------------------------ figure 1
 
 
-def fig1(post: pd.DataFrame, ranking: pd.DataFrame) -> None:
-    """posterior_summary.csv, ranking_comparison.csv"""
-    fig, axes = plt.subplots(len(ed.CHOSEN), 1, figsize=(7.6, 11.6), sharex=True)
+def fig1(post: pd.DataFrame, ranking: pd.DataFrame, simsum: pd.DataFrame) -> None:
+    """posterior_summary.csv, ranking_comparison.csv, simulation_summary.csv"""
+    fig, axes = plt.subplots(len(ed.CHOSEN), 1, figsize=(7.6, 12.3), sharex=True)
     typical = ranking.median_abs_shift.max() * 100
     top = header(
         fig,
@@ -147,7 +148,26 @@ def fig1(post: pd.DataFrame, ranking: pd.DataFrame) -> None:
             ax.text(1.06, yi, "unknown" if pd.isna(k) else f"{int(k)}", transform=ax.get_yaxis_transform(), fontsize=8.5, color=INK2, va="center", ha="center")
         ax.tick_params(axis="x", labelbottom=True)
     axes[-1].set_xlabel("Accuracy (%)")
-    fig.subplots_adjust(left=0.30, right=0.885, top=top - 0.075, bottom=0.045, hspace=0.32)
+    # caveat under the ceiling panel; the panels below it move down into the room kept at the bottom
+    h = fig.get_figheight() * 72
+    room = 50 / h
+    fig.subplots_adjust(left=0.30, right=0.885, top=top - 0.071, bottom=0.042 + room, hspace=0.34)
+    keys = [b.key for b in ed.CHOSEN]
+    i = keys.index(CEILING)
+    for ax in axes[i + 1:]:
+        box = ax.get_position()
+        ax.set_position([box.x0, box.y0 - room, box.width, box.height])
+    r = ranking[ranking.benchmark == CEILING].iloc[0]
+    cover = simsum[(simsum.benchmark == CEILING) & (simsum.scenario == "independent")].coverage_estimated_top15.iloc[0]
+    short = ed.CHOSEN[i].name.split(" ")[0]
+    y0 = axes[i].get_position().y0 - 27 / h
+    fig.text(0.02, y0, f"Read this panel with care: the top of {short} is at the ceiling.", fontsize=8.5, fontweight="bold", color=INK, va="top")
+    fig.text(
+        0.02, y0 - 12.5 / h,
+        f"{int(r.raw_ties_at_top_score)} versions score 100%, so the order shown here is not informative. In a simulation check,\n"
+        f"the 90% intervals for the top {TOP_N} on this benchmark covered the true value {cover * 100:.0f}% of the time.",
+        fontsize=8.5, color=INK, va="top", linespacing=1.4,
+    )
     save(fig, "fig1_raw_vs_shrunken")
 
 
@@ -221,10 +241,10 @@ def fig3(gaps: pd.DataFrame) -> None:
     fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(10.6, 6.0), sharey=True)
     top = header(
         fig,
-        f"At 80% accuracy, two models must differ by {at(n_list[1], mid):.1f} points on {n_list[1]} questions, "
-        f"or {at(n_list[2], mid):.1f} on {n_list[2]:,}, to be told apart",
-        "Smallest true gap at which the probability that the higher-scoring model is really better reaches 90%. One run per model. "
-        f"The stricter rule, a 90% interval for the gap that excludes zero, needs gaps {Z_CI90 / Z_P90:.2f} times larger.",
+        f"At 80% accuracy, two scores must be {at(n_list[1], mid):.1f} points apart on {n_list[1]} questions, "
+        f"or {at(n_list[2], mid):.1f} on {n_list[2]:,}, to rank the two models with 90% confidence",
+        "The observed score gap at which the probability that the higher-scoring model is truly better reaches 90%. One run per model. "
+        f"The stricter rule, a 90% interval for the true gap that excludes zero, needs score gaps {Z_CI90 / Z_P90:.2f} times larger.",
         width=98,
     )
     fig.subplots_adjust(left=0.065, right=0.975, top=top - 0.125, bottom=0.085, wspace=0.10)
@@ -239,7 +259,7 @@ def fig3(gaps: pd.DataFrame) -> None:
         ax.set_yticks([0.5, 1, 2, 5, 10, 20], ["0.5", "1", "2", "5", "10", "20"])
         ax.minorticks_off()
         ax.set_xlabel("Questions in the benchmark")
-    ax_a.set_ylabel("Smallest gap that can be told apart (percentage points)")
+    ax_a.set_ylabel("Observed score gap needed (percentage points)")
 
     # left: accuracy levels, questions independent across models
     for n, nm in ns.items():
@@ -285,12 +305,12 @@ def fig4(post: pd.DataFrame) -> None:
     tied = g.p_leader_beats.isna() | (g.p_leader_beats < CALLED)
     k = int(tied.sum())
 
-    fig, ax = plt.subplots(figsize=(7.6, 8.2))
+    fig, ax = plt.subplots(figsize=(7.6, 8.4))
     top = header(
         fig,
         f"The top {k} AI models on this {FOCUS_PLAIN} test are too close to call",
         f"Each dot is the best estimate of how many questions a model gets right on {b.name}, a {b.n_questions}-question test. Each bar shows "
-        "where its true score probably lies (9 chances in 10). A different set of questions, or a rerun, could reorder the blue models.",
+        f"where its true score probably lies (9{NBSP}chances in{NBSP}10). A different set of questions, or a rerun, could reorder the blue models.",
         width=72,
     )
     handles = [
@@ -298,20 +318,25 @@ def fig4(post: pd.DataFrame) -> None:
         Line2D([0], [0], color=GRAY, lw=2, marker="o", ms=7.5, mec="white", mew=1.5, label="Probably below the top model"),
     ]
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.012, top + 0.006), ncols=2, handletextpad=0.5, columnspacing=1.6)
+    fig.text(
+        0.02, top - 0.034,
+        f"Colour rule: grey when the chance that the top model is truly the better of the two is at least {CALLED * 100:.0f}%, blue when it is lower.",
+        fontsize=8.5, color=INK, va="top",
+    )
     y = rows_axis(ax, g.model_version)
     for mask, color in ((tied, BLUE), (~tied, GRAY)):
         s = g[mask.to_numpy()]
         interval_marks(ax, y[mask.to_numpy()], s.post_mean * 100, s.lo90 * 100, s.hi90 * 100, color)
     ax.set_xlabel("Questions answered correctly (%)")
     ax.set_xlim(np.floor(g.lo90.min() * 100) - 0.5, np.ceil(g.hi90.max() * 100) + 0.5)
-    fig.subplots_adjust(left=0.31, right=0.97, top=top - 0.055, bottom=0.07)
+    fig.subplots_adjust(left=0.31, right=0.97, top=top - 0.078, bottom=0.07)
     save(fig, "fig4_ranked_dots")
 
 
 def main() -> None:
     style()
     post = pd.read_csv(TABLES / "posterior_summary.csv")
-    fig1(post, pd.read_csv(TABLES / "ranking_comparison.csv"))
+    fig1(post, pd.read_csv(TABLES / "ranking_comparison.csv"), pd.read_csv(TABLES / "simulation_summary.csv"))
     fig2(pd.read_csv(TABLES / "pairwise_top.csv"))
     fig3(pd.read_csv(TABLES / "min_detectable_gap.csv"))
     fig4(post)

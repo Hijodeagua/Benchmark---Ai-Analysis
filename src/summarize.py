@@ -16,13 +16,15 @@ import hmodel as hm
 from audit import md_table
 from model import DISTINGUISHABLE
 from simulate import REPS, SHARED_RHO
-from variance import RHOS, TOP_N, Z_CI90, Z_P90
+from variance import RHOS, RUNS, TOP_N, Z_CI90, Z_P90, effective_n
 
 REPORTS = ed.ROOT / "reports"
 TABLES = REPORTS / "tables"
 VERIF = REPORTS / "verification"
 BATCH = ("2026-07", "2026-09")      # start-date window of the single-run batch, [from, to)
 RHAT_MAX, COVERAGE_TOL = 1.01, 0.03
+GAP_ACCURACY = 0.8                  # accuracy at which the minimum detectable gap is quoted
+STRICT = 0.95                       # stricter threshold reported next to the 0.90 one
 
 
 def table(name: str) -> pd.DataFrame:
@@ -42,6 +44,7 @@ def single_run_facts(aset: pd.DataFrame) -> dict:
     return {
         "rows": len(g),
         "single_run_rows": len(single),
+        "batch_window_start": BATCH[0], "batch_window_end": BATCH[1],
         "single_run_by_benchmark": {k: int(v) for k, v in single.benchmark.value_counts().items()},
         "batch_rows": len(batch),
         "batch_first_start": batch.started_at.min()[:10],
@@ -73,6 +76,7 @@ def collect() -> dict:
     var, gaps, observed = table("variance_summary"), table("min_detectable_gap"), table("min_detectable_gap_observed")
     ranking, adj, hyper, robust, post = table("ranking_comparison"), table("adjacent_summary"), table("hyperparameters"), table("robust_check"), table("posterior_summary")
     coefs, dropped, pairs = table("trend_coefficients"), table("model_dropped_rows"), table("adjacent_pairs")
+    trend, simsum, ptop = table("trend_comparison"), table("simulation_summary"), table("pairwise_top")
 
     def gap(n, a, rho=0.0, runs=1, col="gap_p90"):
         return float(gaps[(gaps.n_questions == n) & (gaps.accuracy == a) & (gaps.rho == rho) & (gaps.runs == runs)][col].iloc[0])
@@ -84,9 +88,14 @@ def collect() -> dict:
         a = adj[adj.benchmark == b.key]
         p = post[post.benchmark == b.key]
         fam_sizes = p.family.value_counts()
+        eight = p[p.runs == 8].n_eff
+        tr = trend[trend.benchmark == b.key].set_index("trend")
         benchmarks[b.key] = {
             "name": b.name, "n_questions": b.n_questions,
             "rows_in_data": int(v.rows_total), "rows_modelled": int(r["rows"]), "rows_with_variance_split": int(v.rows_with_split),
+            "median_published_stderr": float(p.stderr.median()),
+            "n_eff_8_run_rows": {"rows": int(len(eight)), "q25": float(eight.quantile(0.25)), "median": float(eight.median()), "q75": float(eight.quantile(0.75))},
+            "answers_in_8_runs": 8 * b.n_questions,
             "families": int(len(fam_sizes)), "families_with_2plus_versions": int((fam_sizes >= 2).sum()),
             "versions_in_shared_families": int(fam_sizes[fam_sizes >= 2].sum()),
             "variance": {
@@ -94,16 +103,21 @@ def collect() -> dict:
                 "question_se_est": float(v.question_se_est_median), "question_se_upper": float(v.question_se_upper_median),
                 "run_share_est": float(v.run_share_est_median), "run_share_lower": float(v.run_share_lower_median),
                 "se_ratio_8_runs": float(v.se_ratio_8_runs), "se_ratio_infinite_runs": float(v.se_ratio_infinite_runs),
+                "se_reduction_8_runs": float(1 - v.se_ratio_8_runs),
             },
-            "gap_80pct_one_run": {f"rho_{rho:g}": gap(b.n_questions, 0.8, rho) for rho in RHOS},
-            "gap_80pct_one_run_two_sided": gap(b.n_questions, 0.8, col="gap_ci90"),
-            "gap_80pct_eight_runs": gap(b.n_questions, 0.8, runs=8),
+            "gap_80pct_one_run": {f"rho_{rho:g}": gap(b.n_questions, GAP_ACCURACY, rho) for rho in RHOS},
+            "gap_80pct_one_run_two_sided": gap(b.n_questions, GAP_ACCURACY, col="gap_ci90"),
+            "gap_80pct_eight_runs": gap(b.n_questions, GAP_ACCURACY, runs=8),
             "gap_95pct_one_run": gap(b.n_questions, 0.95),
             "top15": {
                 "score_range": float(o.top_score_range), "median_stderr": None if pd.isna(o.top_median_stderr) else float(o.top_median_stderr),
                 "gap_needed": None if pd.isna(o.gap_p90) else float(o.gap_p90), "rows_at_100pct": int(o.top_rows_with_stderr_0),
             },
             "hyper": {name: {"mean": float(h.loc[name, "mean"]), "lo90": float(h.loc[name, "lo90"]), "hi90": float(h.loc[name, "hi90"])} for name in ("tau", "sigma_family")},
+            # version SD converted from logits to accuracy at the reference accuracy (delta method)
+            "tau_points_at_gap_accuracy": float(h.loc["tau", "mean"]) * GAP_ACCURACY * (1 - GAP_ACCURACY),
+            "spline_minus_linear": {"elpd_diff": float(tr.loc["spline", "elpd_loo"] - tr.loc["linear", "elpd_loo"]), "dse": float(tr.dse.max()),
+                                    "in_se": float((tr.loc["spline", "elpd_loo"] - tr.loc["linear", "elpd_loo"]) / tr.dse.max())},
             "trend_slope_logit_per_year": float(coefs[(coefs.benchmark == b.key) & (coefs.coefficient == 1)]["mean"].iloc[0]) if diag["trend"] == "linear" else None,
             "shrinkage": {
                 "median_abs_shift": float(r.median_abs_shift), "p90_abs_shift": float(r.p90_abs_shift), "max_abs_shift": float(r.max_abs_shift),
@@ -117,6 +131,7 @@ def collect() -> dict:
                 "leader_raw": r.leader_raw, "leader_shrunken": r.leader_shrunken, "leader_p_best": float(r.leader_p_best),
                 "raw_ties_at_top_score": int(r.raw_ties_at_top_score), "not_distinguishable_from_leader": int(r.not_distinguishable_from_leader),
                 "tied_for_first": int(r.not_distinguishable_from_leader) + 1,
+                "tied_for_first_strict": int((p.p_leader_beats.isna() | (p.p_leader_beats < STRICT)).sum()),
                 "median_adjacent_gap": float(pairs[pairs.benchmark == b.key].post_gap.median()),
                 "median_ranks_to_separate": float(r.median_ranks_to_separate), "median_gap_to_separate": float(r.median_gap_to_separate),
                 "top15_median_ranks_to_separate": float(r.top15_median_ranks_to_separate), "top15_median_gap_to_separate": float(r.top15_median_gap_to_separate),
@@ -129,22 +144,41 @@ def collect() -> dict:
             "robust_max_change": float(robust[robust.benchmark == b.key].max_abs_change.iloc[0]),
         }
 
-    g, m = benchmarks["gpqa_diamond"], benchmarks["math_level_5"]
-    adj0 = g["adjacent"]["all"]["rho_0"]
+    g, o, m = benchmarks["gpqa_diamond"], benchmarks["otis_mock_aime"], benchmarks["math_level_5"]
+    top = ptop[(ptop.benchmark == "gpqa_diamond") & (ptop.row_rank < ptop.col_rank)].p_row_beats_col
+    top_pairs = {"top_n": TOP_N, "pairs": int(len(top)), "ranked": int((top >= DISTINGUISHABLE).sum()), "highest_probability": float(top.max())}
+    ind = simsum[simsum.scenario == "independent"].set_index("benchmark")
+    # one question missed in one of 8 runs on the 45-question benchmark: the published numbers and the effective sample size they imply
+    n_q, k = o["n_questions"], RUNS[-1]
+    q_means = np.r_[np.ones(n_q - 1), (k - 1) / k]
+    one_miss = float(effective_n(q_means.mean(), q_means.std(ddof=1) / np.sqrt(n_q), n_q))
+    g0 = g["gap_80pct_one_run"]["rho_0"]
     return {
         "note": "Written by src/summarize.py. Every number quoted in reports/ and docs/ comes from here or from a table in reports/tables/.",
         "headline": [
             {"label": "Model versions that cannot be separated from the top of GPQA Diamond at 90% confidence, leader included", "value": f"{g['ranking']['tied_for_first']} of {g['rows_modelled']}"},
-            {"label": "Smallest gap a 198-question benchmark can resolve at 80% accuracy, one run per model", "value": f"{pts(g['gap_80pct_one_run']['rho_0'], 1)} points"},
-            {"label": "Share of one run's variance on GPQA Diamond that is run-to-run noise (lower bound needing no run count)", "value": f"{g['variance']['run_share_est'] * 100:.0f}% ({g['variance']['run_share_lower'] * 100:.0f}%)"},
+            {"label": f"Pairs among the top {TOP_N} on GPQA Diamond that can be ranked at 90% confidence. The highest probability is {top_pairs['highest_probability'] * 100:.0f}%.", "value": f"{top_pairs['ranked']} of {top_pairs['pairs']}"},
+            {"label": f"Score gap, in points, at which the higher-scoring model is truly better with 90% probability: {GAP_ACCURACY * 100:.0f}% accuracy, one run each, on "
+                      + ", ".join(f"{b['n_questions']:,}" for b in (o, g, m)) + " questions",
+             "value": " / ".join(pts(b["gap_80pct_one_run"]["rho_0"], 1) for b in (o, g, m))},
         ],
-        "criteria": {"distinguishable_probability": DISTINGUISHABLE, "z_one_sided": float(Z_P90), "z_two_sided": float(Z_CI90), "two_sided_ratio": float(Z_CI90 / Z_P90)},
+        "criteria": {
+            "distinguishable_probability": DISTINGUISHABLE, "strict_probability": STRICT, "z_one_sided": float(Z_P90), "z_two_sided": float(Z_CI90),
+            "two_sided_ratio": float(Z_CI90 / Z_P90), "gap_accuracy": GAP_ACCURACY, "runs_reference": RUNS[-1], "correlations": RHOS, "benchmarks": len(ed.CHOSEN),
+        },
         "data": {
             "retrieved_at_utc": facts["retrieved_at_utc"], "analysis_rows": facts["analysis_rows"], "rows_unverified": facts["rows_unverified"],
             "run_count_exact_share": facts["run_count_exact_share"], "run_count_half_share": facts["run_count_half_share"],
             "dropped_from_model": dropped[["benchmark", "model_version", "reason"]].to_dict("records"),
+            "max_runs_searched": ed.K_MAX,
         },
         "single_run": single_run_facts(aset),
+        "gpqa_top_pairs": top_pairs,
+        "largest_spline_lead_in_se": max(b["spline_minus_linear"]["in_se"] for b in benchmarks.values()),
+        # what an assumed correlation buys: smaller gap, and the multiple of questions that would do the same under independence
+        "paired_gain": {f"rho_{rho:g}": {"gap_reduction": 1 - g["gap_80pct_one_run"][f"rho_{rho:g}"] / g0, "question_multiple": (g0 / g["gap_80pct_one_run"][f"rho_{rho:g}"]) ** 2} for rho in RHOS[1:]},
+        "ceiling_example": {"runs": k, "questions": n_q, "answers": k * n_q, "correct_one_miss": k * n_q - 1, "n_eff_one_miss": one_miss, "n_eff_no_miss": n_q},
+        "simulation_estimated_top15": {key: float(ind.loc[key, "coverage_estimated_top15"]) for key in benchmarks},
         "gap_run_share_by_accuracy": {f"{a:g}": float(gaps[gaps.accuracy == a].run_share.iloc[0]) for a in sorted(gaps.accuracy.unique())},
         "benchmarks": benchmarks,
         "diagnostics": diag,
@@ -287,7 +321,7 @@ def diagnostics_md(res: dict) -> str:
     sh = sim["shared_questions"]
     g, o, m = B["gpqa_diamond"], B["otis_mock_aime"], B["math_level_5"]
     worst_tail = fits.loc[fits.min_ess_tail.idxmin()]
-    sr = res["single_run"]
+    sr, ce = res["single_run"], res["ceiling_example"]
 
     # facts behind sentences that are not simple fill-ins; the build stops if one no longer holds
     wide = trend.pivot(index="benchmark", columns="trend", values=["elpd_loo", "dse"])
@@ -325,7 +359,7 @@ b0, b1    ~ Normal(0, {hm.PRIOR_COEF_SD:g})
 tau, sigma_family ~ HalfNormal({hm.PRIOR_SCALE_SD:g})
 ```
 
-- **Likelihood.** `n_eff` is the binomial sample size whose variance equals the published standard error. Epoch's standard error is clustered by question, so 8 runs of 198 questions count as roughly 200 to 280 effective questions, not 1,584. A single-run row gets exactly the number of questions. The term enters the log density as `s log p + (n_eff - s) log(1 - p)` with non-integer counts.
+- **Likelihood.** `n_eff` is the binomial sample size whose variance equals the published standard error. Epoch's standard error is clustered by question, so the {g['n_eff_8_run_rows']['rows']} GPQA Diamond rows with 8 runs count as {g['n_eff_8_run_rows']['q25']:.0f} to {g['n_eff_8_run_rows']['q75']:.0f} effective questions (middle half of rows, median {g['n_eff_8_run_rows']['median']:.0f}), not {g['answers_in_8_runs']:,}. A single-run row gets exactly the number of questions. The term enters the log density as `s log p + (n_eff - s) log(1 - p)` with non-integer counts.
 - **Rows at 100% or 0%.** Their published standard error is 0, so the run count cannot be recovered. They enter as n of n questions (one run's worth of evidence). This is the conservative choice and it has a visible side effect on OTIS, described in section 11.
 - **Rows with irregular scores.** The {res['data']['rows_unverified']} rows whose run count could not be checked enter with their published standard error like every other row. They are left out of the variance decomposition only.
 - **Pooling.** Estimates are pulled toward a release-date trend plus a family effect, not toward one benchmark mean. Family is `model_group` from Epoch's `model_metadata.csv`, which matched every row. It groups the same underlying model at different reasoning settings.
@@ -407,7 +441,7 @@ Reading the table:
 
 - Coverage by benchmark is {', '.join(f"{sim['by_benchmark'][k]:.3f}" for k in B)}, each within {COVERAGE_TOL} of 0.90. The truths come from the fitted prior, which is the favourable case for a Bayesian interval. The check is mainly of the likelihood approximation (`n_eff`) and of the rows at the boundary.
 - Single-run rows are covered at {sim['coverage_single_run_rows']:.3f} and rows at 0% or 100% at {sim['coverage_boundary_rows']:.3f}, so neither special case is where coverage is lost.
-- **The top of the ranking is covered less well, and on OTIS badly.** For the {TOP_N} versions the model ranks highest, the rows a reader looks at first, coverage is {top_est_by_bench}. For the {TOP_N} versions that are truly best it is {sim['coverage_true_top15_rows']:.3f} overall, which is expected to fall short because pooling pulls the best versions down toward the trend. The OTIS figure is a real defect. The likely cause, which I have not tested separately: near the ceiling a row's published standard error rests on one or two missed questions, so it understates question-sampling error and `n_eff` overstates the evidence. A score of 359 of 360 gets about 367 effective questions while 360 of 360 gets 45. Smoothing the standard errors toward a benchmark-level variance function would be the standard remedy. It is not done here.
+- **The top of the ranking is covered less well, and on OTIS badly.** For the {TOP_N} versions the model ranks highest, the rows a reader looks at first, coverage is {top_est_by_bench}. For the {TOP_N} versions that are truly best it is {sim['coverage_true_top15_rows']:.3f} overall, which is expected to fall short because pooling pulls the best versions down toward the trend. The OTIS figure is a real defect. The likely cause, which I have not tested separately: near the ceiling a row's published standard error rests on one or two missed questions, so it understates question-sampling error and `n_eff` overstates the evidence. With {ce['runs']} runs of {ce['questions']} questions, {ce['correct_one_miss']} correct answers of {ce['answers']} get {ce['n_eff_one_miss']:.0f} effective questions while {ce['answers']} of {ce['answers']} get {ce['n_eff_no_miss']}. Smoothing the standard errors toward a benchmark-level variance function would be the standard remedy. It is not done here.
 - Shared question difficulty leaves average coverage of single-model intervals at {sh['coverage']:.3f}, because correlation between models does not change any one model's sampling error. It does make replicates differ more: coverage within a single replicate ran from {sh['coverage_lowest_replicate']:.3f} to {sh['coverage_highest_replicate']:.3f}. When every model sees the same hard questions, all the intervals can miss in the same direction. The real data is one such replicate.
 
 {md_table(err_table)}
@@ -435,14 +469,14 @@ The brief asked for a test that estimates lie between the raw score and the benc
 
 ## 11. Known weak points
 
-1. **OTIS Mock AIME at the ceiling.** {o['ranking']['raw_ties_at_top_score']} versions score 100% with a standard error of 0. They enter as 45 of 45, so the model ranks 8-run rows at 99.7% above them (figure 1, middle panel). If those rows really have 8 runs, they belong on top. In simulation the intervals for the top {TOP_N} on OTIS cover {ind.loc['otis_mock_aime', 'coverage_estimated_top15'] * 100:.0f}% instead of 90% (section 9), so they are too narrow. The order among the {o['ranking']['tied_for_first']} OTIS versions that cannot be separated from the leader is not informative either way, and no adjacent pair on OTIS can be told apart at any assumed correlation.
+1. **OTIS Mock AIME at the ceiling.** {o['ranking']['raw_ties_at_top_score']} versions score 100% with a standard error of 0. They enter as 45 of 45, so the model ranks 8-run rows at {ce['correct_one_miss'] / ce['answers'] * 100:.1f}% above them (figure 1, middle panel). If those rows really have 8 runs, they belong on top. In simulation the intervals for the top {TOP_N} on OTIS cover {ind.loc['otis_mock_aime', 'coverage_estimated_top15'] * 100:.0f}% instead of 90% (section 9), so they are too narrow. The order among the {o['ranking']['tied_for_first']} OTIS versions that cannot be separated from the leader is not informative either way, and no adjacent pair on OTIS can be told apart at any assumed correlation.
 2. **Run counts are inferred.** The smallest run count consistent with a row's score and standard error equals the true count in about {res['data']['run_count_exact_share'] * 100:.0f}% of simulated rows and half of it in about {res['data']['run_count_half_share'] * 100:.0f}%. The ranking model does not use run counts, only standard errors. The variance split does, which is why every variance estimate is reported with a lower bound that needs no run count.
 3. **Single-run rows.** {sr['single_run_rows']} of {sr['rows']} rows on GPQA Diamond and OTIS have one run, so their run-to-run variance cannot be estimated. {sr['batch_rows']} of them were started between {sr['batch_first_start']} and {sr['batch_last_start']}, and {sr['batch_released_before_window']} of those are models released before July 2026. No row started since September 2026 has a single run ({sr['multi_run_started_since_batch']} have two or more, {sr['ceiling_started_since_batch']} are at 100% on OTIS).
 4. **The correlation sensitivity is an approximation**, as described in section 7. It assumes one correlation for every pair and similar scores within a pair.
 5. **Family effects rest on few versions.** On GPQA Diamond {g['families_with_2plus_versions']} of {g['families']} families have more than one version. For the rest the family and version effects are separated only by the priors.
 6. **A linear trend on the logit scale** cannot represent a change of pace. The spline was not clearly better, but it was not clearly worse.
 7. **MATH Level 5 stops in 2025.** Its newest model was released on {res['math_last_release']}, so its ranking says nothing about current models.
-8. **Minimum detectable gap uses a normal approximation** and one run-to-run share per accuracy level ({', '.join(f'{float(v) * 100:.0f}% at {float(k) * 100:.0f}% accuracy' for k, v in res['gap_run_share_by_accuracy'].items())}), taken as the median over multi-run rows scoring within 10 points of that level.
+8. **The minimum detectable gap** is the observed score gap at which the probability that the higher-scoring model is truly better reaches {DISTINGUISHABLE:.2f}. It uses a normal approximation, a flat prior on the true gap, the same accuracy for both models, and one run-to-run share per accuracy level ({', '.join(f'{float(v) * 100:.0f}% at {float(k) * 100:.0f}% accuracy' for k, v in res['gap_run_share_by_accuracy'].items())}), taken as the median over multi-run rows scoring within 10 points of that level.
 """
 
 

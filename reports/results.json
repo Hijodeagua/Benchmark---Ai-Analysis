@@ -6,19 +6,29 @@
       "value": "17 of 349"
     },
     {
-      "label": "Smallest gap a 198-question benchmark can resolve at 80% accuracy, one run per model",
-      "value": "5.2 points"
+      "label": "Pairs among the top 15 on GPQA Diamond that can be ranked at 90% confidence. The highest probability is 89%.",
+      "value": "0 of 105"
     },
     {
-      "label": "Share of one run's variance on GPQA Diamond that is run-to-run noise (lower bound needing no run count)",
-      "value": "40% (35%)"
+      "label": "Score gap, in points, at which the higher-scoring model is truly better with 90% probability: 80% accuracy, one run each, on 45, 198, 1,324 questions",
+      "value": "10.8 / 5.2 / 2.0"
     }
   ],
   "criteria": {
     "distinguishable_probability": 0.9,
+    "strict_probability": 0.95,
     "z_one_sided": 1.2815515655446004,
     "z_two_sided": 1.6448536269514722,
-    "two_sided_ratio": 1.2834861047924242
+    "two_sided_ratio": 1.2834861047924242,
+    "gap_accuracy": 0.8,
+    "runs_reference": 8,
+    "correlations": [
+      0.0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "benchmarks": 3
   },
   "data": {
     "retrieved_at_utc": "2026-12-11T15:04:21Z",
@@ -47,11 +57,14 @@
         "model_version": "glm-4.7-flash_none",
         "reason": "no release date"
       }
-    ]
+    ],
+    "max_runs_searched": 16
   },
   "single_run": {
     "rows": 680,
     "single_run_rows": 217,
+    "batch_window_start": "2026-07",
+    "batch_window_end": "2026-09",
     "single_run_by_benchmark": {
       "otis_mock_aime": 110,
       "gpqa_diamond": 107
@@ -69,6 +82,40 @@
     "otis_released_since_batch": 36,
     "otis_released_since_batch_at_ceiling": 16
   },
+  "gpqa_top_pairs": {
+    "top_n": 15,
+    "pairs": 105,
+    "ranked": 0,
+    "highest_probability": 0.89375
+  },
+  "largest_spline_lead_in_se": 1.1922624907956758,
+  "paired_gain": {
+    "rho_0.25": {
+      "gap_reduction": 0.08449939004395435,
+      "question_multiple": 1.1931161491077664
+    },
+    "rho_0.5": {
+      "gap_reduction": 0.1776358874198224,
+      "question_multiple": 1.4786714937824645
+    },
+    "rho_0.75": {
+      "gap_reduction": 0.2827663557182538,
+      "question_multiple": 1.9439213657527152
+    }
+  },
+  "ceiling_example": {
+    "runs": 8,
+    "questions": 45,
+    "answers": 360,
+    "correct_one_miss": 359,
+    "n_eff_one_miss": 367.1590909090896,
+    "n_eff_no_miss": 45
+  },
+  "simulation_estimated_top15": {
+    "gpqa_diamond": 0.8883333333333333,
+    "otis_mock_aime": 0.7516666666666667,
+    "math_level_5": 0.875
+  },
   "gap_run_share_by_accuracy": {
     "0.5": 0.4312053263628318,
     "0.8": 0.35256546731956584,
@@ -81,6 +128,14 @@
       "rows_in_data": 351,
       "rows_modelled": 349,
       "rows_with_variance_split": 227,
+      "median_published_stderr": 0.02445015597318985,
+      "n_eff_8_run_rows": {
+        "rows": 138,
+        "q25": 265.93258527412434,
+        "median": 282.0919085589305,
+        "q75": 321.3012948902452
+      },
+      "answers_in_8_runs": 1584,
       "families": 239,
       "families_with_2plus_versions": 66,
       "versions_in_shared_families": 176,
@@ -92,7 +147,8 @@
         "run_share_est": 0.402387855727086,
         "run_share_lower": 0.35065016080736383,
         "se_ratio_8_runs": 0.8049289572619435,
-        "se_ratio_infinite_runs": 0.7730537783834408
+        "se_ratio_infinite_runs": 0.7730537783834408,
+        "se_reduction_8_runs": 0.19507104273805653
       },
       "gap_80pct_one_run": {
         "rho_0": 0.05152031142307872,
@@ -121,6 +177,12 @@
           "hi90": 0.5850466843294224
         }
       },
+      "tau_points_at_gap_accuracy": 0.06318495164184147,
+      "spline_minus_linear": {
+        "elpd_diff": 2.0894628330279374,
+        "dse": 3.200745653782317,
+        "in_se": 0.6528050207797117
+      },
       "trend_slope_logit_per_year": 1.2174774096896246,
       "shrinkage": {
         "median_abs_shift": 0.003597577883743319,
@@ -143,6 +205,7 @@
         "raw_ties_at_top_score": 1,
         "not_distinguishable_from_leader": 16,
         "tied_for_first": 17,
+        "tied_for_first_strict": 24,
         "median_adjacent_gap": 0.001210973867024956,
         "median_ranks_to_separate": 26.0,
         "median_gap_to_separate": 0.045111637884253486,
@@ -196,6 +259,14 @@
       "rows_in_data": 329,
       "rows_modelled": 327,
       "rows_with_variance_split": 186,
+      "median_published_stderr": 0.04290254662948546,
+      "n_eff_8_run_rows": {
+        "rows": 137,
+        "q25": 63.35863377609111,
+        "median": 72.00986661794263,
+        "q75": 147.64976958525295
+      },
+      "answers_in_8_runs": 360,
       "families": 223,
       "families_with_2plus_versions": 59,
       "versions_in_shared_families": 163,
@@ -207,7 +278,8 @@
         "run_share_est": 0.4900434362934365,
         "run_share_lower": 0.4167001537055082,
         "se_ratio_8_runs": 0.7557856794377908,
-        "se_ratio_infinite_runs": 0.7141124307184153
+        "se_ratio_infinite_runs": 0.7141124307184153,
+        "se_reduction_8_runs": 0.24421432056220915
       },
       "gap_80pct_one_run": {
         "rho_0": 0.10806991696201339,
@@ -236,6 +308,12 @@
           "hi90": 1.053029687525928
         }
       },
+      "tau_points_at_gap_accuracy": 0.17069641679475986,
+      "spline_minus_linear": {
+        "elpd_diff": 4.880748085921368,
+        "dse": 4.093685848209585,
+        "in_se": 1.1922624907956758
+      },
       "trend_slope_logit_per_year": 2.9080556903576404,
       "shrinkage": {
         "median_abs_shift": 0.006899547224828828,
@@ -258,6 +336,7 @@
         "raw_ties_at_top_score": 20,
         "not_distinguishable_from_leader": 30,
         "tied_for_first": 31,
+        "tied_for_first_strict": 38,
         "median_adjacent_gap": 0.001436459234920917,
         "median_ranks_to_separate": 28.0,
         "median_gap_to_separate": 0.08641666994585323,
@@ -311,6 +390,14 @@
       "rows_in_data": 108,
       "rows_modelled": 108,
       "rows_with_variance_split": 91,
+      "median_published_stderr": 0.008645830099950826,
+      "n_eff_8_run_rows": {
+        "rows": 50,
+        "q25": 2031.4398027952009,
+        "median": 2234.27249796052,
+        "q75": 2593.410301902562
+      },
+      "answers_in_8_runs": 10592,
       "families": 94,
       "families_with_2plus_versions": 12,
       "versions_in_shared_families": 26,
@@ -322,7 +409,8 @@
         "run_share_est": 0.4432610962932664,
         "run_share_lower": 0.36469503377871276,
         "se_ratio_8_runs": 0.7823979427014056,
-        "se_ratio_infinite_runs": 0.7461493843103629
+        "se_ratio_infinite_runs": 0.7461493843103629,
+        "se_reduction_8_runs": 0.2176020572985944
       },
       "gap_80pct_one_run": {
         "rho_0": 0.01992356642596563,
@@ -351,6 +439,12 @@
           "hi90": 0.9684988418874814
         }
       },
+      "tau_points_at_gap_accuracy": 0.0942125621062047,
+      "spline_minus_linear": {
+        "elpd_diff": -0.5965501847240375,
+        "dse": 2.661349446248375,
+        "in_se": -0.22415327140333882
+      },
       "trend_slope_logit_per_year": 2.837423850079997,
       "shrinkage": {
         "median_abs_shift": 0.0003122075701753879,
@@ -373,6 +467,7 @@
         "raw_ties_at_top_score": 1,
         "not_distinguishable_from_leader": 5,
         "tied_for_first": 6,
+        "tied_for_first_strict": 6,
         "median_adjacent_gap": 0.0056962977179424445,
         "median_ranks_to_separate": 3.0,
         "median_gap_to_separate": 0.021872942135530482,

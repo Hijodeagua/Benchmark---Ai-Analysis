@@ -1,31 +1,10 @@
 [
   {
-    "id": "phase2-review",
-    "blocking": true,
-    "question": "Review the model diagnostics and the four figures before the write-up starts.",
-    "default": "None. The write-up waits for your go.",
-    "where": "reports/model_diagnostics.md"
-  },
-  {
-    "id": "single-run-finding",
-    "blocking": true,
-    "question": "You asked for a finding that evaluation shifted to single runs in 2026 H2, so run-to-run variance cannot be estimated for most recent models. The data does not show a shift. The 167 single-run rows are one batch from July and August 2026, 133 of them models released earlier, and every row started since September 2026 has two or more runs. OK to write it that way?",
-    "default": "Write what the data shows: about a third of GPQA Diamond and OTIS rows have a single run and no run-to-run estimate, most of them from one batch.",
-    "where": "reports/data_audit.md"
-  },
-  {
-    "id": "otis-ceiling",
+    "id": "refinements",
     "blocking": false,
-    "question": "20 OTIS versions score 100% with a standard error of 0. The model counts each as 45 of 45, which ranks them below 8-run versions at 99.7%. Keep that conservative treatment, or assume they had 8 runs like other rows from the same months?",
-    "default": "Keep it, and say in the limitations that the order at the top of OTIS is not informative.",
-    "where": "reports/model_diagnostics.md"
-  },
-  {
-    "id": "otis-top-coverage",
-    "blocking": false,
-    "question": "In simulation, the 90% intervals for the top 15 on OTIS cover the truth about 75% of the time (89% on GPQA Diamond, 88% on MATH Level 5). Near the ceiling the published standard errors rest on one or two missed questions. Add a smoothing step for those standard errors, or leave it and say so?",
-    "default": "Leave it and say so. Figures 2 and 4 use GPQA Diamond, and the write-up will not draw conclusions from the top of OTIS.",
-    "where": "reports/model_diagnostics.md"
+    "question": "The hard requirements are done. Go ahead with the refinements: a cross-benchmark model and a 300-word version for non-specialists?",
+    "default": "No. They wait for your go.",
+    "where": "reports/writeup.md"
   },
   {
     "id": "pages",
@@ -35,17 +14,10 @@
     "where": null
   },
   {
-    "id": "visibility",
+    "id": "otis-top-coverage",
     "blocking": false,
-    "question": "The repo is public, so work in progress is visible. Make it private until the write-up is done?",
-    "default": "Stay public.",
-    "where": null
-  },
-  {
-    "id": "cross-benchmark",
-    "blocking": false,
-    "question": "Include the cross-benchmark model (refinement 11) in the first version?",
-    "default": "No. Hard requirements first, then ask again.",
-    "where": null
+    "question": "You chose to leave the OTIS ceiling rows and standard errors as they are. If the top of OTIS matters later, the fix is to smooth the standard errors near the ceiling with a variance function. Want it?",
+    "default": "Leave it. Figure 1 and the limitations section say the top of OTIS should not be read.",
+    "where": "reports/model_diagnostics.md"
   }
 ]

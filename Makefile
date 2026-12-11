@@ -3,10 +3,9 @@ PYTHON ?= python3
 VENV := .venv
 PY := $(VENV)/bin/python
 
-.PHONY: all setup data audit variance model simulate summary figures status test check-page refresh clean
+.PHONY: all setup data audit variance model simulate summary figures writeup status test check-page fresh-clone refresh clean
 
-# The write-up stage (src/writeup.py) is added in phase 3.
-all: setup data audit variance model simulate summary figures status
+all: setup data audit variance model simulate summary figures writeup status
 
 setup: $(VENV)/.installed
 
@@ -41,8 +40,12 @@ summary: simulate
 figures: summary
 	$(PY) src/figures.py
 
+# reports/writeup.md and reports/explainer_notes.md, filled in from reports/results.json
+writeup: figures
+	$(PY) src/writeup.py
+
 # Runs the tests and rewrites docs/status.json from what exists on disk.
-status: figures
+status: writeup
 	$(PY) src/update_status.py
 
 test: setup
@@ -51,6 +54,12 @@ test: setup
 # Optional browser check of the progress page. Needs Node with Playwright.
 check-page:
 	node tests/check_progress_page.js
+	$(PY) src/update_status.py
+
+# Verification check 1: clone the pushed commit into a temporary directory, run `make all` there with a new
+# virtual environment, and compare what it regenerates with what is committed. About 20 minutes.
+fresh-clone:
+	$(PY) src/fresh_clone.py
 	$(PY) src/update_status.py
 
 # Pull the current ZIP from Epoch. Results will then differ from the committed reports.

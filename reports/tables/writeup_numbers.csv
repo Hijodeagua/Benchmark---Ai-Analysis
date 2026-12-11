@@ -1,0 +1,146 @@
+document,placeholder,text,source,format
+reports/writeup.md,n_bench,3,reports/results.json: criteria/benchmarks,int
+reports/writeup.md,gpqa,GPQA Diamond,reports/results.json: benchmarks/gpqa_diamond/name,str
+reports/writeup.md,gpqa_n,198,reports/results.json: benchmarks/gpqa_diamond/n_questions,int
+reports/writeup.md,otis,OTIS Mock AIME 2024-2025,reports/results.json: benchmarks/otis_mock_aime/name,str
+reports/writeup.md,otis_n,45,reports/results.json: benchmarks/otis_mock_aime/n_questions,int
+reports/writeup.md,math,MATH Level 5,reports/results.json: benchmarks/math_level_5/name,str
+reports/writeup.md,math_n,"1,324",reports/results.json: benchmarks/math_level_5/n_questions,int
+reports/writeup.md,rows,788,reports/results.json: data/analysis_rows,int
+reports/writeup.md,retrieved,11 December 2026,reports/results.json: data/retrieved_at_utc,date
+reports/writeup.md,tied,17,reports/results.json: benchmarks/gpqa_diamond/ranking/tied_for_first,int
+reports/writeup.md,gpqa_rows,349,reports/results.json: benchmarks/gpqa_diamond/rows_modelled,int
+reports/writeup.md,crit,90%,reports/results.json: criteria/distinguishable_probability,pct0
+reports/writeup.md,topn,15,reports/results.json: gpqa_top_pairs/top_n,int
+reports/writeup.md,top_ranked,0,reports/results.json: gpqa_top_pairs/ranked,int
+reports/writeup.md,top_pairs,105,reports/results.json: gpqa_top_pairs/pairs,int
+reports/writeup.md,top_max,89%,reports/results.json: gpqa_top_pairs/highest_probability,pct0
+reports/writeup.md,ranks,26,reports/results.json: benchmarks/gpqa_diamond/ranking/median_ranks_to_separate,int
+reports/writeup.md,ranks_gap,4.5,reports/results.json: benchmarks/gpqa_diamond/ranking/median_gap_to_separate,pts1
+reports/writeup.md,adj_g,2,reports/results.json: benchmarks/gpqa_diamond/adjacent/all/rho_0/distinguishable,int
+reports/writeup.md,adj_g_n,348,reports/results.json: benchmarks/gpqa_diamond/adjacent/all/rho_0/pairs,int
+reports/writeup.md,adj_o,0,reports/results.json: benchmarks/otis_mock_aime/adjacent/all/rho_0/distinguishable,int
+reports/writeup.md,adj_o_n,326,reports/results.json: benchmarks/otis_mock_aime/adjacent/all/rho_0/pairs,int
+reports/writeup.md,adj_m,17,reports/results.json: benchmarks/math_level_5/adjacent/all/rho_0/distinguishable,int
+reports/writeup.md,adj_m_n,107,reports/results.json: benchmarks/math_level_5/adjacent/all/rho_0/pairs,int
+reports/writeup.md,acc,80%,reports/results.json: criteria/gap_accuracy,pct0
+reports/writeup.md,gap_o,10.8,reports/results.json: benchmarks/otis_mock_aime/gap_80pct_one_run/rho_0,pts1
+reports/writeup.md,gap_g,5.2,reports/results.json: benchmarks/gpqa_diamond/gap_80pct_one_run/rho_0,pts1
+reports/writeup.md,gap_m,2.0,reports/results.json: benchmarks/math_level_5/gap_80pct_one_run/rho_0,pts1
+reports/writeup.md,top_range,2.5,reports/results.json: benchmarks/gpqa_diamond/top15/score_range,pts1
+reports/writeup.md,sd_g,2.00,reports/results.json: benchmarks/gpqa_diamond/variance/run_sd_est,pts2
+reports/writeup.md,sd_g_lb,1.87,reports/results.json: benchmarks/gpqa_diamond/variance/run_sd_lower,pts2
+reports/writeup.md,sh_g,40%,reports/results.json: benchmarks/gpqa_diamond/variance/run_share_est,pct0
+reports/writeup.md,sh_g_lb,35%,reports/results.json: benchmarks/gpqa_diamond/variance/run_share_lower,pct0
+reports/writeup.md,sd_o,2.98,reports/results.json: benchmarks/otis_mock_aime/variance/run_sd_est,pts2
+reports/writeup.md,sd_o_lb,2.71,reports/results.json: benchmarks/otis_mock_aime/variance/run_sd_lower,pts2
+reports/writeup.md,sh_o,49%,reports/results.json: benchmarks/otis_mock_aime/variance/run_share_est,pct0
+reports/writeup.md,sh_o_lb,42%,reports/results.json: benchmarks/otis_mock_aime/variance/run_share_lower,pct0
+reports/writeup.md,sd_m,0.77,reports/results.json: benchmarks/math_level_5/variance/run_sd_est,pts2
+reports/writeup.md,sd_m_lb,0.67,reports/results.json: benchmarks/math_level_5/variance/run_sd_lower,pts2
+reports/writeup.md,sh_m,44%,reports/results.json: benchmarks/math_level_5/variance/run_share_est,pct0
+reports/writeup.md,sh_m_lb,36%,reports/results.json: benchmarks/math_level_5/variance/run_share_lower,pct0
+reports/writeup.md,k8,8,reports/results.json: criteria/runs_reference,int
+reports/writeup.md,se_cut,20%,reports/results.json: benchmarks/gpqa_diamond/variance/se_reduction_8_runs,pct0
+reports/writeup.md,single,217,reports/results.json: single_run/single_run_rows,int
+reports/writeup.md,go_rows,680,reports/results.json: single_run/rows,int
+reports/writeup.md,batch,167,reports/results.json: single_run/batch_rows,int
+reports/writeup.md,d1,11 July,reports/results.json: single_run/batch_first_start,daymonth
+reports/writeup.md,d2,28 August 2026,reports/results.json: single_run/batch_last_start,date
+reports/writeup.md,batch_old,133,reports/results.json: single_run/batch_released_before_window,int
+reports/writeup.md,wstart,July 2026,reports/results.json: single_run/batch_window_start,month
+reports/writeup.md,since,81,reports/results.json: single_run/rows_started_since_batch,int
+reports/writeup.md,wend,September 2026,reports/results.json: single_run/batch_window_end,month
+reports/writeup.md,s_g,0.36,reports/results.json: benchmarks/gpqa_diamond/shrinkage/median_abs_shift,pts2
+reports/writeup.md,s_m,0.03,reports/results.json: benchmarks/math_level_5/shrinkage/median_abs_shift,pts2
+reports/writeup.md,s_o,0.69,reports/results.json: benchmarks/otis_mock_aime/shrinkage/median_abs_shift,pts2
+reports/writeup.md,se_g,2.4,reports/results.json: benchmarks/gpqa_diamond/median_published_stderr,pts1
+reports/writeup.md,tau_pts,6.3,reports/results.json: benchmarks/gpqa_diamond/tau_points_at_gap_accuracy,pts1
+reports/writeup.md,cov_g,14%,reports/results.json: benchmarks/gpqa_diamond/shrinkage/median_share_of_distance_covered,pct0
+reports/writeup.md,lead,0.69,reports/results.json: benchmarks/gpqa_diamond/shrinkage/top15_median_shift,pts2abs
+reports/writeup.md,fits,21,reports/results.json: diagnostics/fits,int
+reports/writeup.md,rhat,1.006,reports/results.json: diagnostics/max_rhat,dec3
+reports/writeup.md,div,0,reports/results.json: diagnostics/divergences,int
+reports/writeup.md,cov,89.1%,reports/results.json: simulation/coverage,pct1
+reports/writeup.md,rhos,"0, 0.25, 0.5 and 0.75",reports/results.json: criteria/correlations,all
+reports/writeup.md,gap25,4.7,reports/results.json: benchmarks/gpqa_diamond/gap_80pct_one_run/rho_0.25,pts1
+reports/writeup.md,gap50,4.2,reports/results.json: benchmarks/gpqa_diamond/gap_80pct_one_run/rho_0.5,pts1
+reports/writeup.md,gap75,3.7,reports/results.json: benchmarks/gpqa_diamond/gap_80pct_one_run/rho_0.75,pts1
+reports/writeup.md,a25,3,reports/results.json: benchmarks/gpqa_diamond/adjacent/all/rho_0.25/distinguishable,int
+reports/writeup.md,a50,4,reports/results.json: benchmarks/gpqa_diamond/adjacent/all/rho_0.5/distinguishable,int
+reports/writeup.md,a75,5,reports/results.json: benchmarks/gpqa_diamond/adjacent/all/rho_0.75/distinguishable,int
+reports/writeup.md,rho_hi,0.75,reports/results.json: criteria/correlations,last
+reports/writeup.md,mult,1.9,reports/results.json: paired_gain/rho_0.75/question_multiple,dec1
+reports/writeup.md,exact,88%,reports/results.json: data/run_count_exact_share,pct0
+reports/writeup.md,half,12%,reports/results.json: data/run_count_half_share,pct0
+reports/writeup.md,ties,20,reports/results.json: benchmarks/otis_mock_aime/ranking/raw_ties_at_top_score,int
+reports/writeup.md,cov_o,75%,reports/results.json: simulation_estimated_top15/otis_mock_aime,pct0
+reports/writeup.md,cov_gq,89%,reports/results.json: simulation_estimated_top15/gpqa_diamond,pct0
+reports/writeup.md,cov_mt,88%,reports/results.json: simulation_estimated_top15/math_level_5,pct0
+reports/writeup.md,fam2,66,reports/results.json: benchmarks/gpqa_diamond/families_with_2plus_versions,int
+reports/writeup.md,fam,239,reports/results.json: benchmarks/gpqa_diamond/families,int
+reports/writeup.md,math_last,October 2025,reports/results.json: math_last_release,month
+reports/writeup.md,dropped,4,reports/results.json: data/dropped_from_model,count
+reports/writeup.md,unver,30,reports/results.json: data/rows_unverified,int
+reports/writeup.md,two_sided,1.28,reports/results.json: criteria/two_sided_ratio,dec2
+reports/explainer_notes.md,k8,8,reports/results.json: criteria/runs_reference,int
+reports/explainer_notes.md,gpqa_n,198,reports/results.json: benchmarks/gpqa_diamond/n_questions,int
+reports/explainer_notes.md,answers,"1,584",reports/results.json: benchmarks/gpqa_diamond/answers_in_8_runs,int
+reports/explainer_notes.md,n8rows,138,reports/results.json: benchmarks/gpqa_diamond/n_eff_8_run_rows/rows,int
+reports/explainer_notes.md,gpqa,GPQA Diamond,reports/results.json: benchmarks/gpqa_diamond/name,str
+reports/explainer_notes.md,neff25,266,reports/results.json: benchmarks/gpqa_diamond/n_eff_8_run_rows/q25,int
+reports/explainer_notes.md,neff75,321,reports/results.json: benchmarks/gpqa_diamond/n_eff_8_run_rows/q75,int
+reports/explainer_notes.md,c_miss,359,reports/results.json: ceiling_example/correct_one_miss,int
+reports/explainer_notes.md,c_all,360,reports/results.json: ceiling_example/answers,int
+reports/explainer_notes.md,c_neff,367,reports/results.json: ceiling_example/n_eff_one_miss,int
+reports/explainer_notes.md,otis_n,45,reports/results.json: benchmarks/otis_mock_aime/n_questions,int
+reports/explainer_notes.md,kmax,16,reports/results.json: data/max_runs_searched,int
+reports/explainer_notes.md,exact,88%,reports/results.json: data/run_count_exact_share,pct0
+reports/explainer_notes.md,half,12%,reports/results.json: data/run_count_half_share,pct0
+reports/explainer_notes.md,single,217,reports/results.json: single_run/single_run_rows,int
+reports/explainer_notes.md,go_rows,680,reports/results.json: single_run/rows,int
+reports/explainer_notes.md,unver,30,reports/results.json: data/rows_unverified,int
+reports/explainer_notes.md,slope,1.22,reports/results.json: benchmarks/gpqa_diamond/trend_slope_logit_per_year,dec2
+reports/explainer_notes.md,tau,0.39,reports/results.json: benchmarks/gpqa_diamond/hyper/tau/mean,dec2
+reports/explainer_notes.md,tau_pts,6.3,reports/results.json: benchmarks/gpqa_diamond/tau_points_at_gap_accuracy,pts1
+reports/explainer_notes.md,acc,80%,reports/results.json: criteria/gap_accuracy,pct0
+reports/explainer_notes.md,sfam,0.51,reports/results.json: benchmarks/gpqa_diamond/hyper/sigma_family/mean,dec2
+reports/explainer_notes.md,se_g,2.4,reports/results.json: benchmarks/gpqa_diamond/median_published_stderr,pts1
+reports/explainer_notes.md,cov_g,14%,reports/results.json: benchmarks/gpqa_diamond/shrinkage/median_share_of_distance_covered,pct0
+reports/explainer_notes.md,cov_m,1%,reports/results.json: benchmarks/math_level_5/shrinkage/median_share_of_distance_covered,pct0
+reports/explainer_notes.md,math,MATH Level 5,reports/results.json: benchmarks/math_level_5/name,str
+reports/explainer_notes.md,spl,1.2,reports/results.json: largest_spline_lead_in_se,dec1
+reports/explainer_notes.md,fam2,66,reports/results.json: benchmarks/gpqa_diamond/families_with_2plus_versions,int
+reports/explainer_notes.md,fam,239,reports/results.json: benchmarks/gpqa_diamond/families,int
+reports/explainer_notes.md,rhos_pos,"0.25, 0.5 or 0.75",reports/results.json: criteria/correlations,all_but_first
+reports/explainer_notes.md,rho_hi,0.75,reports/results.json: criteria/correlations,last
+reports/explainer_notes.md,gap_g,5.2,reports/results.json: benchmarks/gpqa_diamond/gap_80pct_one_run/rho_0,pts1
+reports/explainer_notes.md,gap75,3.7,reports/results.json: benchmarks/gpqa_diamond/gap_80pct_one_run/rho_0.75,pts1
+reports/explainer_notes.md,adj_g,2,reports/results.json: benchmarks/gpqa_diamond/adjacent/all/rho_0/distinguishable,int
+reports/explainer_notes.md,a75,5,reports/results.json: benchmarks/gpqa_diamond/adjacent/all/rho_0.75/distinguishable,int
+reports/explainer_notes.md,adj_g_n,348,reports/results.json: benchmarks/gpqa_diamond/adjacent/all/rho_0/pairs,int
+reports/explainer_notes.md,rshare,35%,reports/results.json: gap_run_share_by_accuracy/0.8,pct0
+reports/explainer_notes.md,crit,90%,reports/results.json: criteria/distinguishable_probability,pct0
+reports/explainer_notes.md,reps,40,reports/results.json: simulation/replicates_per_benchmark,int
+reports/explainer_notes.md,cov,89.1%,reports/results.json: simulation/coverage,pct1
+reports/explainer_notes.md,ints,"31,360",reports/results.json: simulation/intervals,int
+reports/explainer_notes.md,sreps,20,reports/results.json: simulation/shared_questions/replicates_per_benchmark,int
+reports/explainer_notes.md,srho,0.5,reports/results.json: simulation/shared_questions/rho,g
+reports/explainer_notes.md,scov,89.4%,reports/results.json: simulation/shared_questions/coverage,pct1
+reports/explainer_notes.md,slo,65%,reports/results.json: simulation/shared_questions/coverage_lowest_replicate,pct0
+reports/explainer_notes.md,shi,96%,reports/results.json: simulation/shared_questions/coverage_highest_replicate,pct0
+reports/explainer_notes.md,topn,15,reports/results.json: gpqa_top_pairs/top_n,int
+reports/explainer_notes.md,cov_gq,89%,reports/results.json: simulation_estimated_top15/gpqa_diamond,pct0
+reports/explainer_notes.md,cov_mt,88%,reports/results.json: simulation_estimated_top15/math_level_5,pct0
+reports/explainer_notes.md,cov_o,75%,reports/results.json: simulation_estimated_top15/otis_mock_aime,pct0
+reports/explainer_notes.md,cov_single,89.6%,reports/results.json: simulation/coverage_single_run_rows,pct1
+reports/explainer_notes.md,cov_bound,91.0%,reports/results.json: simulation/coverage_boundary_rows,pct1
+reports/explainer_notes.md,top_adj_75,0,reports/results.json: benchmarks/gpqa_diamond/adjacent/top15/rho_0.75/distinguishable,int
+reports/explainer_notes.md,top_adj_n,14,reports/results.json: benchmarks/gpqa_diamond/adjacent/top15/rho_0.75/pairs,int
+reports/explainer_notes.md,scalled,99.2%,reports/results.json: simulation/shared_questions/pairs_called_share_correct,pct1
+reports/explainer_notes.md,icalled,95.6%,reports/results.json: simulation/pairs_called_share_correct,pct1
+reports/explainer_notes.md,robust,0.18,reports/results.json: benchmarks/gpqa_diamond/robust_top15_max_change,pts2
+reports/explainer_notes.md,cov_true,85%,reports/results.json: simulation/coverage_true_top15_rows,pct0
+reports/explainer_notes.md,tied,17,reports/results.json: benchmarks/gpqa_diamond/ranking/tied_for_first,int
+reports/explainer_notes.md,tied_strict,24,reports/results.json: benchmarks/gpqa_diamond/ranking/tied_for_first_strict,int
+reports/explainer_notes.md,strict,95%,reports/results.json: criteria/strict_probability,pct0
