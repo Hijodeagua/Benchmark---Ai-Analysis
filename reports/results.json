@@ -126,7 +126,7 @@
       "name": "GPQA Diamond",
       "n_questions": 198,
       "rows_in_data": 351,
-      "rows_modelled": 349,
+      "rows_modeled": 349,
       "rows_with_variance_split": 227,
       "median_published_stderr": 0.02445015597318985,
       "n_eff_8_run_rows": {
@@ -272,7 +272,7 @@
       "name": "OTIS Mock AIME 2024-2025",
       "n_questions": 45,
       "rows_in_data": 329,
-      "rows_modelled": 327,
+      "rows_modeled": 327,
       "rows_with_variance_split": 186,
       "median_published_stderr": 0.04290254662948546,
       "n_eff_8_run_rows": {
@@ -418,7 +418,7 @@
       "name": "MATH Level 5",
       "n_questions": 1324,
       "rows_in_data": 108,
-      "rows_modelled": 108,
+      "rows_modeled": 108,
       "rows_with_variance_split": 91,
       "median_published_stderr": 0.008645830099950826,
       "n_eff_8_run_rows": {

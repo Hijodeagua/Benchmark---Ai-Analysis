@@ -1,9 +1,9 @@
 {
   "project": "Benchmark uncertainty analysis",
   "repo_url": "https://github.com/Hijodeagua/Benchmark---Ai-Analysis",
-  "updated_at_utc": "2026-12-11T18:44:16Z",
+  "updated_at_utc": "2026-12-11T19:56:12Z",
   "commit": {
-    "hash": "dd59438",
+    "hash": "8fb7c27",
     "note": "HEAD when this file was generated. The commit that contains this file is its child."
   },
   "phase": {
@@ -157,7 +157,7 @@
       "id": 12,
       "title": "300-word write-up for non-specialists",
       "status": "done",
-      "detail": "310 words, built around figure 4, numbers traced like the main write-up.",
+      "detail": "315 words, built around figure 4, numbers traced like the main write-up.",
       "evidence": [
         "reports/writeup_plain.md"
       ]
@@ -167,8 +167,8 @@
     {
       "id": 1,
       "title": "make all runs clean from a fresh clone",
-      "status": "pass",
-      "detail": "Fresh clone of dd59438 ran make all."
+      "status": "not run",
+      "detail": "Sources changed since the last fresh-clone run."
     },
     {
       "id": 2,
@@ -202,7 +202,7 @@
     }
   ],
   "tests": {
-    "passed": 42,
+    "passed": 45,
     "failed": 0,
     "skipped": 0
   },

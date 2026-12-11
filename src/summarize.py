@@ -104,7 +104,7 @@ def collect() -> dict:
         tr = trend[trend.benchmark == b.key].set_index("trend")
         benchmarks[b.key] = {
             "name": b.name, "n_questions": b.n_questions,
-            "rows_in_data": int(v.rows_total), "rows_modelled": int(r["rows"]), "rows_with_variance_split": int(v.rows_with_split),
+            "rows_in_data": int(v.rows_total), "rows_modeled": int(r["rows"]), "rows_with_variance_split": int(v.rows_with_split),
             "median_published_stderr": float(p.stderr.median()),
             "n_eff_8_run_rows": {"rows": int(len(eight)), "q25": float(eight.quantile(0.25)), "median": float(eight.median()), "q75": float(eight.quantile(0.75))},
             "answers_in_8_runs": 8 * b.n_questions,
@@ -177,7 +177,7 @@ def collect() -> dict:
     return {
         "note": "Written by src/summarize.py. Every number quoted in reports/ and docs/ comes from here or from a table in reports/tables/.",
         "headline": [
-            {"label": "Model versions that cannot be separated from the top of GPQA Diamond at 90% confidence, leader included", "value": f"{g['ranking']['tied_for_first']} of {g['rows_modelled']}"},
+            {"label": "Model versions that cannot be separated from the top of GPQA Diamond at 90% confidence, leader included", "value": f"{g['ranking']['tied_for_first']} of {g['rows_modeled']}"},
             {"label": f"Pairs among the top {TOP_N} on GPQA Diamond that can be ranked at 90% confidence. The highest probability is {top_pairs['highest_probability'] * 100:.0f}%.", "value": f"{top_pairs['ranked']} of {top_pairs['pairs']}"},
             {"label": f"Score gap, in points, at which the higher-scoring model is truly better with 90% probability: {GAP_ACCURACY * 100:.0f}% accuracy, one run each, on "
                       + ", ".join(f"{b['n_questions']:,}" for b in (o, g, m)) + " questions",
@@ -248,8 +248,8 @@ def diagnostics_md(res: dict) -> str:
         return [names[key]] + f(B[key])
 
     data_table = pd.DataFrame(
-        [row(k, lambda b: [b["n_questions"], b["rows_in_data"], b["rows_modelled"], b["families"], b["families_with_2plus_versions"], b["versions_in_shared_families"]]) for k in B],
-        columns=["benchmark", "questions", "rows in data", "rows modelled", "families", "families with 2+ versions", "versions in those families"],
+        [row(k, lambda b: [b["n_questions"], b["rows_in_data"], b["rows_modeled"], b["families"], b["families_with_2plus_versions"], b["versions_in_shared_families"]]) for k in B],
+        columns=["benchmark", "questions", "rows in data", "rows modeled", "families", "families with 2+ versions", "versions in those families"],
     )
     hyper_table = pd.DataFrame(
         [
@@ -295,7 +295,7 @@ def diagnostics_md(res: dict) -> str:
             ])
             for k in B
         ],
-        columns=["benchmark", "median gap between neighbours (points)", "median ranks down to the nearest separable version", "gap at that distance (points)",
+        columns=["benchmark", "median gap between neighbors (points)", "median ranks down to the nearest separable version", "gap at that distance (points)",
                  f"same, top {TOP_N}: ranks", f"same, top {TOP_N}: gap (points)"],
     )
     rob_table = pd.DataFrame(
@@ -444,7 +444,7 @@ What the model adds is therefore not a new ranking. It adds intervals that accou
 
 {md_table(lead_table)}
 
-Adjacent ranks are close by construction, so the count of adjacent pairs mostly reflects how crowded the table is: the median gap between neighbours on GPQA Diamond is {pts(g['ranking']['median_adjacent_gap'])} points. A more useful question is how far down the table one has to go from a given version to find one it can be told apart from.
+Adjacent ranks are close by construction, so the count of adjacent pairs mostly reflects how crowded the table is: the median gap between neighbors on GPQA Diamond is {pts(g['ranking']['median_adjacent_gap'])} points. A more useful question is how far down the table one has to go from a given version to find one it can be told apart from.
 
 {md_table(sep_table)}
 
@@ -472,7 +472,7 @@ Two scenarios. "Independent questions" matches the model's assumption ({REPS['in
 
 Reading the table:
 
-- Coverage by benchmark is {', '.join(f"{sim['by_benchmark'][k]:.3f}" for k in B)}, each within {COVERAGE_TOL} of 0.90. The truths come from the fitted prior, which is the favourable case for a Bayesian interval. The check is mainly of the likelihood approximation (`n_eff`) and of the rows at the boundary.
+- Coverage by benchmark is {', '.join(f"{sim['by_benchmark'][k]:.3f}" for k in B)}, each within {COVERAGE_TOL} of 0.90. The truths come from the fitted prior, which is the favorable case for a Bayesian interval. The check is mainly of the likelihood approximation (`n_eff`) and of the rows at the boundary.
 - Single-run rows are covered at {sim['coverage_single_run_rows']:.3f} and rows at 0% or 100% at {sim['coverage_boundary_rows']:.3f}, so neither special case is where coverage is lost.
 - **The top of the ranking is covered less well, and on OTIS badly.** For the {TOP_N} versions the model ranks highest, the rows a reader looks at first, coverage is {top_est_by_bench}. For the {TOP_N} versions that are truly best it is {sim['coverage_true_top15_rows']:.3f} overall, which is expected to fall short because pooling pulls the best versions down toward the trend. The OTIS figure is a real defect. The likely cause, which I have not tested separately: near the ceiling a row's published standard error rests on one or two missed questions, so it understates question-sampling error and `n_eff` overstates the evidence. With {ce['runs']} runs of {ce['questions']} questions, {ce['correct_one_miss']} correct answers of {ce['answers']} get {ce['n_eff_one_miss']:.0f} effective questions while {ce['answers']} of {ce['answers']} get {ce['n_eff_no_miss']}. Smoothing the standard errors toward a benchmark-level variance function would be the standard remedy. It is not done here.
 - Shared question difficulty leaves average coverage of single-model intervals at {sh['coverage']:.3f}, because correlation between models does not change any one model's sampling error. It does make replicates differ more: coverage within a single replicate ran from {sh['coverage_lowest_replicate']:.3f} to {sh['coverage_highest_replicate']:.3f}. When every model sees the same hard questions, all the intervals can miss in the same direction. The real data is one such replicate.

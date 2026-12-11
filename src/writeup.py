@@ -55,7 +55,7 @@ FACTS = {
     "gpqa": (f"{G}/name", "str"), "otis": (f"{O}/name", "str"), "math": (f"{M}/name", "str"),
     "gpqa_n": (f"{G}/n_questions", "int"), "otis_n": (f"{O}/n_questions", "int"), "math_n": (f"{M}/n_questions", "int"),
     "rows": ("data/analysis_rows", "int"), "retrieved": ("data/retrieved_at_utc", "date"),
-    "gpqa_rows": (f"{G}/rows_modelled", "int"),
+    "gpqa_rows": (f"{G}/rows_modeled", "int"),
     "unver": ("data/rows_unverified", "int"), "dropped": ("data/dropped_from_model", "count"),
     "kmax": ("data/max_runs_searched", "int"),
     "exact": ("data/run_count_exact_share", "pct0"), "half": ("data/run_count_half_share", "pct0"),
@@ -180,7 +180,7 @@ Per-question results: which questions each model answered correctly, not their c
 
 - **Run counts are inferred.** The smallest run count consistent with a score and its standard error equals the true count in about {exact} of simulated rows and half of it in about {half}. Only the variance split uses run counts, hence its lower bounds.
 - **The top of OTIS is at the ceiling.** {ties} versions have a perfect score and enter the model as {otis_n} of {otis_n} correct, so their order is not informative. In simulation the {crit} intervals for the OTIS top {topn} covered the true value {cov_o} of the time, against {cov_gq} on {gpqa} and {cov_mt} on {math}. No conclusion here rests on the top of OTIS.
-- **The simulation draws true accuracies from the fitted model**, the favourable case. It tests the likelihood, not the trend or family structure.
+- **The simulation draws true accuracies from the fitted model**, the favorable case. It tests the likelihood, not the trend or family structure.
 - **Data gaps.** {math} has no model released after {math_last}. The model omits {dropped} rows without a release date. The variance split omits {unver} rows with irregular scores.
 - **The minimum detectable gap** uses a normal approximation. Requiring a {crit} interval for the true gap to exclude zero multiplies every gap by {two_sided}.
 - **Scope.** These are one evaluator's runs under its own settings. Nothing here shows that any model or lab is ahead.
@@ -231,19 +231,19 @@ PLAIN = """# Which AI model is best? Often the test cannot say
 
 *{author}, {written}*
 
-AI models are compared by giving them the same test and ranking the scores. One widely used test, {gpqa}, has {gpqa_n} hard science questions. The chart shows the top of the ranking for {gpqa_rows} model versions tested by Epoch AI, a research organisation.
+AI models are compared by giving them the same test and ranking the scores. One widely used test, {gpqa}, has {gpqa_n} hard science questions. The chart shows the top of the ranking for {gpqa_rows} model versions tested by Epoch AI, a research organization.
 
 ![Figure 4](figures/fig4_ranked_dots.png)
 
 Each dot is the best estimate of the share of questions a model gets right. Each bar shows where its true score probably lies. The bars are wide, and they overlap.
 
-**The top {tied} are too close to call.** One model is first on paper. For each of the next {tied_others}, also in blue, the chance that the leader is really the better model is below {crit}. With different questions, any of them could have come first. Only the grey models are probably behind.
+**The top {tied} are too close to call.** One model is first on paper. For each of the next {tied_others}, also in blue, the chance that the leader is really the better model is below {crit}. With different questions, the order among them could easily change. Only the gray models are probably behind.
 
 Scores are uncertain for two reasons. First, a test is a sample: {gpqa_n} questions are a small slice of what a model could be asked, and a model can be lucky in the ones it gets. Second, these models do not answer the same way every time. Repeat the test and a typical model's score moves by about {sd_g_plain} points.
 
 Among these top models, two scores need to be about {top_gap} points apart before the higher one is {crit} likely to belong to the better model. The top {topn} scores sit within {top_range} points. Shorter tests need bigger gaps: for a model that gets {acc} right and is tested once, about {gap_o} points on a test of {otis_n} questions, against {gap_m} on a test of {math_n}.
 
-So when a new model takes first place by a point, read it as a tie. A lead means more when the gap is large or the test is long.
+So when a new model takes first place by a point, on a test this size, read it as a tie. A lead means more when the gap is large or the test is long.
 
 Data: Epoch AI, CC BY. Full analysis: writeup.md.
 """

@@ -11,7 +11,7 @@ reports/writeup.md,math_n,"1,324",reports/results.json: benchmarks/math_level_5/
 reports/writeup.md,rows,788,reports/results.json: data/analysis_rows,int
 reports/writeup.md,retrieved,11 December 2026,reports/results.json: data/retrieved_at_utc,date
 reports/writeup.md,tied,17,reports/results.json: benchmarks/gpqa_diamond/ranking/tied_for_first,int
-reports/writeup.md,gpqa_rows,349,reports/results.json: benchmarks/gpqa_diamond/rows_modelled,int
+reports/writeup.md,gpqa_rows,349,reports/results.json: benchmarks/gpqa_diamond/rows_modeled,int
 reports/writeup.md,crit,90%,reports/results.json: criteria/distinguishable_probability,pct0
 reports/writeup.md,topn,15,reports/results.json: gpqa_top_pairs/top_n,int
 reports/writeup.md,top_ranked,0,reports/results.json: gpqa_top_pairs/ranked,int
@@ -91,7 +91,7 @@ reports/writeup_plain.md,author,Tremayne Watterson,src/writeup.py: BYLINE/author
 reports/writeup_plain.md,written,11 December 2026,src/writeup.py: BYLINE/date,date
 reports/writeup_plain.md,gpqa,GPQA Diamond,reports/results.json: benchmarks/gpqa_diamond/name,str
 reports/writeup_plain.md,gpqa_n,198,reports/results.json: benchmarks/gpqa_diamond/n_questions,int
-reports/writeup_plain.md,gpqa_rows,349,reports/results.json: benchmarks/gpqa_diamond/rows_modelled,int
+reports/writeup_plain.md,gpqa_rows,349,reports/results.json: benchmarks/gpqa_diamond/rows_modeled,int
 reports/writeup_plain.md,tied,17,reports/results.json: benchmarks/gpqa_diamond/ranking/tied_for_first,int
 reports/writeup_plain.md,tied_others,16,reports/results.json: benchmarks/gpqa_diamond/ranking/not_distinguishable_from_leader,int
 reports/writeup_plain.md,crit,90%,reports/results.json: criteria/distinguishable_probability,pct0

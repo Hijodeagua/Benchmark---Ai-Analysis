@@ -52,7 +52,7 @@ Per-question results: which questions each model answered correctly, not their c
 
 - **Run counts are inferred.** The smallest run count consistent with a score and its standard error equals the true count in about 88% of simulated rows and half of it in about 12%. Only the variance split uses run counts, hence its lower bounds.
 - **The top of OTIS is at the ceiling.** 20 versions have a perfect score and enter the model as 45 of 45 correct, so their order is not informative. In simulation the 90% intervals for the OTIS top 15 covered the true value 75% of the time, against 89% on GPQA Diamond and 88% on MATH Level 5. No conclusion here rests on the top of OTIS.
-- **The simulation draws true accuracies from the fitted model**, the favourable case. It tests the likelihood, not the trend or family structure.
+- **The simulation draws true accuracies from the fitted model**, the favorable case. It tests the likelihood, not the trend or family structure.
 - **Data gaps.** MATH Level 5 has no model released after October 2025. The model omits 4 rows without a release date. The variance split omits 30 rows with irregular scores.
 - **The minimum detectable gap** uses a normal approximation. Requiring a 90% interval for the true gap to exclude zero multiplies every gap by 1.28.
 - **Scope.** These are one evaluator's runs under its own settings. Nothing here shows that any model or lab is ahead.

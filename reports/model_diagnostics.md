@@ -33,7 +33,7 @@ tau, sigma_family ~ HalfNormal(2)
 
 Rows and families:
 
-| benchmark | questions | rows in data | rows modelled | families | families with 2+ versions | versions in those families |
+| benchmark | questions | rows in data | rows modeled | families | families with 2+ versions | versions in those families |
 |---|---|---|---|---|---|---|
 | GPQA Diamond | 198 | 351 | 349 | 239 | 66 | 176 |
 | OTIS Mock AIME 2024-2025 | 45 | 329 | 327 | 223 | 59 | 163 |
@@ -136,9 +136,9 @@ What the model adds is therefore not a new ranking. It adds intervals that accou
 | OTIS Mock AIME 2024-2025 | gpt-6.2-sol_max | 20 | claude-fable-5-2_max | 0.07 | 30 |
 | MATH Level 5 | gpt-5-2025-08-07_high | 1 | gpt-5-2025-08-07_high | 0.43 | 5 |
 
-Adjacent ranks are close by construction, so the count of adjacent pairs mostly reflects how crowded the table is: the median gap between neighbours on GPQA Diamond is 0.12 points. A more useful question is how far down the table one has to go from a given version to find one it can be told apart from.
+Adjacent ranks are close by construction, so the count of adjacent pairs mostly reflects how crowded the table is: the median gap between neighbors on GPQA Diamond is 0.12 points. A more useful question is how far down the table one has to go from a given version to find one it can be told apart from.
 
-| benchmark | median gap between neighbours (points) | median ranks down to the nearest separable version | gap at that distance (points) | same, top 15: ranks | same, top 15: gap (points) |
+| benchmark | median gap between neighbors (points) | median ranks down to the nearest separable version | gap at that distance (points) | same, top 15: ranks | same, top 15: gap (points) |
 |---|---|---|---|---|---|
 | GPQA Diamond | 0.12 | 26 | 4.5 | 24 | 2.6 |
 | OTIS Mock AIME 2024-2025 | 0.14 | 28 | 8.6 | 30 | 1.2 |
@@ -179,7 +179,7 @@ Two scenarios. "Independent questions" matches the model's assumption (40 replic
 
 Reading the table:
 
-- Coverage by benchmark is 0.900, 0.881, 0.894, each within 0.03 of 0.90. The truths come from the fitted prior, which is the favourable case for a Bayesian interval. The check is mainly of the likelihood approximation (`n_eff`) and of the rows at the boundary.
+- Coverage by benchmark is 0.900, 0.881, 0.894, each within 0.03 of 0.90. The truths come from the fitted prior, which is the favorable case for a Bayesian interval. The check is mainly of the likelihood approximation (`n_eff`) and of the rows at the boundary.
 - Single-run rows are covered at 0.896 and rows at 0% or 100% at 0.910, so neither special case is where coverage is lost.
 - **The top of the ranking is covered less well, and on OTIS badly.** For the 15 versions the model ranks highest, the rows a reader looks at first, coverage is 0.888 on GPQA Diamond, 0.752 on OTIS Mock AIME 2024-2025, 0.875 on MATH Level 5. For the 15 versions that are truly best it is 0.850 overall, which is expected to fall short because pooling pulls the best versions down toward the trend. The OTIS figure is a real defect. The likely cause, which I have not tested separately: near the ceiling a row's published standard error rests on one or two missed questions, so it understates question-sampling error and `n_eff` overstates the evidence. With 8 runs of 45 questions, 359 correct answers of 360 get 367 effective questions while 360 of 360 get 45. Smoothing the standard errors toward a benchmark-level variance function would be the standard remedy. It is not done here.
 - Shared question difficulty leaves average coverage of single-model intervals at 0.894, because correlation between models does not change any one model's sampling error. It does make replicates differ more: coverage within a single replicate ran from 0.648 to 0.963. When every model sees the same hard questions, all the intervals can miss in the same direction. The real data is one such replicate.

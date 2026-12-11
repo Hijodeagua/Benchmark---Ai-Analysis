@@ -320,7 +320,7 @@ def fig4(post: pd.DataFrame) -> None:
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.012, top + 0.006), ncols=2, handletextpad=0.5, columnspacing=1.6)
     fig.text(
         0.02, top - 0.034,
-        f"Colour rule: grey when the chance that the top model is truly the better of the two is at least {CALLED * 100:.0f}%, blue when it is lower.",
+        f"Color rule: gray when the chance that the top model is truly the better of the two is at least {CALLED * 100:.0f}%, blue when it is lower.",
         fontsize=8.5, color=INK, va="top",
     )
     y = rows_axis(ax, g.model_version)
