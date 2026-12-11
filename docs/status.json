@@ -1,9 +1,9 @@
 {
   "project": "Benchmark uncertainty analysis",
   "repo_url": "https://github.com/Hijodeagua/Benchmark---Ai-Analysis",
-  "updated_at_utc": "2026-12-11T19:56:12Z",
+  "updated_at_utc": "2026-12-11T20:11:33Z",
   "commit": {
-    "hash": "8fb7c27",
+    "hash": "6870276",
     "note": "HEAD when this file was generated. The commit that contains this file is its child."
   },
   "phase": {
@@ -167,8 +167,8 @@
     {
       "id": 1,
       "title": "make all runs clean from a fresh clone",
-      "status": "not run",
-      "detail": "Sources changed since the last fresh-clone run."
+      "status": "pass",
+      "detail": "Fresh clone of 6870276 ran make all."
     },
     {
       "id": 2,
