@@ -1,0 +1,154 @@
+"""Turn source payloads into one snapshot dict (the shape of latest.json)."""
+from __future__ import annotations
+
+from pipeline import tiers
+from pipeline.config import DOMAINS, FEED_INFO, LOWER_IS_BETTER, SCHEMA_VERSION, SOURCES
+from pipeline.registry import Registry, Resolution, provisional_id, write_auto_report, write_unmatched_report
+
+SEED_ORDER = ("epoch", "aa")
+
+
+def _names(payload: dict) -> list[str]:
+    names = []
+    for rows in (payload.get("feeds") or {}).values():
+        names += [r["name"] for r in rows]
+    names += [p["name"] for p in payload.get("prices") or []]
+    return names
+
+
+def resolve_all(reg: Registry, payloads: dict):
+    """Seed the registry, resolve every source name. Returns (id_of, results, counts)."""
+    for sid in SEED_ORDER:
+        if payloads.get(sid):
+            reg.seed(sid, payloads[sid].get("meta") or [])
+    id_of, results, counts = {}, {}, {}
+    provisional = {}
+    for sid, p in payloads.items():
+        if not p:
+            continue
+        meta = {m["name"]: m for m in p.get("meta") or []}
+        names = _names(p)
+        res: Resolution = reg.resolve(sid, names, meta)
+        results[sid] = res
+        counts[sid] = len(set(names))
+        for (src, name), mid in res.matched.items():
+            id_of[(src, name)] = mid
+        for (src, name) in res.unmatched:
+            pid = provisional_id(src, name)
+            id_of[(src, name)] = pid
+            m = meta.get(name, {})
+            provisional[pid] = {"name": name, "lab": m.get("lab") or "", "release_date": m.get("release_date"),
+                                "open_weights": m.get("open_weights"), "family": "", "provisional": True}
+    return id_of, results, counts, provisional
+
+
+def build_snapshot(payloads: dict, statuses: dict, data_date: str, generated_at: str,
+                   reg: Registry | None = None, write_reports: bool = True) -> dict:
+    reg = reg or Registry()
+    id_of, results, counts, provisional = resolve_all(reg, payloads)
+
+    # ---- feeds ----
+    feeds_out = {}
+    for sid, p in payloads.items():
+        if not p:
+            continue
+        for fid, rows in (p.get("feeds") or {}).items():
+            best = {}
+            for r in rows:
+                mid = id_of[(sid, r["name"])]
+                hib = fid not in LOWER_IS_BETTER
+                better = (lambda a, b: a > b) if hib else (lambda a, b: a < b)
+                if mid not in best or better(r["score"], best[mid]["score"]):
+                    best[mid] = {"id": mid, "score": r["score"], "se": r.get("se"), "source_name": r["name"]}
+            entries = list(best.values())
+            info = FEED_INFO.get(fid, {"label": fid, "metric": "score", "unit": ""})
+            tmap, method = tiers.assign(entries, higher_is_better=fid not in LOWER_IS_BETTER,
+                                        log_scale=bool(info.get("log")))
+            entries.sort(key=lambda e: (tmap[e["id"]], -e["score"] if fid not in LOWER_IS_BETTER else e["score"]))
+            feeds_out[fid] = {
+                "source": sid, "label": info["label"], "metric": info["metric"], "unit": info["unit"],
+                "higher_is_better": fid not in LOWER_IS_BETTER, "method": method,
+                "entries": [{"model_id": e["id"], "score": round(e["score"], 6),
+                             "se": None if e["se"] is None else round(e["se"], 6),
+                             "tier": tmap[e["id"]], "source_name": e["source_name"]} for e in entries],
+            }
+
+    # ---- domains ----
+    domains_out = []
+    for d in DOMAINS:
+        present = [f for f in d["feeds"] if f in feeds_out]
+        per_model = {}
+        for fid in present:
+            for e in feeds_out[fid]["entries"]:
+                per_model.setdefault(e["model_id"], {})[fid] = {"tier": e["tier"], "method": feeds_out[fid]["method"]}
+        entries = []
+        for mid, by_feed in per_model.items():
+            t, support = tiers.combine(by_feed)
+            entries.append({"model_id": mid, "tier": t, "support": support,
+                            "feeds": {f: v["tier"] for f, v in by_feed.items()}})
+        entries.sort(key=lambda e: (e["tier"], -e["support"]["agree"], e["model_id"]))
+        leaders = {}
+        for fid in present:
+            if feeds_out[fid]["entries"]:
+                ents = feeds_out[fid]["entries"]
+                key = (lambda e: e["score"]) if feeds_out[fid]["higher_is_better"] else (lambda e: -e["score"])
+                leaders[fid] = max(ents, key=key)["model_id"]
+        domains_out.append({"id": d["id"], "name": d["name"], "status": d["status"],
+                            "feeds": d["feeds"], "feeds_with_data": present,
+                            "entries": entries, "top_point_estimate": leaders})
+
+    # ---- models (only those that appear somewhere) ----
+    used = {e["model_id"] for f in feeds_out.values() for e in f["entries"]}
+    prices = {}
+    for sid in ("aa", "openrouter"):
+        p = payloads.get(sid)
+        for row in (p or {}).get("prices") or []:
+            mid = id_of.get((sid, row["name"]))
+            if mid is None:
+                continue
+            used.add(mid)
+            prices.setdefault(mid, {})[sid] = {k: (None if row.get(k) is None else round(float(row[k]), 6))
+                                               for k in ("input", "output", "blended", "tps")}
+    models = {}
+    for mid in sorted(used):
+        if mid in reg.models:
+            r = reg.models[mid]
+            models[mid] = {"name": r["name"], "lab": r.get("lab") or "", "release_date": r.get("release_date") or None,
+                           "open_weights": r.get("open_weights"), "family": r.get("family") or "", "provisional": False}
+        else:
+            models[mid] = provisional[mid]
+
+    # ---- history ----
+    history = {}
+    for sid, p in payloads.items():
+        for fid, h in ((p or {}).get("history") or {}).items():
+            history[fid] = h
+
+    # cross-source matching stat: canonical models present in 2+ sources
+    sources_per_model = {}
+    for (sid, _), mid in id_of.items():
+        if mid in used and not mid.count("~"):
+            sources_per_model.setdefault(mid, set()).add(sid)
+    multi = sum(1 for s in sources_per_model.values() if len(s) >= 2)
+
+    if write_reports:
+        write_unmatched_report(results, counts)
+        write_auto_report(results)
+        reg.save()
+
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "data_date": data_date,
+        "generated_at": generated_at,
+        "sources": {sid: dict(statuses[sid], name=SOURCES[sid]["name"], url=SOURCES[sid]["url"],
+                              license=SOURCES[sid]["license"], attribution=SOURCES[sid]["attribution"])
+                    for sid in SOURCES},
+        "models": models,
+        "feeds": feeds_out,
+        "domains": domains_out,
+        "prices": prices,
+        "history": history,
+        "registry": {"models_shown": len(models),
+                     "matched_in_2plus_sources": multi,
+                     "unmatched": {sid: len(r.unmatched) for sid, r in results.items()}},
+    }

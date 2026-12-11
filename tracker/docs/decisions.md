@@ -1,0 +1,25 @@
+# Decisions
+
+Routine choices, each with the alternative rejected.
+
+1. **Location: `tracker/` inside Benchmark---Ai-Analysis.** TW chose this repo; the folder keeps the finished analysis untouched. Rejected: a new repo (TW said not to create one) and the repo root (would mix with the frozen work sample).
+2. **Nightly workflow at `.github/workflows/tracker-nightly.yml`.** GitHub only reads workflows at the repo root. It runs with `working-directory: tracker` and commits only `tracker/` paths.
+3. **First live data pull runs on GitHub Actions.** The build sandbox could not reach the four hosts. Rejected: mocking live data.
+4. **Arena via the Hub parquet API, not the `datasets` library.** Fewer dependencies, same files. Rejected: `datasets` (large install).
+5. **Arena standard error from `variance`.** Falls back to the 95% interval width / 3.92. Rejected: treating the interval width as if it were 90%.
+6. **Tier rule: two-sided 90% test on the gap, z = 1.645, reference = best model left.** Matches the spec. Rejected: chaining (comparing each model with the one just above it), which lets tier 1 stretch indefinitely.
+7. **Tier 4 = everything after three tiers.** The spec allows up to four tiers.
+8. **Score bands when a feed has no standard errors:** rescale to 0..1, cut at 0.90 / 0.75 / 0.50, log scale for prices. Labelled "no uncertainty available". Rejected: fixed-width bands on raw scores, which depend on units.
+9. **A feed uses uncertainty only when every entry has a standard error.** Otherwise bands for the whole feed. Rejected: mixing methods within one list.
+10. **Domain tier = most common tier among uncertainty feeds that cover the model (ties go to the better tier); bands only if none.** Support shows "agree of total" feeds. Rejected: best tier from any feed (too generous) and averaging tiers (not a tier).
+11. **One row per canonical model per feed: the best score among its source names** (for example Epoch's `_high` and `_max` effort settings both map to one model). Rejected: listing each effort setting as a separate model, which floods the tables.
+12. **Registry seeded from Epoch `model_metadata.csv` (model group = canonical model), then Artificial Analysis.** Arena and OpenRouter map onto it. Seeding adds records; it never merges two different names.
+13. **Auto-match only on exact normalized names** (lowercase, punctuation and `org/` prefix dropped). Dates and version suffixes are kept, so `gpt-4o-2024-05-13` never auto-merges with `gpt-4o`. Fuzzy matches (difflib, cutoff 0.75) are suggestions only, in `reports/unmatched.md`. Rejected: fuzzy auto-merge.
+14. **Unmatched names stay on the page as provisional entries** (id `source~name`). Rejected: dropping them, which would hide models.
+15. **Epoch agentic feed = MirrorCode.** The only Epoch-run long-task agent benchmark with enough models. Rejected: SpireClimb (22 rows), and `_external` agent benchmarks (not Epoch-run).
+16. **Added OpenRouter tau2-bench airline to Agentic.** CC BY export with run-level spread. Rejected: leaving Agentic with one fewer source.
+17. **Arena history stored aggregated** (best rating per date per lab, and per open/closed). Keeps nightly commits small. Rejected: storing every historical row (several MB a day in git).
+18. **Last good payload per source cached in `data/cache/`.** A failed source reuses it and is marked failed with the date of its last success. Rejected: dropping the source for the day.
+19. **Leader = top point estimate per feed**, used only for the "new leader" entry in changes.json and never presented as "best". Rejected: a domain-level leader, which would need a composite score the spec forbids.
+20. **Unexpected adapter exceptions count as schema changes** (exit 2, issue opened). Rejected: silently continuing.
+21. **Usage share (OpenRouter rankings-daily) left out of v1** although a sanctioned export exists, because the spec puts usage share in v2.
