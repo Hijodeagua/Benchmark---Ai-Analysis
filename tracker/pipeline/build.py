@@ -132,7 +132,12 @@ def build_snapshot(payloads: dict, statuses: dict, data_date: str, generated_at:
     multi = sum(1 for s in sources_per_model.values() if len(s) >= 2)
 
     if write_reports:
-        write_unmatched_report(results, counts)
+        best_tier = {}
+        for fid, f in feeds_out.items():
+            for e in f["entries"]:
+                k = (f["source"], e["source_name"])
+                best_tier[k] = min(best_tier.get(k, 9), e["tier"])
+        write_unmatched_report(results, counts, best_tier=best_tier)
         write_auto_report(results)
         reg.save()
 

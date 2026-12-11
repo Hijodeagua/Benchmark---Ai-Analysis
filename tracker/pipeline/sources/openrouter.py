@@ -14,7 +14,7 @@ from pipeline.config import SOURCES
 from pipeline.sources import SchemaChanged
 from pipeline.sources.http import Fetcher, now_iso
 
-LB_COLS = {"benchmark", "model_slug", "model_name", "accuracy", "accuracy_std_dev", "run_count"}
+LB_COLS = {"benchmark", "model_slug", "model_name", "accuracy", "accuracy_std_dev", "run_count", "total_questions"}
 
 
 def normalize_leaderboard(df: pd.DataFrame) -> list[dict]:
@@ -25,11 +25,15 @@ def normalize_leaderboard(df: pd.DataFrame) -> list[dict]:
              & df["benchmark"].astype(str).str.contains("airline", case=False)]
     rows = {}
     for r in sub.to_dict("records"):
-        n = r.get("run_count") or 0
+        n = int(r.get("run_count") or 0)
+        p = float(r["accuracy"])
+        q = float(r.get("total_questions") or 0) / n if n else 0.0  # total_questions is summed over runs
         sd = r.get("accuracy_std_dev")
-        se = float(sd) / math.sqrt(n) if n and sd is not None and not pd.isna(sd) and n > 1 else None
-        rec = {"name": str(r["model_slug"]), "score": float(r["accuracy"]), "se": se,
-               "lab": str(r["model_slug"]).split("/")[0], "open_weights": None, "n": int(n),
+        sd = 0.0 if sd is None or pd.isna(sd) else float(sd)  # null with a single run
+        # question-sampling error (binomial over one run's tasks) plus run-to-run error
+        se = math.sqrt(p * (1 - p) / q + sd * sd / n) if q > 0 else None
+        rec = {"name": str(r["model_slug"]), "score": p, "se": se,
+               "lab": str(r["model_slug"]).split("/")[0], "open_weights": None, "n": n,
                "display": str(r["model_name"])}
         # one row per model: the provider with the most runs
         if rec["name"] not in rows or rec["n"] > rows[rec["name"]]["n"]:

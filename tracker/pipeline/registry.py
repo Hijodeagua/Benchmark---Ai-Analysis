@@ -38,6 +38,24 @@ def norm_key(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", s)
 
 
+VARIANT_TOKENS = r"(thinking|non-thinking|reasoning|non-reasoning|instruct|chat|preview|exp|experimental|high|low|medium|max|xhigh|minimal|beta)"
+
+
+def variant_key(name: str) -> str:
+    """Name with effort/mode qualifiers and dates removed. Used only to flag
+    likely variants in the review report, never to merge."""
+    s = str(name).strip().lower()
+    if "/" in s:
+        s = s.split("/", 1)[1]
+    s = re.sub(r"\([^)]*\)", " ", s)
+    s = re.sub(r"[-_ ]?(20\d{6}|20\d{2}-\d{2}-\d{2}|\d{4})(?=$|[-_ ])", " ", s)
+    prev = None
+    while prev != s:
+        prev = s
+        s = re.sub(rf"[-_ ]+{VARIANT_TOKENS}(-\d+k)?\s*$", "", s.strip())
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
 def slugify(name: str) -> str:
     s = str(name).strip().lower()
     if "/" in s:
@@ -67,6 +85,7 @@ class Resolution:
     matched: dict = field(default_factory=dict)      # (source, name) -> model_id
     unmatched: dict = field(default_factory=dict)    # (source, name) -> [suggestions]
     new_auto: list = field(default_factory=list)     # mapping rows added this run
+    variants: dict = field(default_factory=dict)     # (source, name) -> model_id, same name minus effort/date
 
 
 class Registry:
@@ -192,11 +211,19 @@ class Registry:
                     res.new_auto.append(self.mapping[k])
                 self._fill(mid, meta.get(name, {}))
                 continue
-            sugg = difflib.get_close_matches(norm_key(name), keys, n=3, cutoff=0.75)
-            res.unmatched[k] = [(sorted(idx[s])[0], round(difflib.SequenceMatcher(None, norm_key(name), s).ratio(), 2))
-                                for s in sugg]
+            sugg, seen = [], set()
+            for s_ in difflib.get_close_matches(norm_key(name), keys, n=8, cutoff=0.75):
+                for mid in sorted(idx[s_]):
+                    if mid not in seen and len(sugg) < 3:
+                        seen.add(mid)
+                        sugg.append((mid, round(difflib.SequenceMatcher(None, norm_key(name), s_).ratio(), 2)))
             if len(hits) > 1:
-                res.unmatched[k] = [(h, 1.0) for h in sorted(hits)]
+                sugg = [(h, 1.0) for h in sorted(hits)]
+            res.unmatched[k] = sugg
+            vk = variant_key(name)
+            vhits = {mid for mid, r in self.models.items() if variant_key(r["name"]) == vk or variant_key(mid) == vk}
+            if len(vhits) == 1:
+                res.variants[k] = next(iter(vhits))
         return res
 
 
@@ -204,24 +231,49 @@ def provisional_id(source: str, name: str) -> str:
     return f"{source}~{slugify(name)}"
 
 
-def write_unmatched_report(results: dict[str, Resolution], counts: dict, path: Path = REPORTS / "unmatched.md"):
+def write_unmatched_report(results: dict[str, Resolution], counts: dict, path: Path = REPORTS / "unmatched.md",
+                           best_tier: dict | None = None):
+    """Markdown report plus reports/mapping_candidates.csv for review.
+
+    Rows are ordered by the best tier the name reached in any feed, so the
+    names that matter most on the page come first.
+    """
+    best_tier = best_tier or {}
     path.parent.mkdir(parents=True, exist_ok=True)
     lines = ["# Unmatched model names", "",
              "Names below did not map to a canonical model. They are shown on the page as",
              "separate provisional entries and are never merged automatically. To merge one,",
              "add a row to `data/registry/mapping.csv` with status `reviewed`; to block a",
-             "suggestion, add it with status `rejected`.", "",
-             "| Source | Names seen | Matched | Unmatched |", "|---|---:|---:|---:|"]
+             "suggestion, add it with status `rejected`. `reports/mapping_candidates.csv`",
+             "has the same rows in a form that can be edited and applied with",
+             "`python -m pipeline.apply_mapping`.", "",
+             "\"Variant of\" means the name equals a canonical model once effort or mode",
+             "words (High, Thinking, Max, Preview...) and dates are removed. It is a hint,",
+             "not a match.", "",
+             "| Source | Names seen | Matched | Unmatched | Unmatched with a variant hint |", "|---|---:|---:|---:|---:|"]
     for src, res in results.items():
-        lines.append(f"| {src} | {counts.get(src, 0)} | {len(res.matched)} | {len(res.unmatched)} |")
+        lines.append(f"| {src} | {counts.get(src, 0)} | {len(res.matched)} | {len(res.unmatched)} | {len(res.variants)} |")
+    cand = []
     for src, res in results.items():
         if not res.unmatched:
             continue
-        lines += ["", f"## {src} ({len(res.unmatched)})", "", "| Source name | Fuzzy suggestions (model_id, similarity) |", "|---|---|"]
-        for (_, name), sugg in sorted(res.unmatched.items(), key=lambda kv: kv[0][1].lower()):
-            s = ", ".join(f"`{m}` ({r})" for m, r in sugg) or "none"
-            lines.append(f"| `{name}` | {s} |")
+        rows = sorted(res.unmatched.items(), key=lambda kv: (best_tier.get(kv[0], 9), kv[0][1].lower()))
+        lines += ["", f"## {src} ({len(res.unmatched)})", "",
+                  "| Source name | Best tier on page | Variant of | Fuzzy suggestions (model_id, similarity) |", "|---|---:|---|---|"]
+        for (s_, name), sugg in rows:
+            bt = best_tier.get((s_, name))
+            var = res.variants.get((s_, name))
+            sg = ", ".join(f"`{m}` ({r})" for m, r in sugg) or "none"
+            lines.append(f"| `{name}` | {bt or '-'} | {'`' + var + '`' if var else ''} | {sg} |")
+            cand.append({"source": s_, "source_name": name, "best_tier": bt or "",
+                         "suggested_model_id": var or (sugg[0][0] if sugg else ""),
+                         "basis": "variant" if var else (f"fuzzy {sugg[0][1]}" if sugg else ""),
+                         "accept": ""})
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    with (path.parent / "mapping_candidates.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, ["source", "source_name", "best_tier", "suggested_model_id", "basis", "accept"])
+        w.writeheader()
+        w.writerows(cand)
 
 
 def write_auto_report(results: dict[str, Resolution], path: Path = REPORTS / "auto_matches.md"):

@@ -23,9 +23,11 @@ from pipeline.sources.http import now_iso
 ADAPTERS = {"arena": arena.fetch, "epoch": epoch.fetch, "aa": aa.fetch, "openrouter": openrouter.fetch}
 
 
-def dump(obj, path):
+def dump(obj, path, compact=False):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=1, sort_keys=False, ensure_ascii=False) + "\n", encoding="utf-8")
+    text = json.dumps(obj, separators=(",", ":"), ensure_ascii=False) if compact else \
+        json.dumps(obj, indent=1, ensure_ascii=False)
+    path.write_text(text + "\n", encoding="utf-8")
 
 
 def load(path):
@@ -44,7 +46,7 @@ def gather(offline: bool = False, epoch_zip: str | None = None, only_cache: set 
             if offline or (only_cache and sid in only_cache):
                 raise SourceUnavailable("offline run: using cache")
             p = fn(epoch_zip) if (sid == "epoch" and epoch_zip) else fn()
-            dump(p, cache_path)
+            dump(p, cache_path, compact=True)
             payloads[sid] = p
         except SourceSkipped as e:
             status.update(status="skipped", message=str(e))
@@ -88,8 +90,8 @@ def run(date: str | None = None, offline=False, epoch_zip=None, only_cache=None)
     ch = changes.compute(snap, previous_snapshot(date), gen)
     validate(snap, load(SCHEMAS / "latest.schema.json"))
     validate(ch, load(SCHEMAS / "changes.schema.json"))
-    dump(snap, SNAPSHOTS / f"{date}.json")
-    dump(snap, PUBLIC_DATA / "latest.json")
+    dump(snap, SNAPSHOTS / f"{date}.json", compact=True)
+    dump(snap, PUBLIC_DATA / "latest.json", compact=True)
     dump(ch, PUBLIC_DATA / "changes.json")
     print(f"wrote snapshot {date}: {len(snap['models'])} models, changes {ch['counts']}")
     if schema_errors:

@@ -36,16 +36,27 @@ def _load_config(f: Fetcher, config: str, split: str) -> pd.DataFrame:
     return pd.concat(frames, ignore_index=True)
 
 
-def aggregate_history(sub: pd.DataFrame) -> dict:
-    """Best rating per publish date, split by lab and by open/closed weights.
+HISTORY_TOP_LABS = 10
 
-    Kept aggregated so the nightly cache and snapshots stay small.
+
+def aggregate_history(sub: pd.DataFrame) -> dict:
+    """Best rating per month, split by lab and by open/closed weights.
+
+    Uses the last leaderboard published in each month. Labs are limited to the
+    ten with the highest rating on the latest leaderboard so the nightly cache
+    and snapshots stay small (all labs are still in the tier tables).
     """
-    sub = sub.assign(weights=sub["license"].map(lambda v: "open" if is_open(v) else "closed"))
+    sub = sub.assign(weights=sub["license"].map(lambda v: "open" if is_open(v) else "closed"),
+                     month=sub["date"].str.slice(0, 7))
+    last = sub.groupby("month")["date"].max()
+    sub = sub[sub["date"].isin(set(last))]
+    latest = sub[sub["date"] == sub["date"].max()]
+    top_labs = list(latest.groupby("organization")["rating"].max().sort_values(ascending=False).index[:HISTORY_TOP_LABS])
     out = {}
-    for key, col in (("by_lab", "organization"), ("by_weights", "weights")):
-        idx = sub.groupby(["date", col])["rating"].idxmax()
-        best = sub.loc[idx, ["date", col, "rating", "model_name"]]
+    for key, col, frame in (("by_lab", "organization", sub[sub["organization"].isin(top_labs)]),
+                            ("by_weights", "weights", sub)):
+        idx = frame.groupby(["date", col])["rating"].idxmax()
+        best = frame.loc[idx, ["date", col, "rating", "model_name"]]
         out[key] = [{"date": d, "group": str(g), "best": round(float(r), 2), "model": str(m)}
                     for d, g, r, m in best.sort_values(["date", col]).itertuples(index=False)]
     return out
