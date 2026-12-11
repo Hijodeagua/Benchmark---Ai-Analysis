@@ -1,6 +1,8 @@
 """Turn source payloads into one snapshot dict (the shape of latest.json)."""
 from __future__ import annotations
 
+import re
+
 from pipeline import tiers
 from pipeline.config import DOMAINS, FEED_INFO, LOWER_IS_BETTER, SCHEMA_VERSION, SOURCES
 from pipeline.registry import Registry, Resolution, provisional_id, write_auto_report, write_unmatched_report
@@ -117,6 +119,15 @@ def build_snapshot(payloads: dict, statuses: dict, data_date: str, generated_at:
                            "open_weights": r.get("open_weights"), "family": r.get("family") or "", "provisional": False}
         else:
             models[mid] = provisional[mid]
+    # Provisional records carry the source's lab spelling ("anthropic"); use the
+    # registry's spelling when it differs only in case or punctuation.
+    canon_lab = {}
+    for r in reg.models.values():
+        if r.get("lab"):
+            canon_lab.setdefault(re.sub(r"[^a-z0-9]", "", r["lab"].lower()), r["lab"])
+    for m in models.values():
+        if m["provisional"] and m["lab"]:
+            m["lab"] = canon_lab.get(re.sub(r"[^a-z0-9]", "", m["lab"].lower()), m["lab"])
 
     # ---- history ----
     history = {}
