@@ -1,17 +1,18 @@
 {
   "passed": true,
-  "commit": "a6ea333",
-  "fingerprint": "a5a84769f3d05778d1c9b8596fd04668d7969aa22a22b62356a294ba54a0d216",
+  "commit": "dd59438",
+  "fingerprint": "c58e5dd84c9e21bf1f3838de1a89123e26aefa657b23da0122ffaf9ddc263cad",
   "source": "origin remote",
   "make_all_exit_code": 0,
-  "minutes": 16.9,
+  "minutes": 15.9,
   "tests_in_clone": {
-    "passed": 37,
+    "passed": 42,
     "failed": 0,
     "skipped": 0
   },
   "outputs_compared": [
     "reports/writeup.md",
+    "reports/writeup_plain.md",
     "reports/explainer_notes.md",
     "reports/results.json",
     "reports/tables/writeup_numbers.csv",
@@ -20,5 +21,5 @@
   "outputs_that_differ": [],
   "other_tracked_files_changed": [],
   "python": "3.13.18",
-  "ran_at_utc": "2026-12-11T17:24:39Z"
+  "ran_at_utc": "2026-12-11T18:44:00Z"
 }
