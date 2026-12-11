@@ -1,0 +1,25 @@
+{
+ "schema_version": "1.0",
+ "date": "2026-12-11",
+ "previous_date": null,
+ "generated_at": "2026-12-11T21:53:31Z",
+ "new_models": [],
+ "tier_changes": [],
+ "price_changes": [],
+ "new_leaders": [],
+ "sources_failed": [
+  {
+   "source": "aa",
+   "status": "skipped",
+   "message": "AA_API_KEY not set; Artificial Analysis skipped (no cached data)",
+   "last_success": null
+  }
+ ],
+ "counts": {
+  "new_models": 0,
+  "tier_changes": 0,
+  "price_changes": 0,
+  "new_leaders": 0,
+  "sources_failed": 1
+ }
+}
