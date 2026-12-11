@@ -23,3 +23,5 @@ Routine choices, each with the alternative rejected.
 19. **Leader = top point estimate per feed**, used only for the "new leader" entry in changes.json and never presented as "best". Rejected: a domain-level leader, which would need a composite score the spec forbids.
 20. **Unexpected adapter exceptions count as schema changes** (exit 2, issue opened). Rejected: silently continuing.
 21. **Usage share (OpenRouter rankings-daily) left out of v1** although a sanctioned export exists, because the spec puts usage share in v2.
+22. **Newest-model card (added at TW's request).** Shows the five most recent releases in the registry by release date, the newest one's tier in each domain, and its predecessor in the same product line (same lab, same name once versions and sizes are dropped). Rejected: "newest scored model", which hides a release until a leaderboard catches up.
+23. **Coverage links are hand-picked in `data/registry/links.json`.** The pipeline never fetches them. Rejected: an automatic news feed, which would need scraping or an API outside the four sources.
