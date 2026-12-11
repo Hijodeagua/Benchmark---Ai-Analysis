@@ -58,7 +58,7 @@ function waitForServer(tries = 50) {
 
     if (dom.error) problems.push("page shows an error box");
     if (dom.phase !== status.phase.label) problems.push("phase label does not match status.json");
-    const [reqs, verif] = dom.lists;
+    const [reqs, verif, refs] = dom.lists;
     const compare = (shown, expected, what) => {
       if (!shown || shown.length !== expected.length) return problems.push(`${what}: expected ${expected.length} rows`);
       expected.forEach((e, i) => {
@@ -67,6 +67,7 @@ function waitForServer(tries = 50) {
     };
     compare(reqs, status.requirements, "requirement");
     compare(verif, status.verification, "verification");
+    if (status.refinements && status.refinements.length) compare(refs, status.refinements, "refinement");
     if (status.requirements.length !== 10) problems.push("status.json does not list 10 hard requirements");
     if (dom.scrollWidth > WIDTH) problems.push(`horizontal overflow: ${dom.scrollWidth}px`);
 
@@ -80,7 +81,7 @@ function waitForServer(tries = 50) {
     if (badResponses.length) problems.push("failed responses: " + badResponses.join(", "));
 
     // Every "done" item must point at files that exist.
-    const done = status.requirements.filter((r) => r.status === "done");
+    const done = status.requirements.concat(status.refinements || []).filter((r) => r.status === "done");
     for (const r of done) {
       if (!r.evidence.length) problems.push(`requirement ${r.id} is done with no evidence files`);
       for (const f of r.evidence) if (!fs.existsSync(path.join(ROOT, f))) problems.push(`requirement ${r.id}: missing ${f}`);

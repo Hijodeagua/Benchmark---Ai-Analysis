@@ -1,16 +1,18 @@
 # How much of the gap between AI models on benchmarks is real?
 
+*Tremayne Watterson, 11 December 2026*
+
 Leaderboards rank AI models by benchmark score. How far apart must two scores be before their order means something? This analysis uses the scores and standard errors Epoch AI publishes for 3 benchmarks it runs itself: GPQA Diamond (198 questions), OTIS Mock AIME 2024-2025 (45) and MATH Level 5 (1,324): 788 scores, one per model version per benchmark, retrieved on 11 December 2026. No model was run and no question content was used.
 
 ## What the rankings can resolve
 
-**Most of the top of the table is a tie.** On GPQA Diamond, 17 of 349 model versions cannot be separated from the leader, the leader included: for each, the probability that the leader is truly better is below 90% (Figure 4). Among the top 15, 0 of the 105 possible pairs can be ranked with 90% confidence, and the highest probability is 89% (Figure 2). A typical version must look 26 places down the table, 4.5 points away, to find one it can be told apart from. Of adjacent pairs, 2 of 348 can be told apart on GPQA Diamond, 0 of 326 on OTIS and 17 of 107 on MATH Level 5.
+**Most of the top of the table is a tie.** On GPQA Diamond, 17 of 349 model versions cannot be separated from the leader, the leader included: for each, the probability that the leader is truly better is below 90% (Figure 4). Among the top 15, 0 of the 105 possible pairs can be ranked with 90% confidence, and the highest probability is 89% (Figure 2). Of adjacent pairs, 2 of 348 can be told apart on GPQA Diamond, 0 of 326 on OTIS and 17 of 107 on MATH Level 5.
 
 ![Figure 4](figures/fig4_ranked_dots.png)
 
 ![Figure 2](figures/fig2_pairwise_heatmap.png)
 
-**Small benchmarks cannot resolve small gaps.** The minimum detectable gap is the observed score gap at which the probability that the higher-scoring model is truly better reaches 90%. At 80% accuracy with one run per model it is 10.8 points on 45 questions, 5.2 on 198 and 2.0 on 1,324 (Figure 3). The top 15 published scores on GPQA Diamond span 2.5 points.
+**Small benchmarks cannot resolve small gaps.** The minimum detectable gap is the observed score gap at which the probability that the higher-scoring model is truly better reaches 90%. In the general case, 80% accuracy with one run per model, it is 10.8 points on 45 questions, 5.2 on 198 and 2.0 on 1,324 (Figure 3). The top 15 published scores on GPQA Diamond sit near 96%, 11 of them with 8 runs, and there the gap is 2.4 points. They span 2.5 points, so the whole group is about one gap wide: on published scores alone, 2 of its 105 pairs clear that gap, narrowly, before the model's correction for the leaders.
 
 ![Figure 3](figures/fig3_min_detectable_gap.png)
 
@@ -51,9 +53,8 @@ Per-question results: which questions each model answered correctly, not their c
 - **Run counts are inferred.** The smallest run count consistent with a score and its standard error equals the true count in about 88% of simulated rows and half of it in about 12%. Only the variance split uses run counts, hence its lower bounds.
 - **The top of OTIS is at the ceiling.** 20 versions have a perfect score and enter the model as 45 of 45 correct, so their order is not informative. In simulation the 90% intervals for the OTIS top 15 covered the true value 75% of the time, against 89% on GPQA Diamond and 88% on MATH Level 5. No conclusion here rests on the top of OTIS.
 - **The simulation draws true accuracies from the fitted model**, the favourable case. It tests the likelihood, not the trend or family structure.
-- **Family effects lean on the prior.** Only 66 of 239 GPQA Diamond families have more than one version.
-- **Data gaps.** MATH Level 5 has no model released after October 2025. 4 rows without a release date are left out of the model and 30 rows with irregular scores out of the variance split.
-- **The minimum detectable gap** uses a normal approximation and the same accuracy for both models. Requiring a 90% interval for the true gap to exclude zero multiplies every gap by 1.28.
+- **Data gaps.** MATH Level 5 has no model released after October 2025. The model omits 4 rows without a release date. The variance split omits 30 rows with irregular scores.
+- **The minimum detectable gap** uses a normal approximation. Requiring a 90% interval for the true gap to exclude zero multiplies every gap by 1.28.
 - **Scope.** These are one evaluator's runs under its own settings. Nothing here shows that any model or lab is ahead.
 
-Data: Epoch AI Benchmarking Hub, CC BY. Method details: `model_diagnostics.md`. Number sources: `tables/writeup_numbers.csv`.
+Data: Epoch AI Benchmarking Hub, CC BY. Method details: `model_diagnostics.md`.

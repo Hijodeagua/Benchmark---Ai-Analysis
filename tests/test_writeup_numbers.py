@@ -1,8 +1,9 @@
-"""Every number in the write-up and the explainer notes traces to an output file.
+"""Every number in the two write-ups and the explainer notes traces to an output file.
 
 The chain is: document = template + placeholders; each placeholder is a path into
 reports/results.json; results.json is what summarize.collect() builds from reports/tables.
-Each link is tested here, plus the length and style limits on the write-up.
+Each link is tested here, plus the length and style limits on the two write-ups. The one
+input that is not a result is the byline (author and date), a constant in src/writeup.py.
 """
 import csv
 import json
@@ -55,8 +56,11 @@ def test_trace_table_resolves_to_results_json():
     rows = list(csv.DictReader(writeup.TRACE.open()))
     assert rows
     for r in rows:
-        path = r["source"].removeprefix("reports/results.json: ")
-        assert writeup.FORMATS[r["format"]](writeup.resolve(RESULTS, path)) == r["text"], r["placeholder"]
+        if r["source"].startswith("src/writeup.py: BYLINE/"):
+            value = writeup.BYLINE[r["source"].rsplit("/", 1)[1]]
+        else:
+            value = writeup.resolve(RESULTS, r["source"].removeprefix("reports/results.json: "))
+        assert writeup.FORMATS[r["format"]](value) == r["text"], r["placeholder"]
         assert r["text"] in (ROOT / r["document"]).read_text(), r["placeholder"]
     for name, template in DOCS:
         used = set(re.findall(r"\{(\w+)\}", template))
@@ -73,6 +77,30 @@ def test_writeup_length_and_style():
     figures = re.findall(r"\(figures/(\w+\.png)\)", text)
     assert len(figures) == 4 and len(set(figures)) == 4
     assert all((REPORTS / "figures" / f).exists() for f in figures)
+
+
+JARGON = r"posterior|hierarch|logit|varian|standard error|standard deviation|pooling|shrink|bayes|interval|correlat|binomial|quantile|percentile|significan|hypothes|p-value|sigma"
+
+
+def test_plain_writeup_length_and_style():
+    text = (REPORTS / "writeup_plain.md").read_text()
+    assert 270 <= len(text.split()) <= 330                     # "about 300 words", markup included
+    assert "\u2014" not in text
+    assert not re.findall(JARGON, text, re.I)
+    assert not re.findall(r"[=^`<>]|sqrt", text)               # no formulas
+    assert re.findall(r"\(figures/(\w+\.png)\)", text) == ["fig4_ranked_dots.png"]
+
+
+def test_both_writeups_carry_the_byline():
+    byline = f"*{writeup.BYLINE['author']}, {writeup.FORMATS['date'](writeup.BYLINE['date'])}*"
+    for name in ("writeup.md", "writeup_plain.md"):
+        lines = [ln for ln in (REPORTS / name).read_text().splitlines() if ln.strip()]
+        assert lines[0].startswith("# ") and lines[1] == byline, name
+
+
+def test_plain_run_to_run_figure_holds_for_the_lower_bound_too():
+    v = RESULTS["benchmarks"]["gpqa_diamond"]["variance"]
+    assert writeup.FORMATS["pts0"](v["run_sd_est"]) == writeup.FORMATS["pts0"](v["run_sd_lower"])
 
 
 def test_minimum_detectable_gap_is_defined_the_same_way_everywhere():

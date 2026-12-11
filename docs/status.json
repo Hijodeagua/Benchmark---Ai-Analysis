@@ -1,15 +1,15 @@
 {
   "project": "Benchmark uncertainty analysis",
   "repo_url": "https://github.com/Hijodeagua/Benchmark---Ai-Analysis",
-  "updated_at_utc": "2026-12-11T17:24:59Z",
+  "updated_at_utc": "2026-12-11T18:26:54Z",
   "commit": {
-    "hash": "a6ea333",
+    "hash": "5ceecf9",
     "note": "HEAD when this file was generated. The commit that contains this file is its child."
   },
   "phase": {
     "current": 4,
-    "state": "waiting",
-    "label": "Hard requirements done. Refinements wait for TW's go.",
+    "state": "done",
+    "label": "All four phases done. Refinement 11 skipped on TW's decision.",
     "phases": [
       {
         "number": 1,
@@ -29,7 +29,7 @@
       {
         "number": 4,
         "name": "Refinements (only on TW's go)",
-        "status": "on hold"
+        "status": "done"
       }
     ]
   },
@@ -117,7 +117,7 @@
       "id": 8,
       "title": "Write-up, 800 to 1,200 words, no em dashes",
       "status": "done",
-      "detail": "1183 words.",
+      "detail": "1180 words.",
       "evidence": [
         "reports/writeup.md"
       ]
@@ -145,12 +145,30 @@
       ]
     }
   ],
+  "refinements": [
+    {
+      "id": 11,
+      "title": "Cross-benchmark model",
+      "status": "skipped",
+      "detail": "Skipped on TW's decision.",
+      "evidence": []
+    },
+    {
+      "id": 12,
+      "title": "300-word write-up for non-specialists",
+      "status": "done",
+      "detail": "310 words, built around figure 4, numbers traced like the main write-up.",
+      "evidence": [
+        "reports/writeup_plain.md"
+      ]
+    }
+  ],
   "verification": [
     {
       "id": 1,
       "title": "make all runs clean from a fresh clone",
-      "status": "pass",
-      "detail": "Fresh clone of a6ea333 ran make all."
+      "status": "not run",
+      "detail": "Sources changed since the last fresh-clone run."
     },
     {
       "id": 2,
@@ -174,17 +192,17 @@
       "id": 5,
       "title": "Progress page renders at 390px with no console errors",
       "status": "pass",
-      "detail": "Rendered at 390px, 0 console errors, 10 done items matched to files."
+      "detail": "Rendered at 390px, 0 console errors, 11 done items matched to files."
     },
     {
       "id": 6,
       "title": "Every number in the write-up traces to an output file",
       "status": "pass",
-      "detail": "8 tests passed."
+      "detail": "13 tests passed."
     }
   ],
   "tests": {
-    "passed": 37,
+    "passed": 42,
     "failed": 0,
     "skipped": 0
   },
@@ -204,11 +222,11 @@
   ],
   "open_questions": [
     {
-      "id": "refinements",
+      "id": "readme-attribution",
       "blocking": false,
-      "question": "The hard requirements are done. Go ahead with the refinements: a cross-benchmark model and a 300-word version for non-specialists?",
-      "default": "No. They wait for your go.",
-      "where": "reports/writeup.md"
+      "question": "The README section \"How this was built\" holds your placeholder text, word for word. Edit it when you are ready.",
+      "default": "It stays as written.",
+      "where": "README.md"
     },
     {
       "id": "pages",

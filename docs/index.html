@@ -151,6 +151,9 @@
 
     app.appendChild(section("Hard requirements", itemList(reqs, s.repo_url)));
     app.appendChild(section("Verification", itemList(s.verification || [], null)));
+    if (s.refinements && s.refinements.length) {
+      app.appendChild(section("Refinements", itemList(s.refinements, s.repo_url)));
+    }
 
     var nums;
     if (s.headline_numbers && s.headline_numbers.length) {

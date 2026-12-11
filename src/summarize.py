@@ -61,6 +61,18 @@ def single_run_facts(aset: pd.DataFrame) -> dict:
     }
 
 
+def raw_clearing_in_model_top(comp: pd.DataFrame, ptop: pd.DataFrame) -> int:
+    """Of the top-score pairs whose published scores differ by more than their standard errors
+    require, how many are also pairs in the model's top table (where their model probability is on record)."""
+    top = comp.nlargest(TOP_N, "score")
+    top = top[top.stderr > 0]
+    names, s, e = top.model_version.to_numpy(), top.score.to_numpy(), top.stderr.to_numpy()
+    i, j = np.triu_indices(len(s), 1)
+    clear = np.abs(s[i] - s[j]) >= Z_P90 * np.sqrt(e[i] ** 2 + e[j] ** 2)
+    in_model = set(zip(ptop.row, ptop.col))
+    return int(sum((names[a], names[b]) in in_model for a, b in zip(i[clear], j[clear])))
+
+
 def covered_share(post: pd.DataFrame) -> float:
     """Median share of the logit distance from published score to pooling target that the estimate moves."""
     p = post[(post.raw > 0.02) & (post.raw < 0.98) & ((post.target - post.raw).abs() > 0.01)]
@@ -76,7 +88,7 @@ def collect() -> dict:
     var, gaps, observed = table("variance_summary"), table("min_detectable_gap"), table("min_detectable_gap_observed")
     ranking, adj, hyper, robust, post = table("ranking_comparison"), table("adjacent_summary"), table("hyperparameters"), table("robust_check"), table("posterior_summary")
     coefs, dropped, pairs = table("trend_coefficients"), table("model_dropped_rows"), table("adjacent_pairs")
-    trend, simsum, ptop = table("trend_comparison"), table("simulation_summary"), table("pairwise_top")
+    trend, simsum, ptop, comp = table("trend_comparison"), table("simulation_summary"), table("pairwise_top"), table("variance_components")
 
     def gap(n, a, rho=0.0, runs=1, col="gap_p90"):
         return float(gaps[(gaps.n_questions == n) & (gaps.accuracy == a) & (gaps.rho == rho) & (gaps.runs == runs)][col].iloc[0])
@@ -112,6 +124,15 @@ def collect() -> dict:
             "top15": {
                 "score_range": float(o.top_score_range), "median_stderr": None if pd.isna(o.top_median_stderr) else float(o.top_median_stderr),
                 "gap_needed": None if pd.isna(o.gap_p90) else float(o.gap_p90), "rows_at_100pct": int(o.top_rows_with_stderr_0),
+                # the gap at these rows' own accuracy, run count and run-to-run share (lower bound that needs no run count alongside)
+                "median_score": float(o.top_median_score), "median_runs": None if pd.isna(o.top_median_runs) else float(o.top_median_runs), "rows_at_median_runs": int(o.top_rows_at_median_runs),
+                "run_share_est": None if pd.isna(o.top_run_share_est) else float(o.top_run_share_est), "run_share_lower": None if pd.isna(o.top_run_share_lower) else float(o.top_run_share_lower), "band_run_share": float(o.band_run_share),
+                "gap_own": None if pd.isna(o.gap_own_p90) else float(o.gap_own_p90), "gap_own_lower_share": None if pd.isna(o.gap_own_lower_share_p90) else float(o.gap_own_lower_share_p90),
+                "gap_own_band_share": None if pd.isna(o.gap_own_band_share_p90) else float(o.gap_own_band_share_p90), "gap_own_one_run": None if pd.isna(o.gap_own_one_run_p90) else float(o.gap_own_one_run_p90),
+                "span_over_gap_own": None if pd.isna(o.gap_own_p90) else float(o.top_score_range / o.gap_own_p90),
+                "raw_pairs": int(o.raw_pairs), "raw_pairs_clearing": int(o.raw_pairs_clearing),
+                "raw_pairs_clearing_in_model_top": raw_clearing_in_model_top(comp[comp.benchmark == b.key], ptop[ptop.benchmark == b.key]),
+                "raw_pairs_largest_margin": None if pd.isna(o.raw_pairs_largest_margin) else float(o.raw_pairs_largest_margin),
             },
             "hyper": {name: {"mean": float(h.loc[name, "mean"]), "lo90": float(h.loc[name, "lo90"]), "hi90": float(h.loc[name, "hi90"])} for name in ("tau", "sigma_family")},
             # version SD converted from logits to accuracy at the reference accuracy (delta method)
@@ -329,6 +350,16 @@ def diagnostics_md(res: dict) -> str:
     family_larger = [names[k] for k in B if B[k]["hyper"]["sigma_family"]["mean"] > B[k]["hyper"]["tau"]["mean"]]
     family_smaller = [names[k] for k in B if names[k] not in family_larger]
     assert o["shrinkage"]["median_abs_shift"] > g["shrinkage"]["median_abs_shift"] > m["shrinkage"]["median_abs_shift"]
+    t = g["top15"]
+    assert 0.8 < t["span_over_gap_own"] < 1.25                                   # "about one gap wide"
+    assert 0 < t["raw_pairs_clearing"] and t["raw_pairs_largest_margin"] < 0.10  # "narrowly"
+    assert res["gpqa_top_pairs"]["ranked"] == 0                                  # "none in the model"
+    assert t["raw_pairs_clearing_in_model_top"] == t["raw_pairs_clearing"]       # the same pairs are in figure 2
+    top = table("variance_components").query("benchmark == 'gpqa_diamond'").nlargest(TOP_N, "score").score.to_numpy()
+    i, j = np.triu_indices(len(top), 1)
+    assert int((np.abs(top[i] - top[j]) >= t["gap_own"]).sum()) == t["raw_pairs_clearing"]  # same count against the one gap the write-up quotes
+    assert pts(t["gap_own"], 1) == pts(t["gap_needed"], 1) == pts(t["gap_own_lower_share"], 1)  # the three routes agree to 0.1 point
+    assert t["run_share_est"] < t["band_run_share"] and t["gap_own_band_share"] < t["gap_own"]
     assert g["shrinkage"]["top15_median_shift"] < 0
     assert all(v["distinguishable"] == 0 for scope in o["adjacent"].values() for v in scope.values())
     shared_calib = calib[calib.scenario == "shared"]
@@ -417,6 +448,8 @@ Adjacent ranks are close by construction, so the count of adjacent pairs mostly 
 
 {md_table(sep_table)}
 
+**The gap at the top of GPQA Diamond.** The general curves in figure 3 are drawn at fixed accuracy levels with one run per model. The top {TOP_N} published scores on GPQA Diamond sit at a median of {t['median_score'] * 100:.1f}%, and {t['rows_at_median_runs']} of the {TOP_N} have {t['median_runs']:.0f} runs. At that accuracy and run count the minimum detectable gap is {pts(t['gap_own'])} points, using these rows' own run-to-run share of {t['run_share_est'] * 100:.0f}% ({t['run_share_lower'] * 100:.0f}% as the lower bound that needs no run count, which gives {pts(t['gap_own_lower_share'])}). Their published standard errors give {pts(t['gap_needed'])} points directly, with no formula. With one run each it would be {pts(t['gap_own_one_run'])}, so the extra runs buy little here. The run-to-run share used for the general curves near this accuracy is {t['band_run_share'] * 100:.0f}%, taken over all three benchmarks; it does not hold for these rows and would give {pts(t['gap_own_band_share'])} points, which understates the gap. The {TOP_N} scores span {pts(t['score_range'])} points, {t['span_over_gap_own']:.2f} times the gap. On published scores alone, {t['raw_pairs_clearing']} of the {t['raw_pairs']} pairs differ by more than their own standard errors require, the largest by {t['raw_pairs_largest_margin'] * 100:.0f}% over the gap needed. In the model, which pulls the leaders down, {res['gpqa_top_pairs']['ranked']} of the {res['gpqa_top_pairs']['pairs']} pairs among its top {TOP_N} reach {DISTINGUISHABLE:.2f}.
+
 **The correlation columns.** All models answer the same questions, so the question-sampling part of their errors is positively correlated and partly cancels in a comparison. The model treats rows as independent, which makes every pairwise probability conservative (closer to 0.5 than it should be). The published data cannot say how strong the correlation is, because that needs per-question results. The columns show what happens under an assumed correlation between two models' per-question success probabilities. Each is a refit with `n_eff` divided by `1 - correlation * q`, where q is the question-sampling share of that row's published variance. Run-to-run noise is independent across models and is left alone. Rows with no variance split get the benchmark's median single-run share. This adjustment is right for two models with similar scores, which adjacent ranks are, and it makes the individual intervals too narrow, so only the pairwise columns should be read from those fits. Correlation 0 is the result reported everywhere else.
 
 ## 8. Robustness: Student-t version effects
@@ -476,7 +509,7 @@ The brief asked for a test that estimates lie between the raw score and the benc
 5. **Family effects rest on few versions.** On GPQA Diamond {g['families_with_2plus_versions']} of {g['families']} families have more than one version. For the rest the family and version effects are separated only by the priors.
 6. **A linear trend on the logit scale** cannot represent a change of pace. The spline was not clearly better, but it was not clearly worse.
 7. **MATH Level 5 stops in 2025.** Its newest model was released on {res['math_last_release']}, so its ranking says nothing about current models.
-8. **The minimum detectable gap** is the observed score gap at which the probability that the higher-scoring model is truly better reaches {DISTINGUISHABLE:.2f}. It uses a normal approximation, a flat prior on the true gap, the same accuracy for both models, and one run-to-run share per accuracy level ({', '.join(f'{float(v) * 100:.0f}% at {float(k) * 100:.0f}% accuracy' for k, v in res['gap_run_share_by_accuracy'].items())}), taken as the median over multi-run rows scoring within 10 points of that level.
+8. **The minimum detectable gap** is the observed score gap at which the probability that the higher-scoring model is truly better reaches {DISTINGUISHABLE:.2f}. It uses a normal approximation, a flat prior on the true gap, the same accuracy for both models, and one run-to-run share per accuracy level ({', '.join(f'{float(v) * 100:.0f}% at {float(k) * 100:.0f}% accuracy' for k, v in res['gap_run_share_by_accuracy'].items())}), taken as the median over multi-run rows scoring within 10 points of that level. The share is lower among the GPQA Diamond top {TOP_N}, so their gap is computed from their own share (section 7).
 """
 
 

@@ -141,21 +141,39 @@ def gap_table(comp: pd.DataFrame) -> pd.DataFrame:
 
 
 def observed_gaps(comp: pd.DataFrame) -> pd.DataFrame:
-    """Gap needed between two of the current top models, from their published stderr."""
+    """Gap needed between two of the current top models, two ways: from their published
+    stderr, and from the gap formula at their own accuracy, run count and run-to-run share.
+    The accuracy-band share used for the general curves is reported for comparison; it need
+    not hold for the top rows."""
     rows = []
     for b in ed.CHOSEN:
         c = comp[comp.benchmark == b.key]
         top = c.nlargest(TOP_N, "score")
         informative = top[top.stderr > 0]
         se = float(informative.stderr.median()) if len(informative) else float("nan")
+        acc, runs = float(top.score.median()), float(top.runs.median())
+        share, share_lower = float(top.run_share_est.median()), float(top.run_share_lower.median())
+        own = lambda r, k: float(gap(b.n_questions, acc, r, k, 0.0, Z_P90)) if len(informative) and np.isfinite(r) and np.isfinite(k) else float("nan")  # noqa: E731
+        # pairs whose published scores differ by more than their own two standard errors require
+        s, e = informative.score.to_numpy(), informative.stderr.to_numpy()
+        i, j = np.triu_indices(len(s), 1)
+        observed, needed = np.abs(s[i] - s[j]), Z_P90 * np.sqrt(e[i] ** 2 + e[j] ** 2)
+        clear = observed >= needed
         rows.append(
             {
                 "benchmark": b.key, "name": b.name, "n_questions": b.n_questions, "top_n": TOP_N,
-                "top_median_score": float(top.score.median()),
+                "top_median_score": acc,
                 "top_score_range": float(top.score.max() - top.score.min()),
                 "top_rows_with_stderr_0": int((top.stderr == 0).sum()),
                 "top_median_stderr": se,
                 "gap_p90": Z_P90 * np.sqrt(2) * se, "gap_ci90": Z_CI90 * np.sqrt(2) * se,
+                "top_median_runs": runs, "top_rows_at_median_runs": int((top.runs == runs).sum()),
+                "top_run_share_est": share, "top_run_share_lower": share_lower,
+                "band_run_share": band_run_share(comp, acc),
+                "gap_own_p90": own(share, runs), "gap_own_lower_share_p90": own(share_lower, runs),
+                "gap_own_band_share_p90": own(band_run_share(comp, acc), runs), "gap_own_one_run_p90": own(0.0, 1),
+                "raw_pairs": int(len(i)), "raw_pairs_clearing": int(clear.sum()),
+                "raw_pairs_largest_margin": float((observed[clear] / needed[clear]).max() - 1) if clear.any() else float("nan"),
             }
         )
     return pd.DataFrame(rows)

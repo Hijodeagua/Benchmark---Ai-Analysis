@@ -4,8 +4,8 @@ Clones the remote at the current HEAD into a temporary directory, runs `make all
 with a new virtual environment, and compares what it regenerates with what is committed.
 Writes reports/verification/fresh_clone.json, which src/update_status.py reads.
 
-Passes when `make all` exits 0 and the write-up, the explainer notes, results.json, the
-trace table and all eight figure files come out byte for byte as committed.
+Passes when `make all` exits 0, the tests pass, and both write-ups, the explainer notes,
+results.json, the trace table and all eight figure files come out byte for byte as committed.
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from pathlib import Path
 
 from update_status import ROOT, VERIF, git, source_fingerprint
 
-MUST_MATCH = ["reports/writeup.md", "reports/explainer_notes.md", "reports/results.json", "reports/tables/writeup_numbers.csv", "reports/figures/"]
+MUST_MATCH = ["reports/writeup.md", "reports/writeup_plain.md", "reports/explainer_notes.md", "reports/results.json", "reports/tables/writeup_numbers.csv", "reports/figures/"]
 # rewritten on every run with a timestamp and the HEAD it was generated at
 EXPECTED_TO_CHANGE = {"docs/status.json"}
 

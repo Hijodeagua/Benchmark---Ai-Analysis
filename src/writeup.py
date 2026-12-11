@@ -1,8 +1,8 @@
-"""Write reports/writeup.md and reports/explainer_notes.md.
+"""Write reports/writeup.md, reports/writeup_plain.md and reports/explainer_notes.md.
 
-Both documents are templates with named placeholders. FACTS binds each placeholder to a
-path into reports/results.json and a format, so no number in either document is typed by
-hand. reports/tables/writeup_numbers.csv lists every placeholder used, with its text and
+The documents are templates with named placeholders. FACTS binds each placeholder to a
+path into reports/results.json and a format, so no number in any of them is typed by
+hand. The only other input is BYLINE, the author and date shown under the two titles. reports/tables/writeup_numbers.csv lists every placeholder used, with its text and
 source. tests/test_writeup_numbers.py checks that the templates contain no typed digits
 and that the files on disk are what the templates render to.
 """
@@ -16,6 +16,8 @@ import epochdata as ed
 
 REPORTS = ed.ROOT / "reports"
 TRACE = REPORTS / "tables" / "writeup_numbers.csv"
+# Shown under the title of both write-ups. Fixed, so that a rebuild on a later day gives the same files.
+BYLINE = {"author": "Tremayne Watterson", "date": "2026-12-11"}
 
 
 def _date(v: str, fmt: str) -> str:
@@ -24,7 +26,8 @@ def _date(v: str, fmt: str) -> str:
 
 FORMATS = {
     "int": lambda v: f"{int(round(v)):,}",
-    "pts1": lambda v: f"{v * 100:.1f}",            # proportion to percentage points
+    "pts0": lambda v: f"{v * 100:.0f}",            # proportion to percentage points
+    "pts1": lambda v: f"{v * 100:.1f}",
     "pts2": lambda v: f"{v * 100:.2f}",
     "pts2abs": lambda v: f"{abs(v) * 100:.2f}",
     "pct0": lambda v: f"{v * 100:.0f}%",
@@ -46,6 +49,7 @@ FORMATS = {
 G, O, M = "benchmarks/gpqa_diamond", "benchmarks/otis_mock_aime", "benchmarks/math_level_5"
 
 FACTS = {
+    "author": ("byline/author", "str"), "written": ("byline/date", "date"),
     # data
     "n_bench": ("criteria/benchmarks", "int"),
     "gpqa": (f"{G}/name", "str"), "otis": (f"{O}/name", "str"), "math": (f"{M}/name", "str"),
@@ -64,8 +68,12 @@ FACTS = {
     "tied": (f"{G}/ranking/tied_for_first", "int"), "tied_strict": (f"{G}/ranking/tied_for_first_strict", "int"),
     "topn": ("gpqa_top_pairs/top_n", "int"), "top_pairs": ("gpqa_top_pairs/pairs", "int"),
     "top_ranked": ("gpqa_top_pairs/ranked", "int"), "top_max": ("gpqa_top_pairs/highest_probability", "pct0"),
-    "ranks": (f"{G}/ranking/median_ranks_to_separate", "int"), "ranks_gap": (f"{G}/ranking/median_gap_to_separate", "pts1"),
     "top_range": (f"{G}/top15/score_range", "pts1"),
+    # the top 15 published scores: their own accuracy, run count and the gap there
+    "top_acc": (f"{G}/top15/median_score", "pct0"), "top_runs": (f"{G}/top15/median_runs", "int"), "top_k": (f"{G}/top15/rows_at_median_runs", "int"),
+    "top_gap": (f"{G}/top15/gap_own", "pts1"), "raw_pairs": (f"{G}/top15/raw_pairs_clearing", "int"), "raw_n": (f"{G}/top15/raw_pairs", "int"),
+    "tied_others": (f"{G}/ranking/not_distinguishable_from_leader", "int"),
+    "sd_g_plain": (f"{G}/variance/run_sd_est", "pts0"),
     "adj_g": (f"{G}/adjacent/all/rho_0/distinguishable", "int"), "adj_g_n": (f"{G}/adjacent/all/rho_0/pairs", "int"),
     "adj_o": (f"{O}/adjacent/all/rho_0/distinguishable", "int"), "adj_o_n": (f"{O}/adjacent/all/rho_0/pairs", "int"),
     "adj_m": (f"{M}/adjacent/all/rho_0/distinguishable", "int"), "adj_m_n": (f"{M}/adjacent/all/rho_0/pairs", "int"),
@@ -120,17 +128,19 @@ FACTS = {
 
 WRITEUP = """# How much of the gap between AI models on benchmarks is real?
 
+*{author}, {written}*
+
 Leaderboards rank AI models by benchmark score. How far apart must two scores be before their order means something? This analysis uses the scores and standard errors Epoch AI publishes for {n_bench} benchmarks it runs itself: {gpqa} ({gpqa_n} questions), {otis} ({otis_n}) and {math} ({math_n}): {rows} scores, one per model version per benchmark, retrieved on {retrieved}. No model was run and no question content was used.
 
 ## What the rankings can resolve
 
-**Most of the top of the table is a tie.** On {gpqa}, {tied} of {gpqa_rows} model versions cannot be separated from the leader, the leader included: for each, the probability that the leader is truly better is below {crit} (Figure 4). Among the top {topn}, {top_ranked} of the {top_pairs} possible pairs can be ranked with {crit} confidence, and the highest probability is {top_max} (Figure 2). A typical version must look {ranks} places down the table, {ranks_gap} points away, to find one it can be told apart from. Of adjacent pairs, {adj_g} of {adj_g_n} can be told apart on {gpqa}, {adj_o} of {adj_o_n} on OTIS and {adj_m} of {adj_m_n} on {math}.
+**Most of the top of the table is a tie.** On {gpqa}, {tied} of {gpqa_rows} model versions cannot be separated from the leader, the leader included: for each, the probability that the leader is truly better is below {crit} (Figure 4). Among the top {topn}, {top_ranked} of the {top_pairs} possible pairs can be ranked with {crit} confidence, and the highest probability is {top_max} (Figure 2). Of adjacent pairs, {adj_g} of {adj_g_n} can be told apart on {gpqa}, {adj_o} of {adj_o_n} on OTIS and {adj_m} of {adj_m_n} on {math}.
 
 ![Figure 4](figures/fig4_ranked_dots.png)
 
 ![Figure 2](figures/fig2_pairwise_heatmap.png)
 
-**Small benchmarks cannot resolve small gaps.** The minimum detectable gap is the observed score gap at which the probability that the higher-scoring model is truly better reaches {crit}. At {acc} accuracy with one run per model it is {gap_o} points on {otis_n} questions, {gap_g} on {gpqa_n} and {gap_m} on {math_n} (Figure 3). The top {topn} published scores on {gpqa} span {top_range} points.
+**Small benchmarks cannot resolve small gaps.** The minimum detectable gap is the observed score gap at which the probability that the higher-scoring model is truly better reaches {crit}. In the general case, {acc} accuracy with one run per model, it is {gap_o} points on {otis_n} questions, {gap_g} on {gpqa_n} and {gap_m} on {math_n} (Figure 3). The top {topn} published scores on {gpqa} sit near {top_acc}, {top_k} of them with {top_runs} runs, and there the gap is {top_gap} points. They span {top_range} points, so the whole group is about one gap wide: on published scores alone, {raw_pairs} of its {raw_n} pairs clear that gap, narrowly, before the model's correction for the leaders.
 
 ![Figure 3](figures/fig3_min_detectable_gap.png)
 
@@ -171,12 +181,11 @@ Per-question results: which questions each model answered correctly, not their c
 - **Run counts are inferred.** The smallest run count consistent with a score and its standard error equals the true count in about {exact} of simulated rows and half of it in about {half}. Only the variance split uses run counts, hence its lower bounds.
 - **The top of OTIS is at the ceiling.** {ties} versions have a perfect score and enter the model as {otis_n} of {otis_n} correct, so their order is not informative. In simulation the {crit} intervals for the OTIS top {topn} covered the true value {cov_o} of the time, against {cov_gq} on {gpqa} and {cov_mt} on {math}. No conclusion here rests on the top of OTIS.
 - **The simulation draws true accuracies from the fitted model**, the favourable case. It tests the likelihood, not the trend or family structure.
-- **Family effects lean on the prior.** Only {fam2} of {fam} {gpqa} families have more than one version.
-- **Data gaps.** {math} has no model released after {math_last}. {dropped} rows without a release date are left out of the model and {unver} rows with irregular scores out of the variance split.
-- **The minimum detectable gap** uses a normal approximation and the same accuracy for both models. Requiring a {crit} interval for the true gap to exclude zero multiplies every gap by {two_sided}.
+- **Data gaps.** {math} has no model released after {math_last}. The model omits {dropped} rows without a release date. The variance split omits {unver} rows with irregular scores.
+- **The minimum detectable gap** uses a normal approximation. Requiring a {crit} interval for the true gap to exclude zero multiplies every gap by {two_sided}.
 - **Scope.** These are one evaluator's runs under its own settings. Nothing here shows that any model or lab is ahead.
 
-Data: Epoch AI Benchmarking Hub, CC BY. Method details: `model_diagnostics.md`. Number sources: `tables/writeup_numbers.csv`.
+Data: Epoch AI Benchmarking Hub, CC BY. Method details: `model_diagnostics.md`.
 """
 
 NOTES = """# Explainer notes
@@ -218,7 +227,28 @@ They are biased toward a coin flip, in a known direction. A claim that two model
 Partly. It checks the likelihood approximation, the handling of single-run and ceiling rows, and the sampler. It does not check that a linear trend with normal family and version effects describes real models. The evidence on that is indirect: a Student-t version of the model moved the {gpqa} top {topn} by at most {robust} points, and the spline was not clearly better. Coverage for the {topn} truly best versions on each benchmark is {cov_true}, below {crit}, because pooling pulls the best versions down. The tie count also depends on the threshold: {tied} versions on {gpqa} cannot be separated from the leader at {crit}, and {tied_strict} at {strict}.
 """
 
-DOCUMENTS = {"writeup.md": WRITEUP, "explainer_notes.md": NOTES}
+PLAIN = """# Which AI model is best? Often the test cannot say
+
+*{author}, {written}*
+
+AI models are compared by giving them the same test and ranking the scores. One widely used test, {gpqa}, has {gpqa_n} hard science questions. The chart shows the top of the ranking for {gpqa_rows} model versions tested by Epoch AI, a research organisation.
+
+![Figure 4](figures/fig4_ranked_dots.png)
+
+Each dot is the best estimate of the share of questions a model gets right. Each bar shows where its true score probably lies. The bars are wide, and they overlap.
+
+**The top {tied} are too close to call.** One model is first on paper. For each of the next {tied_others}, also in blue, the chance that the leader is really the better model is below {crit}. With different questions, any of them could have come first. Only the grey models are probably behind.
+
+Scores are uncertain for two reasons. First, a test is a sample: {gpqa_n} questions are a small slice of what a model could be asked, and a model can be lucky in the ones it gets. Second, these models do not answer the same way every time. Repeat the test and a typical model's score moves by about {sd_g_plain} points.
+
+Among these top models, two scores need to be about {top_gap} points apart before the higher one is {crit} likely to belong to the better model. The top {topn} scores sit within {top_range} points. Shorter tests need bigger gaps: for a model that gets {acc} right and is tested once, about {gap_o} points on a test of {otis_n} questions, against {gap_m} on a test of {math_n}.
+
+So when a new model takes first place by a point, read it as a tie. A lead means more when the gap is large or the test is long.
+
+Data: Epoch AI, CC BY. Full analysis: writeup.md.
+"""
+
+DOCUMENTS = {"writeup.md": WRITEUP, "writeup_plain.md": PLAIN, "explainer_notes.md": NOTES}
 
 
 def resolve(res: dict, path: str):
@@ -228,17 +258,21 @@ def resolve(res: dict, path: str):
     return node
 
 
+def source(path: str) -> str:
+    return f"src/writeup.py: BYLINE/{path.split('/', 1)[1]}" if path.startswith("byline/") else f"reports/results.json: {path}"
+
+
 class Bound(dict):
-    """format_map source that resolves a placeholder from results.json and records the use."""
+    """format_map source that resolves a placeholder from results.json (or BYLINE) and records the use."""
 
     def __init__(self, res: dict):
         super().__init__()
-        self.res, self.used = res, {}
+        self.res, self.used = {**res, "byline": BYLINE}, {}
 
     def __missing__(self, name: str) -> str:
         path, fmt = FACTS[name]
         text = FORMATS[fmt](resolve(self.res, path))
-        self.used[name] = {"placeholder": name, "text": text, "source": f"reports/results.json: {path}", "format": fmt}
+        self.used[name] = {"placeholder": name, "text": text, "source": source(path), "format": fmt}
         return text
 
 

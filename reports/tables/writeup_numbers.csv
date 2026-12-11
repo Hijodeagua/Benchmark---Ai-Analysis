@@ -1,4 +1,6 @@
 document,placeholder,text,source,format
+reports/writeup.md,author,Tremayne Watterson,src/writeup.py: BYLINE/author,str
+reports/writeup.md,written,11 December 2026,src/writeup.py: BYLINE/date,date
 reports/writeup.md,n_bench,3,reports/results.json: criteria/benchmarks,int
 reports/writeup.md,gpqa,GPQA Diamond,reports/results.json: benchmarks/gpqa_diamond/name,str
 reports/writeup.md,gpqa_n,198,reports/results.json: benchmarks/gpqa_diamond/n_questions,int
@@ -15,8 +17,6 @@ reports/writeup.md,topn,15,reports/results.json: gpqa_top_pairs/top_n,int
 reports/writeup.md,top_ranked,0,reports/results.json: gpqa_top_pairs/ranked,int
 reports/writeup.md,top_pairs,105,reports/results.json: gpqa_top_pairs/pairs,int
 reports/writeup.md,top_max,89%,reports/results.json: gpqa_top_pairs/highest_probability,pct0
-reports/writeup.md,ranks,26,reports/results.json: benchmarks/gpqa_diamond/ranking/median_ranks_to_separate,int
-reports/writeup.md,ranks_gap,4.5,reports/results.json: benchmarks/gpqa_diamond/ranking/median_gap_to_separate,pts1
 reports/writeup.md,adj_g,2,reports/results.json: benchmarks/gpqa_diamond/adjacent/all/rho_0/distinguishable,int
 reports/writeup.md,adj_g_n,348,reports/results.json: benchmarks/gpqa_diamond/adjacent/all/rho_0/pairs,int
 reports/writeup.md,adj_o,0,reports/results.json: benchmarks/otis_mock_aime/adjacent/all/rho_0/distinguishable,int
@@ -27,7 +27,13 @@ reports/writeup.md,acc,80%,reports/results.json: criteria/gap_accuracy,pct0
 reports/writeup.md,gap_o,10.8,reports/results.json: benchmarks/otis_mock_aime/gap_80pct_one_run/rho_0,pts1
 reports/writeup.md,gap_g,5.2,reports/results.json: benchmarks/gpqa_diamond/gap_80pct_one_run/rho_0,pts1
 reports/writeup.md,gap_m,2.0,reports/results.json: benchmarks/math_level_5/gap_80pct_one_run/rho_0,pts1
+reports/writeup.md,top_acc,96%,reports/results.json: benchmarks/gpqa_diamond/top15/median_score,pct0
+reports/writeup.md,top_k,11,reports/results.json: benchmarks/gpqa_diamond/top15/rows_at_median_runs,int
+reports/writeup.md,top_runs,8,reports/results.json: benchmarks/gpqa_diamond/top15/median_runs,int
+reports/writeup.md,top_gap,2.4,reports/results.json: benchmarks/gpqa_diamond/top15/gap_own,pts1
 reports/writeup.md,top_range,2.5,reports/results.json: benchmarks/gpqa_diamond/top15/score_range,pts1
+reports/writeup.md,raw_pairs,2,reports/results.json: benchmarks/gpqa_diamond/top15/raw_pairs_clearing,int
+reports/writeup.md,raw_n,105,reports/results.json: benchmarks/gpqa_diamond/top15/raw_pairs,int
 reports/writeup.md,sd_g,2.00,reports/results.json: benchmarks/gpqa_diamond/variance/run_sd_est,pts2
 reports/writeup.md,sd_g_lb,1.87,reports/results.json: benchmarks/gpqa_diamond/variance/run_sd_lower,pts2
 reports/writeup.md,sh_g,40%,reports/results.json: benchmarks/gpqa_diamond/variance/run_share_est,pct0
@@ -77,12 +83,27 @@ reports/writeup.md,ties,20,reports/results.json: benchmarks/otis_mock_aime/ranki
 reports/writeup.md,cov_o,75%,reports/results.json: simulation_estimated_top15/otis_mock_aime,pct0
 reports/writeup.md,cov_gq,89%,reports/results.json: simulation_estimated_top15/gpqa_diamond,pct0
 reports/writeup.md,cov_mt,88%,reports/results.json: simulation_estimated_top15/math_level_5,pct0
-reports/writeup.md,fam2,66,reports/results.json: benchmarks/gpqa_diamond/families_with_2plus_versions,int
-reports/writeup.md,fam,239,reports/results.json: benchmarks/gpqa_diamond/families,int
 reports/writeup.md,math_last,October 2025,reports/results.json: math_last_release,month
 reports/writeup.md,dropped,4,reports/results.json: data/dropped_from_model,count
 reports/writeup.md,unver,30,reports/results.json: data/rows_unverified,int
 reports/writeup.md,two_sided,1.28,reports/results.json: criteria/two_sided_ratio,dec2
+reports/writeup_plain.md,author,Tremayne Watterson,src/writeup.py: BYLINE/author,str
+reports/writeup_plain.md,written,11 December 2026,src/writeup.py: BYLINE/date,date
+reports/writeup_plain.md,gpqa,GPQA Diamond,reports/results.json: benchmarks/gpqa_diamond/name,str
+reports/writeup_plain.md,gpqa_n,198,reports/results.json: benchmarks/gpqa_diamond/n_questions,int
+reports/writeup_plain.md,gpqa_rows,349,reports/results.json: benchmarks/gpqa_diamond/rows_modelled,int
+reports/writeup_plain.md,tied,17,reports/results.json: benchmarks/gpqa_diamond/ranking/tied_for_first,int
+reports/writeup_plain.md,tied_others,16,reports/results.json: benchmarks/gpqa_diamond/ranking/not_distinguishable_from_leader,int
+reports/writeup_plain.md,crit,90%,reports/results.json: criteria/distinguishable_probability,pct0
+reports/writeup_plain.md,sd_g_plain,2,reports/results.json: benchmarks/gpqa_diamond/variance/run_sd_est,pts0
+reports/writeup_plain.md,top_gap,2.4,reports/results.json: benchmarks/gpqa_diamond/top15/gap_own,pts1
+reports/writeup_plain.md,topn,15,reports/results.json: gpqa_top_pairs/top_n,int
+reports/writeup_plain.md,top_range,2.5,reports/results.json: benchmarks/gpqa_diamond/top15/score_range,pts1
+reports/writeup_plain.md,acc,80%,reports/results.json: criteria/gap_accuracy,pct0
+reports/writeup_plain.md,gap_o,10.8,reports/results.json: benchmarks/otis_mock_aime/gap_80pct_one_run/rho_0,pts1
+reports/writeup_plain.md,otis_n,45,reports/results.json: benchmarks/otis_mock_aime/n_questions,int
+reports/writeup_plain.md,gap_m,2.0,reports/results.json: benchmarks/math_level_5/gap_80pct_one_run/rho_0,pts1
+reports/writeup_plain.md,math_n,"1,324",reports/results.json: benchmarks/math_level_5/n_questions,int
 reports/explainer_notes.md,k8,8,reports/results.json: criteria/runs_reference,int
 reports/explainer_notes.md,gpqa_n,198,reports/results.json: benchmarks/gpqa_diamond/n_questions,int
 reports/explainer_notes.md,answers,"1,584",reports/results.json: benchmarks/gpqa_diamond/answers_in_8_runs,int

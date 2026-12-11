@@ -29,6 +29,8 @@ PHASES = [
     (3, "Figures and write-up", [7, 8, 10]),
     (4, "Refinements (only on TW's go)", []),
 ]
+# Refinements TW has decided not to do. Everything else about a refinement is computed.
+SKIPPED_REFINEMENTS = {11: "Skipped on TW's decision."}
 FIGURES = [
     ("fig1_raw_vs_shrunken", "Raw scores vs shrunken estimates"),
     ("fig2_pairwise_heatmap", "Probability A beats B"),
@@ -215,6 +217,29 @@ def req_readme() -> dict:
     return item(10, "README: one command, pinned dependencies, citation", status, detail, [readme, reqs, makefile])
 
 
+def refinements(tests: dict) -> list[dict]:
+    """Phase 4. Refinement 11 is TW's to call; refinement 12 is checked like a requirement."""
+    out = [{"id": 11, "title": "Cross-benchmark model", "status": "skipped" if 11 in SKIPPED_REFINEMENTS else "not started",
+            "detail": SKIPPED_REFINEMENTS.get(11, ""), "evidence": []}]
+    path = REPORTS / "writeup_plain.md"
+    title = "300-word write-up for non-specialists"
+    if not path.exists():
+        return out + [item(12, title, "not started", "", [])]
+    text = path.read_text()
+    words = len(text.split())
+    traced = tests.get("test_writeup_numbers", {})
+    checks = [
+        (270 <= words <= 330, f"about 300 words (now {words})"),
+        ("\u2014" not in text, "no em dashes"),
+        ("figures/fig4_ranked_dots.png" in text, "built around figure 4"),
+        (traced.get("passed", 0) > 0 and traced.get("failed", 1) == 0, "number-tracing tests pass"),
+    ]
+    status, detail = summarize(checks, started=True)
+    if status == "done":
+        detail = f"{words} words, built around figure 4, numbers traced like the main write-up."
+    return out + [item(12, title, status, detail, [path])]
+
+
 def requirements() -> list[dict]:
     return [
         req_download(),
@@ -316,12 +341,14 @@ def verification(tests: dict, reqs: list[dict]) -> list[dict]:
 # ---------------------------------------------------------------- assembly
 
 
-def phase_summary(reqs: list[dict], questions: list[dict]) -> dict:
+def phase_summary(reqs: list[dict], questions: list[dict], refs: list[dict]) -> dict:
     status = {r["id"]: r["status"] for r in reqs}
     phases = []
     for num, name, ids in PHASES:
         if not ids:
-            st = "on hold"
+            # refinements: on hold until one is started, done when each is done or skipped
+            states = {r["status"] for r in refs}
+            st = "done" if states <= {"done", "skipped"} and "done" in states else "on hold" if states <= {"not started", "skipped"} else "in progress"
         elif all(status[i] == "done" for i in ids):
             st = "done"
         elif any(status[i] != "not started" for i in ids):
@@ -341,6 +368,10 @@ def phase_summary(reqs: list[dict], questions: list[dict]) -> dict:
     elif current["status"] == "on hold":
         label = "Hard requirements done. Refinements wait for TW's go."
         state = "waiting"
+    elif all(p["status"] == "done" for p in phases):
+        skipped = [str(r["id"]) for r in refs if r["status"] == "skipped"]
+        label = "All four phases done." + (f" Refinement {', '.join(skipped)} skipped on TW's decision." if skipped else "")
+        state = "done"
     else:
         label = f"Phase {current['number']}: {current['name']}. {current['status'].capitalize()}."
         state = current["status"]
@@ -363,6 +394,7 @@ def sync_figures() -> list[dict]:
 def build(run_tests: bool = True) -> dict:
     tests = run_pytest() if run_tests else {}
     reqs = requirements()
+    refs = refinements(tests)
     questions = read_json(DOCS / "open_questions.json") or []
     results = read_json(REPORTS / "results.json") or {}
     totals = {k: sum(r[k] for r in tests.values()) for k in ("passed", "failed", "skipped")}
@@ -374,8 +406,9 @@ def build(run_tests: bool = True) -> dict:
             "hash": git("rev-parse", "--short", "HEAD") or "none (first commit)",
             "note": "HEAD when this file was generated. The commit that contains this file is its child.",
         },
-        "phase": phase_summary(reqs, questions),
+        "phase": phase_summary(reqs, questions, refs),
         "requirements": reqs,
+        "refinements": refs,
         "verification": verification(tests, reqs),
         "tests": totals,
         "headline_numbers": results.get("headline", []),

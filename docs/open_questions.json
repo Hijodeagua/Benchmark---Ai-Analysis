@@ -1,10 +1,10 @@
 [
   {
-    "id": "refinements",
+    "id": "readme-attribution",
     "blocking": false,
-    "question": "The hard requirements are done. Go ahead with the refinements: a cross-benchmark model and a 300-word version for non-specialists?",
-    "default": "No. They wait for your go.",
-    "where": "reports/writeup.md"
+    "question": "The README section \"How this was built\" holds your placeholder text, word for word. Edit it when you are ready.",
+    "default": "It stays as written.",
+    "where": "README.md"
   },
   {
     "id": "pages",

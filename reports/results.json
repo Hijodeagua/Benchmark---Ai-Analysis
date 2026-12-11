@@ -163,7 +163,22 @@
         "score_range": 0.025252525252525193,
         "median_stderr": 0.013456525292246259,
         "gap_needed": 0.024388439644335843,
-        "rows_at_100pct": 0
+        "rows_at_100pct": 0,
+        "median_score": 0.9577020202020202,
+        "median_runs": 8.0,
+        "rows_at_median_runs": 11,
+        "run_share_est": 0.14092146766236288,
+        "run_share_lower": 0.12330628420456752,
+        "band_run_share": 0.36104126708223444,
+        "gap_own": 0.024272664297961686,
+        "gap_own_lower_share": 0.024485105327754296,
+        "gap_own_band_share": 0.021441233763170857,
+        "gap_own_one_run": 0.025923492018610588,
+        "span_over_gap_own": 1.0403689081072898,
+        "raw_pairs": 105,
+        "raw_pairs_clearing": 2,
+        "raw_pairs_clearing_in_model_top": 2,
+        "raw_pairs_largest_margin": 0.020644466909869763
       },
       "hyper": {
         "tau": {
@@ -294,7 +309,22 @@
         "score_range": 0.0,
         "median_stderr": null,
         "gap_needed": null,
-        "rows_at_100pct": 15
+        "rows_at_100pct": 15,
+        "median_score": 1.0,
+        "median_runs": null,
+        "rows_at_median_runs": 0,
+        "run_share_est": null,
+        "run_share_lower": null,
+        "band_run_share": 0.3731655647273244,
+        "gap_own": null,
+        "gap_own_lower_share": null,
+        "gap_own_band_share": null,
+        "gap_own_one_run": null,
+        "span_over_gap_own": null,
+        "raw_pairs": 0,
+        "raw_pairs_clearing": 0,
+        "raw_pairs_clearing_in_model_top": 0,
+        "raw_pairs_largest_margin": null
       },
       "hyper": {
         "tau": {
@@ -425,7 +455,22 @@
         "score_range": 0.029645015105740247,
         "median_stderr": 0.004200694815744905,
         "gap_needed": 0.007613287215913053,
-        "rows_at_100pct": 0
+        "rows_at_100pct": 0,
+        "median_score": 0.9679003021148036,
+        "median_runs": 4.0,
+        "rows_at_median_runs": 10,
+        "run_share_est": 0.41776725997163394,
+        "run_share_lower": 0.31332544497872544,
+        "band_run_share": 0.3616071428571432,
+        "gap_own": 0.007275257232159566,
+        "gap_own_lower_share": 0.007679010702406528,
+        "gap_own_band_share": 0.007495066004407589,
+        "gap_own_one_run": 0.008779562522610439,
+        "span_over_gap_own": 4.074772088428344,
+        "raw_pairs": 105,
+        "raw_pairs_clearing": 68,
+        "raw_pairs_clearing_in_model_top": 68,
+        "raw_pairs_largest_margin": 3.10008616935645
       },
       "hyper": {
         "tau": {
