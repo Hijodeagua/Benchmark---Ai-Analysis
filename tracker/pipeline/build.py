@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from pipeline import tiers
+from pipeline import spotlight, tiers
 from pipeline.config import DOMAINS, FEED_INFO, LOWER_IS_BETTER, SCHEMA_VERSION, SOURCES
 from pipeline.registry import Registry, Resolution, provisional_id, write_auto_report, write_unmatched_report
 
@@ -152,6 +152,14 @@ def build_snapshot(payloads: dict, statuses: dict, data_date: str, generated_at:
         write_auto_report(results)
         reg.save()
 
+    spot = spotlight.build(reg.models, domains_out, feeds_out)
+    for c in spot["recent"]:
+        for m in [c] + ([c["predecessor"]] if c["predecessor"] else []):
+            if m["model_id"] not in models and m["model_id"] in reg.models:
+                r = reg.models[m["model_id"]]
+                models[m["model_id"]] = {"name": r["name"], "lab": r.get("lab") or "", "release_date": r.get("release_date") or None,
+                                         "open_weights": r.get("open_weights"), "family": r.get("family") or "", "provisional": False}
+
     return {
         "schema_version": SCHEMA_VERSION,
         "data_date": data_date,
@@ -164,6 +172,7 @@ def build_snapshot(payloads: dict, statuses: dict, data_date: str, generated_at:
         "domains": domains_out,
         "prices": prices,
         "history": history,
+        "spotlight": spot,
         "registry": {"models_shown": len(models),
                      "matched_in_2plus_sources": multi,
                      "unmatched": {sid: len(r.unmatched) for sid, r in results.items()}},

@@ -27,6 +27,7 @@ export type Latest = {
   sources: Record<string, Source>; models: Record<string, Model>; feeds: Record<string, Feed>;
   domains: Domain[]; prices: Record<string, Record<string, PricePoint>>;
   history: Record<string, { by_lab: HistoryRow[]; by_weights: HistoryRow[] }>;
+  spotlight?: { recent: SpotCard[] };
   registry: { models_shown: number; matched_in_2plus_sources: number; unmatched: Record<string, number> };
 };
 export type Ref = { model_id: string; name: string } | null;
@@ -38,4 +39,12 @@ export type Changes = {
   new_leaders: { domain: string; feed: string; previous: Ref; current: Ref }[];
   sources_failed: { source: string; status: string; message: string; last_success: string | null }[];
   counts: Record<string, number>;
+};
+
+export type SpotTier = { domain: string; tier: number; support: { agree: number; total: number; uncertainty_feeds: number } };
+export type SpotLink = { title: string; url: string; publisher?: string; date?: string };
+export type SpotCard = {
+  model_id: string; name: string; lab: string; release_date: string; open_weights: boolean | null;
+  tiers: SpotTier[]; links: SpotLink[];
+  predecessor: { model_id: string; name: string; release_date: string; tiers: SpotTier[] } | null;
 };

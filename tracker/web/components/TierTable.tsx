@@ -21,7 +21,7 @@ export default function TierTable({ data, domain, keep }: { data: Latest; domain
         {banded.length > 0 && <> Sources marked “no uncertainty available” are tiered by score bands instead.</>}
       </p>
       <div className="scroll">
-        <table>
+        <table className="tiertable">
           <thead>
             <tr>
               <th>Model</th>

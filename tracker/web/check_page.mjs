@@ -32,12 +32,12 @@ page.on("request", (r) => {
   else if (u.endsWith(".json")) jsonReqs.push(u.slice(origin.length));
 });
 await page.goto(origin + "/", { waitUntil: "networkidle" });
-await page.waitForSelector("table");
+await page.waitForSelector("table.tiertable");
 
 const latest = JSON.parse(readFileSync(join(OUT, "data/latest.json"), "utf8"));
 const coding = latest.domains.find((d) => d.id === "coding");
 const want = coding.entries.slice(0, 5).map((e) => latest.models[e.model_id].name);
-const got = await page.$$eval("tbody tr:not(.tierhead) td:first-child", (tds) => tds.slice(0, 5).map((t) => t.textContent.replace(/ \*$/, "")));
+const got = await page.$$eval("table.tiertable tbody tr:not(.tierhead) td:first-child", (tds) => tds.slice(0, 5).map((t) => t.textContent.replace(/ \*$/, "")));
 const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 await page.screenshot({ path: fileURLToPath(new URL("../reports/page_390.png", import.meta.url)), fullPage: true });
 

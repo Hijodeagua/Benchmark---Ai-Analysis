@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Changes, Latest } from "./types";
 import TierTable from "./TierTable";
 import ChangesPanel from "./ChangesPanel";
+import NewestModel from "./NewestModel";
 import { PriceScatter, DateScatter, HistoryLines } from "./Charts";
 import Footer from "./Footer";
 
@@ -57,6 +58,8 @@ export default function Dashboard() {
         told apart from the top score at 90% confidence; there is no single ranking and no overall score.
         Data date {data.data_date}.
       </p>
+
+      <NewestModel data={data} />
 
       <ChangesPanel changes={changes} data={data} />
 

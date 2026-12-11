@@ -39,3 +39,7 @@ footer ul { padding-left: 18px; }
 a { color: var(--accent); }
 .more { margin-top: 6px; }
 .more button { border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+.hero { border-color: var(--accent); }
+.hero h2 { font-size: 1.3rem; }
+ul.links { padding-left: 18px; margin: 4px 0; }
+ul.links li { margin: 4px 0; }

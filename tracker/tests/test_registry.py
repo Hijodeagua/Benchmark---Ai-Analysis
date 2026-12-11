@@ -77,3 +77,10 @@ def test_unmatched_report_lists_every_name(tmp_path):
     write_unmatched_report({"arena": res}, {"arena": 2}, out)
     text = out.read_text()
     assert "`mystery-model-x`" in text and "| arena | 2 | 1 | 1 |" in text
+
+
+def test_spotlight_line_key():
+    from pipeline.spotlight import line_key
+    assert line_key("GPT-6.3 Astra") == line_key("GPT-6.2 Astra") == "gpt astra"
+    assert line_key("GPT-6.3 Astra") != line_key("GPT-6.2 Sol")
+    assert line_key("Qwen4-35B-A3B") == "qwen"
