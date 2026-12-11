@@ -42,6 +42,7 @@ def main() -> int:
     source = args.source or git("remote", "get-url", "origin")
 
     tmp = Path(args.keep) if args.keep else Path(tempfile.mkdtemp(prefix="fresh-clone-"))
+    tmp.mkdir(parents=True, exist_ok=True)
     clone = tmp / "repo"
     if run(["git", "clone", "--quiet", source, str(clone)], cwd=tmp) or run(["git", "checkout", "--quiet", commit], cwd=clone):
         sys.exit(f"could not clone {source} at {commit[:7]}: is the commit pushed?")
