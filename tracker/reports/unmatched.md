@@ -247,35 +247,35 @@ not a match.
 
 | Source name | Best tier on page | Variant of | Fuzzy suggestions (model_id, similarity) |
 |---|---:|---|---|
+| `deepseek/deepseek-v4-flash-vision-exp` | 1 |  | `deepseek-v4-flash` (0.84), `deepseek-v4-1-flash` (0.82), `deepseek-v4-flash-0731` (0.77) |
+| `google/gemma-4-26b-a4b-it` | 1 |  | `gemma-4-26b-a4b` (0.92), `gemma-3-4b` (0.75), `gemma-2-9b` (0.75) |
+| `inclusionai/ling-3.0-flash` | 1 |  | none |
+| `inclusionai/ling-3.0-flash-vl` | 1 |  | none |
 | `inclusionai/ling-3.1-flash` | 1 |  | none |
 | `meta/muse-glimmer-30b` | 1 |  | `muse-glimmer` (0.88) |
+| `minimax/minimax-m3.1-flash` | 1 |  | `minimax-m3` (0.75) |
+| `nvidia/nemotron-3.5-super-vl` | 1 |  | `nemotron-3-super` (0.9) |
+| `openai/gpt-5.6-luna-pro` | 1 |  | `gpt-5-6-luna` (0.86), `gpt-6-luna` (0.8) |
+| `openai/gpt-5.6-sol-pro` | 1 |  | `gpt-5-6-sol` (0.88), `gpt-6-sol` (0.78), `gpt-5-pro` (0.78) |
+| `openai/gpt-6-astra-pro` | 1 |  | `gpt-6-astra` (0.89), `gpt-6-2-astra` (0.86), `gpt-6-3-astra` (0.82) |
+| `openai/gpt-6-luna-pro` | 1 |  | `gpt-6-luna` (0.84), `gpt-5-6-luna` (0.8) |
 | `qwen/qwen3.8-2.4t-a95b` | 1 |  | none |
+| `reflection/beam-1.0-501b-a23b` | 1 |  | none |
 | `tencent/hy4-preview` | 1 |  | none |
-| `deepseek/deepseek-v4-flash-vision-exp` | 2 |  | `deepseek-v4-flash` (0.84), `deepseek-v4-1-flash` (0.82), `deepseek-v4-flash-0731` (0.77) |
-| `google/gemma-4-26b-a4b-it` | 2 |  | `gemma-4-26b-a4b` (0.92), `gemma-3-4b` (0.75), `gemma-2-9b` (0.75) |
-| `inclusionai/ling-3.0-flash` | 2 |  | none |
+| `z-ai/glm-5.3-flashx` | 1 |  | `glm-5-3-flash` (0.95), `glm-4-7-flash` (0.76) |
+| `google/gemini-nano-banana-2.1` | 2 |  | none |
+| `ibm-granite/granite-4.2-8b` | 2 |  | `granite-4-0-1b` (0.82), `granite-4-1-30b` (0.78) |
 | `inclusionai/ling-3.0-flash-fin` | 2 |  | none |
-| `inclusionai/ling-3.0-flash-vl` | 2 |  | none |
-| `minimax/minimax-m3.1-flash` | 2 |  | `minimax-m3` (0.75) |
 | `nvidia/nemotron-3.5-lightning` | 2 |  | none |
-| `nvidia/nemotron-3.5-super-vl` | 2 |  | `nemotron-3-super` (0.9) |
-| `openai/gpt-5.6-luna-pro` | 2 |  | `gpt-5-6-luna` (0.86), `gpt-6-luna` (0.8) |
-| `openai/gpt-5.6-sol-pro` | 2 |  | `gpt-5-6-sol` (0.88), `gpt-6-sol` (0.78), `gpt-5-pro` (0.78) |
-| `openai/gpt-6-astra-pro` | 2 |  | `gpt-6-astra` (0.89), `gpt-6-2-astra` (0.86), `gpt-6-3-astra` (0.82) |
-| `openai/gpt-6-luna-pro` | 2 |  | `gpt-6-luna` (0.84), `gpt-5-6-luna` (0.8) |
-| `reflection/beam-1.0-501b-a23b` | 2 |  | none |
 | `upstage/solar-pro4` | 2 |  | `solar-pro-3` (0.89), `sonar` (0.82) |
-| `z-ai/glm-5.3-flashx` | 2 |  | `glm-5-3-flash` (0.95), `glm-4-7-flash` (0.76) |
-| `google/gemini-nano-banana-2.1` | 3 |  | none |
-| `ibm-granite/granite-4.2-8b` | 3 |  | `granite-4-0-1b` (0.82), `granite-4-1-30b` (0.78) |
+| `z-ai/glm-4.6v` | 2 |  | `glm-4-6` (0.91), `glm-4` (0.8) |
+| `deepseek/deepseek-chat-v3.1` | 3 |  | `deepseek-v3-2` (0.89), `deepseek-v3-1` (0.85), `deepseek-v3` (0.8) |
+| `google/gemini-2.5-flash-lite` | 3 |  | `gemini-3-5-flash-lite` (0.94), `gemini-2-0-flash-lite` (0.94), `gemini-3-1-flash-lite` (0.88) |
 | `nvidia/nemotron-3-nano-30b-a3b` | 3 |  | none |
-| `z-ai/glm-4.6v` | 3 |  | `glm-4-6` (0.91), `glm-4` (0.8) |
+| `openai/gpt-4o` | 3 |  | `gpt-5-4` (0.8), `gpt-4v` (0.8), `gpt-4-5` (0.8) |
+| `qwen/qwen3-235b-a22b-2507` | 3 |  | `qwen3-235b-a22b` (0.87), `qwen3-235b-a22b-thinking-jul-2025` (0.81), `qwen3-235b-a22b-instruct-jul-2025` (0.81) |
+| `qwen/qwen3-coder` | 3 |  | `qwen3-coder-plus` (0.83), `qwen3-coder-next` (0.83), `qwen2-5-coder-7b` (0.78) |
+| `qwen/qwen3-vl-235b-a22b-instruct` | 3 |  | `qwen3-235b-a22b-instruct-jul-2025` (0.88), `qwen2-5-72b` (0.8), `qwen2-5-32b` (0.75) |
+| `qwen/qwen3-vl-30b-a3b-instruct` | 3 |  | `qwen3-30b-a3b-instruct-jul-2025` (0.86), `qwen3-next-80b-a3b-instruct` (0.82), `qwen2-vl-7b-instruct` (0.79) |
 | `amazon/nova-micro-v1` | 4 |  | `amazon-nova-micro` (0.79) |
-| `deepseek/deepseek-chat-v3.1` | 4 |  | `deepseek-v3-2` (0.89), `deepseek-v3-1` (0.85), `deepseek-v3` (0.8) |
-| `google/gemini-2.5-flash-lite` | 4 |  | `gemini-3-5-flash-lite` (0.94), `gemini-2-0-flash-lite` (0.94), `gemini-3-1-flash-lite` (0.88) |
-| `openai/gpt-4o` | 4 |  | `gpt-5-4` (0.8), `gpt-4v` (0.8), `gpt-4-5` (0.8) |
-| `qwen/qwen3-235b-a22b-2507` | 4 |  | `qwen3-235b-a22b` (0.87), `qwen3-235b-a22b-thinking-jul-2025` (0.81), `qwen3-235b-a22b-instruct-jul-2025` (0.81) |
-| `qwen/qwen3-coder` | 4 |  | `qwen3-coder-plus` (0.83), `qwen3-coder-next` (0.83), `qwen2-5-coder-7b` (0.78) |
-| `qwen/qwen3-vl-235b-a22b-instruct` | 4 |  | `qwen3-235b-a22b-instruct-jul-2025` (0.88), `qwen2-5-72b` (0.8), `qwen2-5-32b` (0.75) |
-| `qwen/qwen3-vl-30b-a3b-instruct` | 4 |  | `qwen3-30b-a3b-instruct-jul-2025` (0.86), `qwen3-next-80b-a3b-instruct` (0.82), `qwen2-vl-7b-instruct` (0.79) |
 | `qwen/qwen3-vl-8b-instruct` | 4 |  | `qwen2-vl-7b-instruct` (0.88), `qwen2-vl-72b-instruct` (0.86), `qwen2-5-3b` (0.85) |
