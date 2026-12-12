@@ -10,6 +10,7 @@ const nextConfig = {
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
   assetPrefix: basePath || undefined,
   images: { unoptimized: true },
-  trailingSlash: true,
+  // Off on Vercel: the hub strips trailing slashes, so /ai -> /ai/ would loop.
+  trailingSlash: !process.env.VERCEL,
 };
 export default nextConfig;
