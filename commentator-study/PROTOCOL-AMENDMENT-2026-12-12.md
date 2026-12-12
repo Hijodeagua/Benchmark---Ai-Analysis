@@ -35,3 +35,7 @@ Price-performance joins long context as logged but unscored until an open, dated
 ## A8. Model class is a name-based prefill until reviewed
 
 `class` in `data/launches.csv` is filled from the model's name and marked `class_reviewed = false`. Class-scoped tiers are not used for scoring until the classes are hand-checked.
+
+## A9. Agentic claims are scored only where dated results exist
+
+Decided by TW on 2026-12-12 after the first phase 2 coverage run, which looked at outcome data only. No open agentic source has dated results for most 2025 launches. An agentic claim is scored only if at least one agentic source had results on or before the launch's day 90. Other agentic claims are logged and left unscored. This gap does not fail the phase 2 go/no-go check; a gap in any other domain still does.

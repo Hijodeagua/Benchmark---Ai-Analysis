@@ -41,10 +41,12 @@ def coverage_report(launches, outcomes, tiers, adoption, top_labs, notes, today)
         lines.append(f"| {domain} | {len(have)}/{len(due)} ({len(have) / n:.0%}) | {rated_p} | {rated_any} | "
                      f"{int(t['stale_snapshot'].sum()) if len(t) else 0} | {int(t['contested'].sum()) if len(t) else 0} |")
         if len(have) < len(due):
-            go = False
+            partial = domain in C.PARTIAL_DOMAINS
+            go = go and partial
             missing = due[~due["launch_id"].isin(have["launch_id"] if len(have) else [])]
             gaps.append(f"{domain}: no source had results yet for {len(missing)} launches released "
-                        f"{missing['release_date'].min()} to {missing['release_date'].max()}")
+                        f"{missing['release_date'].min()} to {missing['release_date'].max()}"
+                        + (" (accepted under amendment A9: those claims stay unscored)" if partial else ""))
     lines += ["", f"Unscored domains (no open dated source yet): {', '.join(C.UNSCORED_DOMAINS)}.", "",
               "## Adoption (OpenRouter)", ""]
     if adoption is None:

@@ -159,3 +159,16 @@ def test_end_to_end_offline(arena, reg, monkeypatch, tmp_path):
     report = (tmp_path / "reports" / "phase2_coverage.md").read_text()
     assert "NO-GO" in report and "Skipped: no `OPENROUTER_API_KEY`" in report  # vision has no board in the fixture
     assert len(pd.read_csv(tmp_path / "data" / "launches.csv")) == 4
+
+
+def test_partial_domain_gap_does_not_fail_go(arena, reg):
+    la = L.build(arena, reg, "2026-12-12")
+    due = la[la["outcome_due"] & (la["arm"] == "backfill")]
+    full = [{"launch_id": i, "domain": d, "scope": spec.get("filter") or "overall", "primary_tier": 2, "secondary_tier": None,
+             "primary_rated": True, "secondary_rated": False, "stale_snapshot": False, "contested": False}
+            for i in due["launch_id"] for d, spec in C.DOMAINS.items()]
+    tiers = pd.DataFrame(full)
+    no_agentic = tiers[tiers["domain"] != "agentic"]
+    assert R.coverage_report(la, None, no_agentic, None, None, [], "2026-12-12")[1] is True
+    no_vision = tiers[tiers["domain"] != "vision"]
+    assert R.coverage_report(la, None, no_vision, None, None, [], "2026-12-12")[1] is False

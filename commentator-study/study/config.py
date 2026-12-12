@@ -63,6 +63,9 @@ DOMAINS = {
     "vision": {"primary": ["arena:vision:overall"], "secondary": []},
     "open_weights": {"primary": ["arena:text:overall"], "secondary": [], "filter": "open"},
 }
+# Scored only for launches whose day 90 falls after the domain's first dated result
+# (amendment A9). Gaps here do not fail the go/no-go check.
+PARTIAL_DOMAINS = {"agentic"}
 # Listed in the protocol but with no open dated outcome source yet.
 UNSCORED_DOMAINS = ["long_context", "price_performance"]
 
