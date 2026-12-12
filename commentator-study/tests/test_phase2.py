@@ -139,8 +139,11 @@ def test_epoch_normalize_tolerates_missing_files():
                                                       "stderr": [0.1], "Release date": ["2025-01-02"],
                                                       "Started at": ["2025-01-05T10:00:00Z"]}),
               "swe_bench_verified_external.csv": pd.DataFrame({"x": [1]})}
+    tables["eci_scores.csv"] = pd.DataFrame({"Model": ["m"], "eci": [150.0], "eci_ci_low": [146.08], "eci_ci_high": [153.92],
+                                             "date": ["2025-01-02"]})
     out = S.normalize_epoch(tables, notes)
-    assert list(out) == ["epoch:swe_bench_verified"] and out["epoch:swe_bench_verified"].iloc[0]["score"] == 0.5
+    assert abs(out["epoch:eci"].iloc[0]["se"] - 2.0) < 1e-6 and out["epoch:eci"].iloc[0]["release_date"] == "2025-01-02"
+    assert sorted(out) == ["epoch:eci", "epoch:swe_bench_verified"] and out["epoch:swe_bench_verified"].iloc[0]["score"] == 0.5
     assert any("frontiermath" in n for n in notes)
 
 

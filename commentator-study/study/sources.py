@@ -94,6 +94,11 @@ def normalize_epoch(tables: dict[str, pd.DataFrame], notes: list[str]) -> dict[s
             continue
         df = tables[names[0]]
         notes.append(f"{feed}: {names[0]} columns {list(df.columns)}")
+        if "eci" in df.columns and "Model" in df.columns:  # Capabilities Index file has its own layout
+            df = df.rename(columns={"Model": "Model version", "eci": "Score", "date": "Release date"})
+            if {"eci_ci_low", "eci_ci_high"} <= set(df.columns):
+                df["stderr"] = (pd.to_numeric(df["eci_ci_high"], errors="coerce")
+                                - pd.to_numeric(df["eci_ci_low"], errors="coerce")) / (2 * 1.96)
         score = next((c for c in C.EPOCH_SCORE_COLS if c in df.columns), None)
         if score is None or "Model version" not in df.columns:
             notes.append(f"{feed}: skipped, no usable score or model column")
