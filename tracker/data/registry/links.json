@@ -1,0 +1,9 @@
+{
+  "_about": "Hand-picked coverage links shown in the 'Newest model' card. Edit by hand; the pipeline never fetches these pages.",
+  "gpt-6-3-astra": [
+    {"title": "OpenAI Launches GPT-6.3 Astra as New ChatGPT Flagship", "publisher": "MacRumors", "date": "2026-12-11", "url": "https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/"},
+    {"title": "OpenAI launches GPT-6.3 Astra following criticisms of prior AI model", "publisher": "Yahoo Finance", "date": "2026-12-11", "url": "https://finance.yahoo.com/technology/article/openai-launches-gpt-63-astra-following-criticisms-of-prior-ai-model-212237182.html"},
+    {"title": "OpenAI Ships GPT-6.3 Astra With Audio-Video and 24-Hour Mode", "publisher": "AI Weekly", "date": "2026-12-11", "url": "https://aiweekly.co/alerts/openai-ships-gpt-63-astra-with-audio-video-and-24-hour-mode"},
+    {"title": "What is GPT-6.3 Astra? OpenAI's new model can hear audio and watch video", "publisher": "Nacionale", "date": "2026-12-11", "url": "https://www.nacionale.com/en/articles/what-is-gpt-6-3-astra-openai-new-model-whats-new-who-can-use-it"}
+  ]
+}

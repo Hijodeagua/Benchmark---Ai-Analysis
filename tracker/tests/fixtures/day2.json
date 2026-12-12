@@ -1,0 +1,253 @@
+{
+ "arena": {
+  "source": "arena",
+  "retrieved_at": "2026-01-02T06:00:00Z",
+  "sha256": "a1",
+  "data_as_of": "2025-12-30",
+  "feeds": {
+   "arena:webdev:overall": [
+    {
+     "name": "alpha-one",
+     "score": 1400,
+     "se": 4,
+     "lab": "AlphaLab",
+     "open_weights": false
+    },
+    {
+     "name": "beta-one",
+     "score": 1398,
+     "se": 4,
+     "lab": "BetaLab",
+     "open_weights": true
+    },
+    {
+     "name": "delta-one",
+     "score": 1379,
+     "se": 4,
+     "lab": "DeltaLab",
+     "open_weights": true
+    },
+    {
+     "name": "gamma-one",
+     "score": 1300,
+     "se": 4,
+     "lab": "GammaLab",
+     "open_weights": false
+    }
+   ],
+   "arena:text_style_control:creative_writing": [
+    {
+     "name": "alpha-one",
+     "score": 1450,
+     "se": 5,
+     "lab": "AlphaLab",
+     "open_weights": false
+    },
+    {
+     "name": "gamma-one",
+     "score": 1460,
+     "se": 5,
+     "lab": "GammaLab",
+     "open_weights": false
+    },
+    {
+     "name": "beta-one",
+     "score": 1300,
+     "se": 5,
+     "lab": "BetaLab",
+     "open_weights": true
+    }
+   ],
+   "arena:text_style_control:overall": [
+    {
+     "name": "alpha-one",
+     "score": 1420,
+     "se": 3,
+     "lab": "AlphaLab",
+     "open_weights": false
+    },
+    {
+     "name": "gamma-one",
+     "score": 1415,
+     "se": 3,
+     "lab": "GammaLab",
+     "open_weights": false
+    },
+    {
+     "name": "beta-one",
+     "score": 1350,
+     "se": 3,
+     "lab": "BetaLab",
+     "open_weights": true
+    },
+    {
+     "name": "nova-2",
+     "score": 1200,
+     "se": 6,
+     "lab": "NovaLab",
+     "open_weights": true
+    }
+   ]
+  },
+  "history": {
+   "arena:text_style_control:overall": {
+    "by_lab": [
+     {
+      "date": "2025-12-01",
+      "group": "AlphaLab",
+      "best": 1400.0,
+      "model": "alpha-one"
+     },
+     {
+      "date": "2025-12-30",
+      "group": "AlphaLab",
+      "best": 1420.0,
+      "model": "alpha-one"
+     }
+    ],
+    "by_weights": [
+     {
+      "date": "2025-12-01",
+      "group": "closed",
+      "best": 1400.0,
+      "model": "alpha-one"
+     },
+     {
+      "date": "2025-12-30",
+      "group": "closed",
+      "best": 1420.0,
+      "model": "alpha-one"
+     }
+    ]
+   }
+  },
+  "meta": [],
+  "notes": []
+ },
+ "epoch": {
+  "source": "epoch",
+  "retrieved_at": "2026-01-02T06:00:00Z",
+  "sha256": "e1",
+  "data_as_of": "2025-12-01",
+  "feeds": {
+   "epoch:swe_bench_verified": [
+    {
+     "name": "alpha-one_high",
+     "score": 0.8,
+     "se": 0.02,
+     "lab": "AlphaLab",
+     "open_weights": false
+    },
+    {
+     "name": "beta-one",
+     "score": 0.79,
+     "se": 0.02,
+     "lab": "BetaLab",
+     "open_weights": true
+    }
+   ]
+  },
+  "meta": [
+   {
+    "name": "Alpha One",
+    "lab": "AlphaLab",
+    "release_date": "2025-06-01",
+    "open_weights": false,
+    "aliases": [
+     "alpha-one",
+     "alpha-one_high"
+    ]
+   },
+   {
+    "name": "Beta One",
+    "lab": "BetaLab",
+    "release_date": "2025-08-01",
+    "open_weights": true,
+    "aliases": [
+     "beta-one"
+    ]
+   },
+   {
+    "name": "Gamma One",
+    "lab": "GammaLab",
+    "release_date": "2025-10-01",
+    "open_weights": false,
+    "aliases": [
+     "gamma-one"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "aa": {
+  "source": "aa",
+  "retrieved_at": "2026-01-02T06:00:00Z",
+  "sha256": "aa1",
+  "data_as_of": "2026-01-01",
+  "feeds": {
+   "aa:price_blended": [
+    {
+     "name": "Alpha One",
+     "score": 8.0,
+     "se": null,
+     "lab": "AlphaLab",
+     "open_weights": false
+    },
+    {
+     "name": "Gamma One",
+     "score": 1.03,
+     "se": null,
+     "lab": "GammaLab",
+     "open_weights": false
+    }
+   ]
+  },
+  "prices": [
+   {
+    "name": "Alpha One",
+    "input": 3.2,
+    "output": 22.4,
+    "blended": 8.0,
+    "tps": 80.0
+   },
+   {
+    "name": "Gamma One",
+    "input": 0.4,
+    "output": 2.8,
+    "blended": 1.03,
+    "tps": 150.0
+   }
+  ],
+  "meta": [
+   {
+    "name": "Alpha One",
+    "lab": "AlphaLab"
+   },
+   {
+    "name": "Gamma One",
+    "lab": "GammaLab"
+   }
+  ],
+  "notes": []
+ },
+ "openrouter": {
+  "source": "openrouter",
+  "retrieved_at": "2026-01-02T06:00:00Z",
+  "sha256": "o1",
+  "data_as_of": "2026-01-01",
+  "feeds": {
+   "openrouter:tau2_airline": [
+    {
+     "name": "alphalab/alpha-one",
+     "score": 0.6,
+     "se": 0.03,
+     "lab": "alphalab",
+     "open_weights": null
+    }
+   ]
+  },
+  "prices": [],
+  "meta": [],
+  "notes": []
+ }
+}
