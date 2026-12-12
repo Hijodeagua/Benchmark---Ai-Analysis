@@ -52,6 +52,8 @@ def fetch_arena(notes: list[str]) -> pd.DataFrame:
                 notes.append(f"arena/{config}: not available ({e})")
                 continue
             raise
+        if "rating" not in df.columns:
+            df = df.rename(columns=C.ARENA_RENAMES)
         missing = set(ARENA_COLS) - set(df.columns)
         if missing:
             raise SourceError(f"arena/{config}: missing columns {sorted(missing)}; have {sorted(df.columns)}")
@@ -102,6 +104,7 @@ def normalize_epoch(tables: dict[str, pd.DataFrame], notes: list[str]) -> dict[s
             "score": pd.to_numeric(df[score], errors="coerce"),
             "se": pd.to_numeric(df[se], errors="coerce") if se else float("nan"),
             "release_date": df["Release date"].astype(str).str.slice(0, 10) if "Release date" in df.columns else None,
+            "run_date": df["Started at"].astype(str).str.slice(0, 10) if "Started at" in df.columns else None,
         }).dropna(subset=["score"])
         out[feed] = o
     return out

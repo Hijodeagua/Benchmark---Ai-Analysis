@@ -6,7 +6,9 @@ from study.config import MID_WORDS, SMALL_WORDS, TRACKER_REGISTRY
 
 _PAREN = re.compile(r"\([^)]*\)")
 _DATE = re.compile(r"[-_ ](20\d{6}|\d{4}-\d{2}-\d{2}|\d{4})$")
-_TAIL = re.compile(r"[-_ ](preview|experimental|exp|latest|beta(?: \d+)?)$", re.I)
+_TAIL = re.compile(r"[-_ ](preview(?:[-_ ]\d\d[-_ ]\d\d)?|experimental|exp(?:[-_ ]\d+)?|latest|beta(?: \d+)?|"
+                   r"thinking(?:[-_ ]\d+k)?|\d+k|it|instruct|high|low|medium|max|xhigh|minimal|00\d)$", re.I)
+_MID_DATE = re.compile(r"[-_ ]20\d{6}(?=[-_ ]|$)")
 _PROPRIETARY = {"proprietary", "closed", "", "none", "nan"}
 
 
@@ -16,8 +18,8 @@ def slug(text: str) -> str:
 
 def base_name(name: str) -> str:
     """Drop effort/variant notes, date stamps and preview tags: 'X (High, 20250929)' -> 'X'."""
-    s = _PAREN.sub(" ", str(name)).strip()
-    for _ in range(3):
+    s = _MID_DATE.sub("", _PAREN.sub(" ", str(name))).strip()
+    for _ in range(5):
         new = _TAIL.sub("", _DATE.sub("", s).strip()).strip()
         if new == s:
             break

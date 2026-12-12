@@ -71,8 +71,11 @@ def compute(launches: pd.DataFrame, arena: pd.DataFrame, epoch: dict[str, pd.Dat
     for f, df in epoch.items():
         e = df.copy()
         e["launch_id"] = e["model_name"].map(lambda n: reg.launch_id("epoch", n)[0])
-        e["rel"] = [d if isinstance(d, str) and len(d) == 10 and d[:2] == "20" else reg.release_date(i)
-                    for d, i in zip(e["release_date"], e["launch_id"])]
+        ok = lambda d: isinstance(d, str) and len(d) == 10 and d[:2] == "20"
+        e["rel"] = [d if ok(d) else reg.release_date(i) for d, i in zip(e["release_date"], e["launch_id"])]
+        # Known-by date: the evaluation's start date when Epoch gives one, else the release date.
+        e["known"] = [r if ok(r) else d for r, d in zip(e["run_date"], e["rel"])]
+        e["dated"] = [ok(r) for r in e["run_date"]]
         ep[f] = e
 
     rows = []
@@ -96,9 +99,13 @@ def compute(launches: pd.DataFrame, arena: pd.DataFrame, epoch: dict[str, pd.Dat
                                 _fill(rec, arena_board(board_rows) if len(board_rows) else None, lid)
                         elif feed in ep:
                             e = ep[feed]
-                            pool = e[e["rel"].notna() & (e["rel"] <= day90)]
+                            pool = e[e["known"].notna() & (e["known"] <= day90)]
                             pool = _scope_filter(pool, launch, scope, classes, arena_open)
-                            rec.update(snapshot_date=day90, gap_days=0, method="epoch_reconstructed")
+                            if len(pool) == 0 and scope != "class":
+                                rows.append(rec)  # the benchmark had no results yet at day 90
+                                continue
+                            rec.update(snapshot_date=day90, gap_days=0,
+                                       method="epoch_run_dates" if e["dated"].all() else "epoch_reconstructed")
                             _fill(rec, epoch_board(pool) if len(pool) else None, lid)
                         rows.append(rec)
     return pd.DataFrame(rows)

@@ -50,6 +50,9 @@ def test_names():
     assert base_name("DeepSeek-V4.1-Flash-20260910 (Max)") == "DeepSeek-V4.1-Flash"
     assert base_name("Gemini 3.1 Pro Preview") == "Gemini 3.1 Pro"
     assert slug("GPT-5.6 Sol") == "gpt-5-6-sol"
+    assert base_name("claude-3-7-sonnet-20250219-thinking-32k") == "claude-3-7-sonnet"
+    assert base_name("gemma-3-27b-it") == "gemma-3-27b" and base_name("o3-mini-high") == "o3-mini"
+    assert base_name("grok-3-preview-02-24") == "grok-3" and base_name("gemini-2.0-flash-001") == "gemini-2.0-flash"
     assert model_class("GPT-5.6 Luna") == "small" and model_class("Gemini 3.5 Flash-Lite") == "small"
     assert model_class("Claude Sonnet 5") == "mid" and model_class("Claude Opus 5.5") == "flagship"
 
@@ -103,10 +106,16 @@ def test_epoch_reconstruction(arena, reg):
     la = L.build(arena, reg, "2026-12-12")
     ep = {"epoch:swe_bench_verified": pd.DataFrame({
         "model_name": ["alpha-2_high", "Beta 9", "future-model"], "score": [0.70, 0.50, 0.95],
-        "se": [0.02, 0.02, 0.01], "release_date": ["2025-03-01", "2025-02-01", "2025-09-01"]})}
+        "se": [0.02, 0.02, 0.01], "release_date": ["2025-03-01", "2025-02-01", "2025-09-01"],
+        "run_date": ["2025-03-05", "2025-02-03", "2025-09-02"]})}
     out = O.compute(la, arena, ep, reg)
     row = out[(out.launch_id == "alpha-2") & (out.feed == "epoch:swe_bench_verified") & (out.scope == "overall")].iloc[0]
-    assert row.method == "epoch_reconstructed" and row.n_models == 2 and row.tier == 1  # future-model is excluded
+    assert row.method == "epoch_run_dates" and row.n_models == 2 and row.tier == 1  # future-model is excluded
+    # Beta 9's day 90 is 2025-05-02; a run started after that would not count for it.
+    late = {"epoch:swe_bench_verified": ep["epoch:swe_bench_verified"].assign(run_date=["2025-03-05", "2025-08-01", "2025-09-02"])}
+    lb = O.compute(la, arena, late, reg)
+    b = lb[(lb.launch_id == "beta-9") & (lb.feed == "epoch:swe_bench_verified") & (lb.scope == "overall")].iloc[0]
+    assert not b.rated and b.tier == 3
     tiers = O.domain_tiers(out)
     c = tiers[(tiers.launch_id == "alpha-2") & (tiers.domain == "coding") & (tiers.scope == "overall")].iloc[0]
     # Text coding has no board here; webdev puts Alpha 2 second of two (tier 2); SWE-bench says tier 1.
@@ -127,7 +136,8 @@ def test_adoption(arena, reg):
 def test_epoch_normalize_tolerates_missing_files():
     notes = []
     tables = {"swe_bench_verified.csv": pd.DataFrame({"Model version": ["m"], "Best score (across scorers)": [0.5],
-                                                      "stderr": [0.1], "Release date": ["2025-01-02"]}),
+                                                      "stderr": [0.1], "Release date": ["2025-01-02"],
+                                                      "Started at": ["2025-01-05T10:00:00Z"]}),
               "swe_bench_verified_external.csv": pd.DataFrame({"x": [1]})}
     out = S.normalize_epoch(tables, notes)
     assert list(out) == ["epoch:swe_bench_verified"] and out["epoch:swe_bench_verified"].iloc[0]["score"] == 0.5

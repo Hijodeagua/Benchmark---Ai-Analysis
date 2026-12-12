@@ -36,8 +36,11 @@ ARENA_FEEDS = {
     "arena:text:creative_writing": ("text_style_control", "creative_writing"),
     "arena:webdev:overall": ("webdev", "overall"),
     "arena:vision:overall": ("vision_style_control", "overall"),
+    "arena:agent:overall": ("agent", "overall"),
 }
-ARENA_OPTIONAL_CONFIGS = {"vision_style_control"}
+ARENA_OPTIONAL_CONFIGS = {"vision_style_control", "agent"}
+# Agent leaderboards publish a score with an interval instead of a rating.
+ARENA_RENAMES = {"score": "rating", "score_ci_lower": "rating_lower", "score_ci_upper": "rating_upper"}
 TEXT_OVERALL = "arena:text:overall"
 
 # Epoch feeds: first Epoch-run file (no _external suffix) whose name contains the pattern.
@@ -45,7 +48,7 @@ EPOCH_FEEDS = {
     "epoch:swe_bench_verified": "swe_bench_verified",
     "epoch:mirrorcode": "mirrorcode",
     "epoch:frontiermath": "frontiermath",
-    "epoch:eci": "capabilities_index",
+    "epoch:eci": "eci_scores",
 }
 EPOCH_SCORE_COLS = ["Best score (across scorers)", "ECI Score", "ECI score", "eci_score", "Score", "score"]
 EPOCH_SE_COLS = ["stderr", "ECI stderr", "eci_stderr", "se"]
@@ -54,7 +57,7 @@ EPOCH_SE_COLS = ["stderr", "ECI stderr", "eci_stderr", "se"]
 DOMAINS = {
     "general": {"primary": ["arena:text:overall"], "secondary": ["epoch:eci"]},
     "coding": {"primary": ["arena:webdev:overall", "arena:text:coding"], "secondary": ["epoch:swe_bench_verified"]},
-    "agentic": {"primary": ["epoch:mirrorcode"], "secondary": []},
+    "agentic": {"primary": ["epoch:mirrorcode"], "secondary": ["arena:agent:overall"]},
     "math": {"primary": ["epoch:frontiermath"], "secondary": ["arena:text:math"]},
     "writing": {"primary": ["arena:text:creative_writing"], "secondary": []},
     "vision": {"primary": ["arena:vision:overall"], "secondary": []},
