@@ -2,11 +2,11 @@
 
 Dated: 2026-12-12. Amends `PROTOCOL-2026-12-11.md`. Written while building phase 2, before any claim was extracted and before any outcome was joined to a claim. Each item fills a gap the first file left open; none was chosen after seeing a writer's results.
 
-## A1. Epoch outcomes are reconstructed by release date (replaces the Wayback fallback in section 5)
+## A1. Epoch outcomes use evaluation dates (replaces the Wayback fallback in section 5)
 
-Epoch's download holds one current score per model and benchmark, not dated snapshots. A model's day-90 tier on an Epoch benchmark is therefore computed from current scores, compared only against models whose release date is on or before that day 90. These rows carry `method = epoch_reconstructed`. Wayback captures are not used.
+Epoch's download has no dated snapshots, but each result carries the date its evaluation started. A model's day-90 tier on an Epoch benchmark is computed from the results whose evaluation started on or before that day 90 (`method = epoch_run_dates`). A model first evaluated after its day 90 is unrated on that benchmark. Where a file has no evaluation dates, results are limited to models released by day 90 instead (`method = epoch_reconstructed`). Wayback captures are not used.
 
-Known limit: a score Epoch re-ran or added after day 90 is treated as if it were known at day 90.
+Known limit: if Epoch re-ran a model and replaced its score, only the newer run is visible.
 
 ## A2. Tier 1 on Epoch (clarifies section 5.2)
 

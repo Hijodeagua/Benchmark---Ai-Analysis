@@ -30,6 +30,7 @@ def coverage_report(launches, outcomes, tiers, adoption, top_labs, notes, today)
              "| Domain | Snapshot available | Model rated in primary | Model rated in any source | Stale snapshot | Contested |",
              "| --- | --- | --- | --- | --- | --- |"]
     go = len(due) > 0
+    gaps = []
     n = max(len(due), 1)
     for domain, spec in C.DOMAINS.items():
         scope = spec.get("filter") or "overall"
@@ -41,6 +42,9 @@ def coverage_report(launches, outcomes, tiers, adoption, top_labs, notes, today)
                      f"{int(t['stale_snapshot'].sum()) if len(t) else 0} | {int(t['contested'].sum()) if len(t) else 0} |")
         if len(have) < len(due):
             go = False
+            missing = due[~due["launch_id"].isin(have["launch_id"] if len(have) else [])]
+            gaps.append(f"{domain}: no source had results yet for {len(missing)} launches released "
+                        f"{missing['release_date'].min()} to {missing['release_date'].max()}")
     lines += ["", f"Unscored domains (no open dated source yet): {', '.join(C.UNSCORED_DOMAINS)}.", "",
               "## Adoption (OpenRouter)", ""]
     if adoption is None:
@@ -51,7 +55,7 @@ def coverage_report(launches, outcomes, tiers, adoption, top_labs, notes, today)
                      f"{int(a['matched_slug'].sum())} matched an OpenRouter slug.")
     lines += ["", "## Go / no-go", "",
               "Rule: every backfill launch has a day-90 tier in at least one source per domain.", "",
-              f"Result: **{'GO' if go else 'NO-GO'}**.", "", "## Source notes", ""] + [f"- {x}" for x in notes]
+              f"Result: **{'GO' if go else 'NO-GO'}**.", ""] + [f"- {x}" for x in gaps] + ["", "## Source notes", ""] + [f"- {x}" for x in notes]
     return "\n".join(lines) + "\n", go
 
 
