@@ -1,5 +1,5 @@
 """Launch registry (protocol section 4)."""
-from datetime import date, timedelta
+from datetime import date, timedelta  # noqa: F401
 
 import pandas as pd
 
@@ -72,3 +72,52 @@ def build(arena: pd.DataFrame, reg: Registry, today: str) -> pd.DataFrame:
             "day90", "arm", "outcome_due", "class", "class_reviewed", "open_weights", "in_registry", "variants",
             "best_text_rank", "best_any_rank", "top_lab_that_year"]
     return out[cols].sort_values(["release_date", "name"]).rename_axis("launch_id").reset_index()
+
+
+def load_overrides(path) -> pd.DataFrame | None:
+    """Hand-review decisions (data/launch_overrides.csv). Missing file = no overrides."""
+    if not path.exists():
+        return None
+    return pd.read_csv(path, dtype=str).fillna("")
+
+
+def apply_merges(arena: pd.DataFrame, overrides: pd.DataFrame | None) -> pd.DataFrame:
+    """Point variant and duplicate launch ids at the launch they belong to, so their
+    Arena entries count as that launch's entries (best variant wins, amendment A3)."""
+    if overrides is None:
+        return arena
+    m = overrides[overrides["action"] == "merge"].set_index("launch_id")["merge_into"].to_dict()
+    a = arena.copy()
+    a["launch_id"] = a["launch_id"].map(lambda i: m.get(i, i))
+    return a
+
+
+def apply_overrides(launches: pd.DataFrame, overrides: pd.DataFrame | None, today: str) -> pd.DataFrame:
+    """Drop rejected launches, then apply hand-checked dates, classes, names and open-weights flags."""
+    if overrides is None:
+        return launches
+    o = overrides.set_index("launch_id")
+    out = launches[~launches["launch_id"].isin(o.index[o["action"] != "keep"])].copy()
+    for i, row in out.iterrows():
+        lid = row["launch_id"]
+        if lid not in o.index:
+            continue
+        ov = o.loc[lid]
+        if ov["release_date"]:
+            out.at[i, "release_date"] = ov["release_date"]
+            out.at[i, "release_date_source"] = "manual_review"
+        if ov["class"]:
+            out.at[i, "class"] = ov["class"]
+        out.at[i, "class_reviewed"] = True
+        if ov["display_name"]:
+            out.at[i, "name"] = ov["display_name"]
+        if ov["open_weights"]:
+            out.at[i, "open_weights"] = ov["open_weights"].lower() == "true"
+    rel = pd.to_datetime(out["release_date"])
+    out["day90"] = (rel + timedelta(days=C.OUTCOME_DAYS)).dt.strftime("%Y-%m-%d")
+    out["first_seen_gap_days"] = (pd.to_datetime(out["first_seen_arena"]) - rel).dt.days
+    out["arm"] = "prospective"
+    out.loc[out["release_date"] <= C.BACKFILL_END, "arm"] = "backfill"
+    out = out[out["release_date"] >= C.BACKFILL_START]
+    out["outcome_due"] = out["day90"] <= today
+    return out.sort_values(["release_date", "name"]).reset_index(drop=True)

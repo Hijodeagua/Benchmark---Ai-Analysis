@@ -172,3 +172,21 @@ def test_partial_domain_gap_does_not_fail_go(arena, reg):
     assert R.coverage_report(la, None, no_agentic, None, None, [], "2026-12-12")[1] is True
     no_vision = tiers[tiers["domain"] != "vision"]
     assert R.coverage_report(la, None, no_vision, None, None, [], "2026-12-12")[1] is False
+
+
+def test_overrides(arena, reg):
+    ov = pd.DataFrame([
+        {"launch_id": "alpha-2-mini", "action": "merge", "merge_into": "alpha-2", "release_date": "", "class": "", "display_name": "", "open_weights": "", "note": ""},
+        {"launch_id": "gamma", "action": "drop", "merge_into": "", "release_date": "", "class": "", "display_name": "", "open_weights": "", "note": ""},
+        {"launch_id": "beta-9", "action": "keep", "merge_into": "", "release_date": "2025-01-20", "class": "mid", "display_name": "Beta Nine", "open_weights": "false", "note": ""},
+    ])
+    a = L.apply_merges(arena, ov)
+    assert "alpha-2-mini" not in set(a["launch_id"])
+    la = L.apply_overrides(L.build(a, reg, "2026-12-12"), ov, "2026-12-12").set_index("launch_id")
+    assert "gamma" not in la.index and "alpha-2-mini" not in la.index
+    b = la.loc["beta-9"]
+    assert b["release_date"] == "2025-01-20" and b["day90"] == "2025-04-20" and b["release_date_source"] == "manual_review"
+    assert b["class"] == "mid" and b["name"] == "Beta Nine" and not b["open_weights"] and b["class_reviewed"]
+    assert not la.loc["alpha-2", "class_reviewed"]  # no override row: still unreviewed
+    # Alpha 2 now owns the mini's Arena entries as variants.
+    assert la.loc["alpha-2", "variants"] == 3

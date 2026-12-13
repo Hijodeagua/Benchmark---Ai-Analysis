@@ -67,11 +67,15 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     notes: list[str] = []
     reg = Registry()
-    arena = L.tag_arena(S.fetch_arena(notes), reg)
+    overrides = L.load_overrides(C.DATA / "launch_overrides.csv")
+    arena = L.apply_merges(L.tag_arena(S.fetch_arena(notes), reg), overrides)
     epoch = S.fetch_epoch(notes)
     daily = S.fetch_openrouter(notes, args.today)
 
-    launches = L.build(arena, reg, args.today)
+    launches = L.apply_overrides(L.build(arena, reg, args.today), overrides, args.today)
+    if overrides is not None:
+        unreviewed = int((~launches["class_reviewed"]).sum())
+        notes.append(f"overrides: {len(overrides)} reviewed rows applied; {unreviewed} launches not yet reviewed")
     outcomes = O.compute(launches, arena, epoch, reg)
     tiers = O.domain_tiers(outcomes) if len(outcomes) else pd.DataFrame()
     adoption = O.adoption(launches, daily) if daily is not None and len(daily) else None

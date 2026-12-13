@@ -1,6 +1,6 @@
 # AI commentator accuracy study
 
-Which public AI commentators make the most accurate dated claims about new model releases? Rules are fixed in [PROTOCOL-2026-12-11.md](PROTOCOL-2026-12-11.md) and [PROTOCOL-AMENDMENT-2026-12-12.md](PROTOCOL-AMENDMENT-2026-12-12.md).
+Which public AI commentators make the most accurate dated claims about new model releases? Rules are fixed in [PROTOCOL-2026-12-11.md](PROTOCOL-2026-12-11.md), [PROTOCOL-AMENDMENT-2026-12-12.md](PROTOCOL-AMENDMENT-2026-12-12.md) and [PROTOCOL-AMENDMENT-2026-12-13.md](PROTOCOL-AMENDMENT-2026-12-13.md).
 
 This folder is independent of the rest of the repository. It reads the tracker's model registry (`tracker/data/registry/`) for release dates and name matching, and writes only inside `commentator-study/`.
 
@@ -16,7 +16,8 @@ Live pulls run on GitHub Actions (`commentator-study-phase2`): on a pull request
 
 | Output | Contents |
 | --- | --- |
-| `data/launches.csv` | Included launches: release date, day 90, arm, class prefill |
+| `data/launch_overrides.csv` | Hand-review decisions applied on every run: keep, merge or drop, plus corrected dates and classes (input) |
+| `data/launches.csv` | Included launches: release date, day 90, arm, class |
 | `data/outcomes_day90.csv` | One row per launch, domain, feed and scope: snapshot date, rank, tier |
 | `data/domain_tiers_day90.csv` | Primary and secondary tier per launch and domain, with contested and stale flags |
 | `data/top_labs_by_date.csv` | Labs holding the top three Arena text spots on each date (for the baseline) |
