@@ -1,7 +1,7 @@
 import type { Latest, SpotCard } from "./types";
 
-function Badge({ t }: { t?: number }) {
-  return t ? <span className={`badge b${t}`}>{t}</span> : <span className="muted">–</span>;
+function Badge({ t, g }: { t?: number; g?: number }) {
+  return t ? <><b>{g ?? ""}</b> <span className={`badge b${t}`}>{t}</span></> : <span className="muted">–</span>;
 }
 
 export default function NewestModel({ data }: { data: Latest }) {
@@ -10,6 +10,7 @@ export default function NewestModel({ data }: { data: Latest }) {
   const [top, ...rest] = recent;
   const active = data.domains.filter((d) => d.status === "active" && d.feeds_with_data.length > 0);
   const tierOf = (c: { tiers: SpotCard["tiers"] }, d: string) => c.tiers.find((t) => t.domain === d)?.tier;
+  const gradeOf = (c: { tiers: SpotCard["tiers"] }, d: string) => c.tiers.find((t) => t.domain === d)?.grade;
 
   return (
     <section className="card hero" aria-labelledby="newest-h">
@@ -29,8 +30,8 @@ export default function NewestModel({ data }: { data: Latest }) {
             {active.map((d) => (
               <tr key={d.id}>
                 <td>{d.name}</td>
-                <td className="num"><Badge t={tierOf(top, d.id)} /></td>
-                {top.predecessor && <td className="num"><Badge t={tierOf(top.predecessor, d.id)} /></td>}
+                <td className="num"><Badge t={tierOf(top, d.id)} g={gradeOf(top, d.id)} /></td>
+                {top.predecessor && <td className="num"><Badge t={tierOf(top.predecessor, d.id)} g={gradeOf(top.predecessor, d.id)} /></td>}
               </tr>
             ))}
           </tbody>
@@ -58,7 +59,7 @@ export default function NewestModel({ data }: { data: Latest }) {
                 {c.name} <span className="muted">({c.lab}, {c.release_date})</span>{" "}
                 {c.tiers.length ? c.tiers.map((t) => (
                   <span key={t.domain} className="muted" style={{ whiteSpace: "nowrap" }}>
-                    {data.domains.find((d) => d.id === t.domain)?.name} <Badge t={t.tier} />{" "}
+                    {data.domains.find((d) => d.id === t.domain)?.name} <Badge t={t.tier} g={t.grade} />{" "}
                   </span>
                 )) : <span className="muted">not scored</span>}
               </li>

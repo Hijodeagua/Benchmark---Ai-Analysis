@@ -167,6 +167,10 @@ def build_snapshot(payloads: dict, statuses: dict, data_date: str, generated_at:
             entries.sort(key=lambda e: (e["tier"], -e["_cov"], e["support"]["mean_tier"], -e["_z"], e["model_id"]))
         for e in entries:
             e.pop("_z"); e.pop("_cov")
+        # Grade: percentile within the domain, 100 = top, 0 = bottom.
+        n = len(entries)
+        for i, e in enumerate(entries):
+            e["grade"] = 100 if n == 1 else round(100 * (n - 1 - i) / (n - 1))
         leaders = {}
         for fid in present:
             if feeds_out[fid]["entries"]:

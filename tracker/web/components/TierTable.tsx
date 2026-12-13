@@ -16,11 +16,11 @@ export default function TierTable({ data, domain, keep }: { data: Latest; domain
 
   return (
     <div className="card">
-      <p className="muted">{data.sources[feed.source].name} · {feed.label} · {sourceDate(data, fid)}</p>
+      <p className="muted">Grade = percentile (100 = top). {data.sources[feed.source].name} · {feed.label} · {sourceDate(data, fid)}</p>
       <div className="scroll">
         <table className="tiertable">
           <thead>
-            <tr><th>Model</th><th>Lab</th><th className="num">Score</th></tr>
+            <tr><th>Model</th><th>Lab</th><th className="num">Grade</th><th className="num">Score</th></tr>
           </thead>
           <tbody>
             {shown.map((e, i) => {
@@ -31,13 +31,14 @@ export default function TierTable({ data, domain, keep }: { data: Latest; domain
                 <Fragment key={e.model_id}>
                   {newTier && (
                     <tr className="tierhead">
-                      <td colSpan={3}><span className={`badge b${e.tier}`}>{e.tier}</span> Tier {e.tier}</td>
+                      <td colSpan={4}><span className={`badge b${e.tier}`}>{e.tier}</span> Tier {e.tier}</td>
                     </tr>
                   )}
                   <tr>
                     <td>{m.name}</td>
                     <td>{m.lab || "–"}</td>
-                    <td className="num">{s ? fmtInterval(feed, s.score, s.se) : "–"}</td>
+                    <td className="num"><b>{e.grade ?? "–"}</b></td>
+                    <td className="num muted">{s ? fmtInterval(feed, s.score, s.se) : "–"}</td>
                   </tr>
                 </Fragment>
               );

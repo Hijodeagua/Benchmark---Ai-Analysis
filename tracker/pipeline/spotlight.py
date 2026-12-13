@@ -31,7 +31,7 @@ def _tiers(domains: list, feeds: dict, mid: str) -> list:
         if e:
             scores = {f: next(({"score": y["score"], "se": y["se"], "tier": y["tier"]}
                                for y in feeds[f]["entries"] if y["model_id"] == mid), None) for f in e["feeds"]}
-            out.append({"domain": d["id"], "tier": e["tier"], "support": e["support"], "scores": scores})
+            out.append({"domain": d["id"], "tier": e["tier"], "grade": e.get("grade"), "support": e["support"], "scores": scores})
     return out
 
 

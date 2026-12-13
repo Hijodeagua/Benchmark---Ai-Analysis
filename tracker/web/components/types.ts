@@ -13,7 +13,7 @@ export type Feed = {
   method: "uncertainty" | "bands"; entries: FeedEntry[];
 };
 export type DomainEntry = {
-  model_id: string; tier: number; feeds: Record<string, number>;
+  model_id: string; tier: number; grade?: number; feeds: Record<string, number>;
   support: { agree: number; total: number; uncertainty_feeds: number };
 };
 export type Domain = {
@@ -42,7 +42,7 @@ export type Changes = {
   counts: Record<string, number>;
 };
 
-export type SpotTier = { domain: string; tier: number; support: { agree: number; total: number; uncertainty_feeds: number } };
+export type SpotTier = { domain: string; tier: number; grade?: number; support: { agree: number; total: number; uncertainty_feeds: number } };
 export type SpotLink = { title: string; url: string; publisher?: string; date?: string };
 export type SpotCard = {
   model_id: string; name: string; lab: string; release_date: string; open_weights: boolean | null;
