@@ -79,25 +79,37 @@ def to_text(fragment: str) -> str:
     return re.sub(r"\n\s*\n+", "\n\n", t).strip()
 
 
+_ARCHIVE = {}
+
+
 def substack_posts(host, start, end, log):
-    """Archive listing, newest first, until we pass the earliest window start."""
+    """Archive listing (fetched once per host, newest first), then full posts in the window."""
+    if host not in _ARCHIVE:
+        _ARCHIVE[host] = _archive(host, log)
+    out = [p for p in _ARCHIVE[host] if start <= (p.get("post_date") or "")[:10] <= end]
+    return _full_posts(host, out, log)
+
+
+def _archive(host, log, earliest="2025-01-01"):
     out, offset = [], 0
     while True:
-        r = get(f"https://{host}/api/v1/archive", {"sort": "new", "offset": offset, "limit": 50})
+        r = get(f"https://{host}/api/v1/archive", {"sort": "new", "offset": offset, "limit": 12})
         if r is None:
             log.append(f"{host}: archive request failed at offset {offset} (status {LAST.get('status')}: {LAST.get('body')})")
             break
         batch = r.json()
         if not batch:
             break
-        for p in batch:
-            d = (p.get("post_date") or "")[:10]
-            if start <= d <= end:
-                out.append(p)
-        if min((p.get("post_date") or "9")[:10] for p in batch) < start:
+        out.extend(batch)
+        if min((p.get("post_date") or "9")[:10] for p in batch) < earliest:
             break
-        offset += 50
+        offset += len(batch)
         time.sleep(1)
+    log.append(f"{host}: archive listing has {len(out)} posts back to {min((p.get('post_date') or '9')[:10] for p in out) if out else '-'}")
+    return out
+
+
+def _full_posts(host, out, log):
     full = []
     for p in out:
         r = get(f"https://{host}/api/v1/posts/{p['slug']}")
