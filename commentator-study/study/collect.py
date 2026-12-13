@@ -24,16 +24,21 @@ S = requests.Session()
 S.headers["User-Agent"] = UA
 
 
+LAST = {}
+
+
 def get(url, params=None, tries=4):
     for k in range(tries):
         try:
             r = S.get(url, params=params, timeout=60)
+            LAST["status"] = r.status_code
+            LAST["body"] = r.text[:200].replace("\n", " ")
             if r.status_code == 200:
                 return r
             if r.status_code in (401, 403, 404):
                 return None
-        except requests.RequestException:
-            pass
+        except requests.RequestException as e:
+            LAST["status"], LAST["body"] = "error", str(e)[:200]
         time.sleep(2 ** k)
     return None
 
@@ -80,7 +85,7 @@ def substack_posts(host, start, end, log):
     while True:
         r = get(f"https://{host}/api/v1/archive", {"sort": "new", "offset": offset, "limit": 50})
         if r is None:
-            log.append(f"{host}: archive request failed at offset {offset}")
+            log.append(f"{host}: archive request failed at offset {offset} (status {LAST.get('status')}: {LAST.get('body')})")
             break
         batch = r.json()
         if not batch:
