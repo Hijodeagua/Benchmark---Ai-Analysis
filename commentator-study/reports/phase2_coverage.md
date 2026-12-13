@@ -1,26 +1,26 @@
 # Phase 2 coverage report
 
-Run date: 2026-12-12.
+Run date: 2026-12-13.
 
 ## Launches
 
-- Included launches: 195 (163 backfill, 32 prospective).
-- Backfill launches whose day 90 has passed: 163.
-- Release date from the tracker registry: 132; from first Arena appearance: 63.
-- By class (name heuristic, not yet reviewed): {'flagship': 138, 'mid': 34, 'small': 23}.
-- By release year: {'2025': 84, '2026': 111}.
+- Included launches: 159 (137 backfill, 22 prospective).
+- Backfill launches whose day 90 has passed: 137.
+- Release date source: {'registry': 132, 'manual_review': 26, 'arena_first_seen': 1}.
+- By class: {'flagship': 111, 'mid': 25, 'small': 23} (159 of 159 hand-reviewed).
+- By release year: {'2025': 71, '2026': 88}.
 
 ## Day-90 coverage by domain (overall scope, backfill launches with day 90 passed)
 
 | Domain | Snapshot available | Model rated in primary | Model rated in any source | Stale snapshot | Contested |
 | --- | --- | --- | --- | --- | --- |
-| general | 163/163 (100%) | 128 | 140 | 0 | 0 |
-| coding | 163/163 (100%) | 137 | 138 | 0 | 0 |
-| agentic | 63/163 (39%) | 11 | 37 | 0 | 0 |
-| math | 163/163 (100%) | 39 | 130 | 0 | 2 |
-| writing | 163/163 (100%) | 128 | 128 | 0 | 0 |
-| vision | 163/163 (100%) | 73 | 73 | 0 | 0 |
-| open_weights | 163/163 (100%) | 42 | 42 | 0 | 0 |
+| general | 137/137 (100%) | 120 | 124 | 0 | 0 |
+| coding | 137/137 (100%) | 129 | 129 | 0 | 0 |
+| agentic | 53/137 (39%) | 11 | 37 | 0 | 0 |
+| math | 137/137 (100%) | 39 | 120 | 0 | 2 |
+| writing | 137/137 (100%) | 120 | 120 | 0 | 0 |
+| vision | 137/137 (100%) | 68 | 68 | 0 | 0 |
+| open_weights | 137/137 (100%) | 42 | 42 | 0 | 0 |
 
 Unscored domains (no open dated source yet): long_context, price_performance.
 
@@ -34,7 +34,7 @@ Rule: every backfill launch has a day-90 tier in at least one source per domain.
 
 Result: **GO**.
 
-- agentic: no source had results yet for 100 launches released 2025-01-15 to 2026-03-05 (accepted under amendment A9: those claims stay unscored)
+- agentic: no source had results yet for 84 launches released 2025-01-20 to 2026-03-05 (accepted under amendment A9: those claims stay unscored)
 
 ## Source notes
 
@@ -49,3 +49,4 @@ Result: **GO**.
 - epoch:frontiermath: frontiermath.csv columns ['Model version', 'mean_score', 'Best score (across scorers)', 'Release date', 'Organization', 'Country', 'Training compute (FLOP)', 'Training compute notes', 'stderr', 'Log viewer', 'Logs', 'Started at', 'id']
 - epoch:eci: eci_scores.csv columns ['Model', 'Display name', 'eci', 'eci_ci_low', 'eci_ci_high', 'date', 'Organization', 'Country (of organization)', 'Model accessibility', 'Accessibility group', 'model_versions']
 - openrouter: no API key set, adoption outcomes skipped
+- overrides: 195 reviewed rows applied; 0 launches not yet reviewed

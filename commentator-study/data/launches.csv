@@ -1,196 +1,160 @@
 launch_id,name,lab,release_date,release_date_source,first_seen_arena,first_seen_gap_days,day90,arm,outcome_due,class,class_reviewed,open_weights,in_registry,variants,best_text_rank,best_any_rank,top_lab_that_year
-step-2,step-2,stepfun,2025-01-15,arena_first_seen,2025-01-15,0,2025-04-15,backfill,True,flagship,False,False,False,2,11.0,7.0,False
-step-1o-vision-32k-highres,step-1o-vision-32k-highres,stepfun,2025-01-19,arena_first_seen,2025-01-19,0,2025-04-19,backfill,True,flagship,False,False,False,1,,8.0,False
-deepseek-r1,DeepSeek-R1,deepseek,2025-01-20,registry,2025-01-24,4,2025-04-20,backfill,True,flagship,False,True,True,3,2.0,1.0,True
-qwen2-5-max,Qwen2.5-Max,alibaba,2025-01-25,registry,2025-02-03,9,2025-04-25,backfill,True,flagship,False,False,True,2,5.0,5.0,False
-o3-mini,o3-mini,openai,2025-01-31,registry,2025-02-06,6,2025-05-01,backfill,True,small,False,False,True,3,4.0,2.0,True
-gemini-2-0-flash-feb-2025,Gemini 2.0 Flash (Feb 2025),google,2025-02-05,registry,2026-10-19,621,2025-05-06,backfill,True,mid,False,False,True,1,208.0,109.0,True
-gemini-2-0-flash-lite,Gemini 2.0 Flash-Lite,google,2025-02-05,registry,2025-02-09,4,2025-05-06,backfill,True,small,False,False,True,2,10.0,7.0,True
-gemini-2-0-flash,gemini-2.0-flash,google,2025-02-05,arena_first_seen,2025-02-05,0,2025-05-06,backfill,True,mid,False,False,False,1,4.0,1.0,True
-qwen2-5-vl-72b,qwen2.5-vl-72b,alibaba,2025-02-09,arena_first_seen,2025-02-09,0,2025-05-10,backfill,True,flagship,False,True,False,2,,10.0,False
-qwen-plus,qwen-plus,alibaba,2025-02-14,arena_first_seen,2025-02-14,0,2025-05-15,backfill,True,mid,False,False,False,2,11.0,10.0,False
-claude-3-7-sonnet,Claude 3.7 Sonnet,anthropic,2025-02-24,registry,2025-02-27,3,2025-05-25,backfill,True,mid,False,False,True,4,3.0,1.0,True
-gpt-4-5,GPT-4.5,openai,2025-02-27,registry,2025-03-03,4,2025-05-28,backfill,True,flagship,False,False,True,2,1.0,1.0,True
-gemma-3-27b,Gemma 3 27B,google,2025-03-11,registry,2025-03-11,0,2025-06-09,backfill,True,flagship,False,True,True,2,11.0,11.0,True
-gemma-3-12b,Gemma 3 12B,google,2025-03-12,registry,2025-05-05,54,2025-06-10,backfill,True,flagship,False,True,True,2,25.0,21.0,True
-gemma-3-4b,Gemma 3 4B,google,2025-03-12,registry,2025-05-05,54,2025-06-10,backfill,True,small,False,True,True,2,65.0,59.0,True
-hunyuan-turbo,hunyuan-turbo,tencent,2025-03-15,arena_first_seen,2025-03-15,0,2025-06-13,backfill,True,mid,False,False,False,2,20.0,17.0,False
-hunyuan-turbos,hunyuan-turbos,tencent,2025-03-15,arena_first_seen,2025-03-15,0,2025-06-13,backfill,True,flagship,False,False,False,4,12.0,9.0,False
-command-a-03,command-a-03,cohere,2025-03-17,arena_first_seen,2025-03-17,0,2025-06-15,backfill,True,flagship,False,True,False,1,13.0,13.0,False
-deepseek-v3-mar-2025,DeepSeek-V3 (Mar 2025),deepseek,2025-03-24,registry,2026-10-20,575,2025-06-22,backfill,True,flagship,False,True,True,1,168.0,129.0,True
-grok-3,Grok 3,xai,2025-04-09,registry,2025-03-03,-37,2025-07-08,backfill,True,flagship,False,False,True,2,2.0,2.0,True
-grok-3-mini,Grok-3 mini,xai,2025-04-09,registry,2025-06-01,53,2025-07-08,backfill,True,small,False,False,True,4,26.0,17.0,True
-gpt-4-1,GPT-4.1,openai,2025-04-14,registry,2025-04-23,9,2025-07-13,backfill,True,flagship,False,False,True,2,4.0,3.0,True
-gpt-4-1-mini,GPT-4.1 mini,openai,2025-04-14,registry,2025-04-23,9,2025-07-13,backfill,True,small,False,False,True,2,13.0,5.0,True
-gpt-4-1-nano,GPT-4.1 nano,openai,2025-04-14,registry,2025-04-16,2,2025-07-13,backfill,True,small,False,False,True,2,44.0,20.0,True
-o3,o3,openai,2025-04-16,registry,2025-04-23,7,2025-07-15,backfill,True,flagship,False,False,True,2,1.0,1.0,True
-o4-mini,o4-mini,openai,2025-04-16,registry,2025-04-23,7,2025-07-15,backfill,True,small,False,False,True,2,6.0,1.0,True
-qwen3-235b-a22b,Qwen3-235B-A22B,alibaba,2025-04-28,registry,2025-05-05,7,2025-07-27,backfill,True,flagship,False,True,True,5,5.0,1.0,False
-qwen3-32b,Qwen3-32B,alibaba,2025-04-28,registry,2025-05-19,21,2025-07-27,backfill,True,flagship,False,True,True,2,26.0,5.0,False
-gemma-3n-e4b,gemma-3n-e4b,google,2025-05-20,arena_first_seen,2025-05-20,0,2025-08-18,backfill,True,flagship,False,True,False,2,59.0,52.0,True
-claude-opus-4,Claude Opus 4,anthropic,2025-05-22,registry,2025-06-01,10,2025-08-20,backfill,True,flagship,False,False,True,4,4.0,1.0,True
-claude-sonnet-4,Claude Sonnet 4,anthropic,2025-05-22,registry,2025-06-01,10,2025-08-20,backfill,True,mid,False,False,True,4,7.0,5.0,True
-deepseek-r1-may-2025,DeepSeek-R1 (May 2025),deepseek,2025-05-28,registry,2026-10-20,510,2025-08-26,backfill,True,flagship,False,True,True,1,131.0,131.0,True
-gemini-2-5-pro-jun-2025,Gemini 2.5 Pro (Jun 2025),google,2025-06-05,registry,2026-10-16,498,2025-09-03,backfill,True,flagship,False,False,True,1,87.0,52.0,True
-gemini-2-5-flash-jun-2025,Gemini 2.5 Flash (Jun 2025),google,2025-06-17,registry,2026-10-19,489,2025-09-15,backfill,True,mid,False,False,True,1,152.0,83.0,True
-qwen3-235b-a22b-no,qwen3-235b-a22b-no,alibaba,2025-06-17,arena_first_seen,2025-06-17,0,2025-09-15,backfill,True,flagship,False,True,False,1,10.0,6.0,False
-gemini-2-5-flash-lite,gemini-2.5-flash-lite,google,2025-06-18,arena_first_seen,2025-06-18,0,2025-09-16,backfill,True,small,False,False,False,3,14.0,10.0,True
-gemini-2-5-flash,gemini-2.5-flash,google,2025-06-24,arena_first_seen,2025-06-24,0,2025-09-22,backfill,True,mid,False,False,False,1,6.0,4.0,True
-gemini-2-5-pro,gemini-2.5-pro,google,2025-06-24,arena_first_seen,2025-06-24,0,2025-09-22,backfill,True,flagship,False,False,False,1,1.0,1.0,True
-minimax-m1,minimax-m1,minimax,2025-06-24,arena_first_seen,2025-06-24,0,2025-09-22,backfill,True,flagship,False,True,False,2,14.0,1.0,False
-grok-4,Grok 4,xai,2025-07-09,registry,2025-07-15,6,2025-10-07,backfill,True,flagship,False,False,True,2,5.0,1.0,True
-kimi-k2,kimi-k2,moonshot,2025-07-17,arena_first_seen,2025-07-17,0,2025-10-15,backfill,True,flagship,False,True,False,4,6.0,6.0,False
-qwen3-coder-480b-a35b,Qwen3-Coder-480B-A35B,alibaba,2025-07-31,registry,2025-07-28,-3,2025-10-29,backfill,True,flagship,False,True,True,2,20.0,9.0,False
-glm-4-5,GLM-4.5,zai,2025-08-03,registry,2025-08-04,1,2025-11-01,backfill,True,flagship,False,True,True,2,10.0,10.0,False
-claude-opus-4-1,Claude Opus 4.1,anthropic,2025-08-05,registry,2025-08-07,2,2025-11-03,backfill,True,flagship,False,False,True,4,2.0,1.0,True
-gpt-oss-120b,gpt-oss-120b,openai,2025-08-05,registry,2025-08-07,2,2025-11-03,backfill,True,flagship,False,True,True,1,33.0,12.0,True
-gpt-oss-20b,gpt-oss-20b,openai,2025-08-05,registry,2025-08-07,2,2025-11-03,backfill,True,flagship,False,True,True,1,72.0,50.0,True
-gpt-5,GPT-5,openai,2025-08-07,registry,2025-08-07,0,2025-11-05,backfill,True,flagship,False,False,True,5,1.0,1.0,True
-gpt-5-mini,GPT-5 mini,openai,2025-08-07,registry,2025-08-14,7,2025-11-05,backfill,True,small,False,False,True,2,25.0,8.0,True
-gpt-5-nano,GPT-5 nano,openai,2025-08-07,registry,2025-08-14,7,2025-11-05,backfill,True,small,False,False,True,2,54.0,23.0,True
-gpt-5-chat,gpt-5-chat,openai,2025-08-14,arena_first_seen,2025-08-14,0,2025-11-12,backfill,True,flagship,False,False,False,1,8.0,2.0,True
-deepseek-v3-1,DeepSeek-V3.1,deepseek,2025-08-21,registry,2025-08-27,6,2025-11-19,backfill,True,flagship,False,True,True,4,11.0,7.0,True
-grok-code-fast-1,grok-code-fast-1,xai,2025-08-28,registry,2025-11-12,76,2025-11-26,backfill,True,mid,False,False,True,2,,8.0,True
-longcat-flash-chat,longcat-flash-chat,meituan,2025-09-17,arena_first_seen,2025-09-17,0,2025-12-16,backfill,True,mid,False,True,False,4,29.0,6.0,False
-qwen3-next-80b-a3b,qwen3-next-80b-a3b,alibaba,2025-09-17,arena_first_seen,2025-09-17,0,2025-12-16,backfill,True,flagship,False,True,False,3,24.0,9.0,False
-grok-4-fast,Grok 4 Fast,xai,2025-09-19,registry,2026-10-16,392,2025-12-18,backfill,True,mid,False,False,True,2,132.0,120.0,True
-deepseek-v3-1-terminus,DeepSeek-V3.1-Terminus,deepseek,2025-09-22,registry,2025-09-30,8,2025-12-21,backfill,True,flagship,False,True,True,4,19.0,7.0,True
-qwen3-max,Qwen3-Max,alibaba,2025-09-24,registry,2025-09-08,-16,2025-12-23,backfill,True,flagship,False,False,True,4,8.0,1.0,False
-gemini-2-5-flash-sep-2025,Gemini 2.5 Flash (Sep 2025),google,2025-09-25,registry,2026-10-19,389,2025-12-24,backfill,True,mid,False,False,True,1,158.0,74.0,True
-claude-sonnet-4-5,Claude Sonnet 4.5,anthropic,2025-09-29,registry,2025-10-01,2,2025-12-28,backfill,True,mid,False,False,True,5,1.0,1.0,True
-deepseek-v3-2-exp,DeepSeek-V3.2-Exp,deepseek,2025-09-29,registry,2026-10-16,382,2025-12-28,backfill,True,flagship,False,True,True,2,123.0,93.0,True
-glm-4-6,GLM-4.6,zai,2025-09-30,registry,2025-10-03,3,2025-12-29,backfill,True,flagship,False,True,True,2,11.0,4.0,False
-gemini-2-5-flash-preview-09,gemini-2.5-flash-preview-09,google,2025-09-30,arena_first_seen,2025-09-30,0,2025-12-29,backfill,True,mid,False,False,False,1,24.0,4.0,True
-grok-4-fast-chat,grok-4-fast-chat,xai,2025-09-30,arena_first_seen,2025-09-30,0,2025-12-29,backfill,True,mid,False,False,False,1,10.0,6.0,True
-grok-4-fast-reasoning,grok-4-fast-reasoning,xai,2025-09-30,arena_first_seen,2025-09-30,0,2025-12-29,backfill,True,mid,False,False,False,1,35.0,22.0,True
-qwen3-vl-235b-a22b,qwen3-vl-235b-a22b,alibaba,2025-09-30,arena_first_seen,2025-09-30,0,2025-12-29,backfill,True,flagship,False,True,False,4,11.0,6.0,False
-gemini-2-5-flash-lite-preview-09-2025-no,gemini-2.5-flash-lite-preview-09-2025-no,google,2025-10-07,arena_first_seen,2025-10-07,0,2026-01-05,backfill,True,small,False,False,False,1,57.0,23.0,True
-claude-haiku-4-5,Claude Haiku 4.5,anthropic,2025-10-15,registry,2025-10-16,1,2026-01-13,backfill,True,small,False,False,True,2,36.0,6.0,True
-minimax-m2,MiniMax-M2,minimax,2025-10-27,registry,2025-11-05,9,2026-01-25,backfill,True,flagship,False,True,True,2,78.0,5.0,False
-gpt-5-1-codex,GPT-5.1-Codex,openai,2025-11-12,registry,2025-11-21,9,2026-02-10,backfill,True,flagship,False,False,True,2,,10.0,True
-gpt-5-1-codex-mini,GPT-5.1-Codex-mini,openai,2025-11-12,registry,2025-11-21,9,2026-02-10,backfill,True,small,False,False,True,2,,14.0,True
-gpt-5-1,GPT-5.1,openai,2025-11-13,registry,2025-11-16,3,2026-02-11,backfill,True,flagship,False,False,True,6,4.0,2.0,True
-ernie-5-0,ernie-5.0,baidu,2025-11-16,arena_first_seen,2025-11-16,0,2026-02-14,backfill,True,flagship,False,False,False,8,9.0,7.0,False
-kimi-k2-thinking-turbo,kimi-k2-thinking-turbo,moonshot,2025-11-16,arena_first_seen,2025-11-16,0,2026-02-14,backfill,True,mid,False,True,False,1,15.0,8.0,False
-grok-4-1,Grok 4.1,xai,2025-11-17,registry,2025-11-16,-1,2026-02-15,backfill,True,flagship,False,False,True,4,2.0,2.0,True
-gemini-3-pro,Gemini 3 Pro,google,2025-11-18,registry,2025-11-16,-2,2026-02-16,backfill,True,flagship,False,False,True,2,1.0,1.0,True
-grok-4-1-fast,Grok 4.1 Fast,xai,2025-11-19,registry,2026-10-16,331,2026-02-17,backfill,True,mid,False,False,True,1,115.0,88.0,True
-claude-opus-4-5,Claude Opus 4.5,anthropic,2025-11-24,registry,2025-11-26,2,2026-02-22,backfill,True,flagship,False,False,True,5,3.0,1.0,True
-grok-4-1-fast-reasoning,grok-4-1-fast-reasoning,xai,2025-11-25,arena_first_seen,2025-11-25,0,2026-02-23,backfill,True,mid,False,False,False,1,18.0,15.0,True
-deepseek-v3-2,DeepSeek-V3.2,deepseek,2025-12-01,registry,2025-10-03,-59,2026-03-01,backfill,True,flagship,False,True,True,6,12.0,10.0,True
-gpt-5-2,GPT-5.2,openai,2025-12-11,registry,2025-12-11,0,2026-03-11,backfill,True,flagship,False,False,True,4,13.0,1.0,True
-gemini-3-flash,Gemini 3 Flash,google,2025-12-17,registry,2025-12-16,-1,2026-03-17,backfill,True,mid,False,False,True,4,2.0,1.0,True
-gpt-5-2-codex,GPT-5.2 Codex,openai,2025-12-18,registry,2026-01-24,37,2026-03-18,backfill,True,flagship,False,False,True,2,,18.0,True
-glm-4-7,GLM-4.7,zai,2025-12-22,registry,2025-12-22,0,2026-03-22,backfill,True,flagship,False,True,True,2,15.0,5.0,False
-minimax-m2-1,MiniMax-M2.1,minimax,2025-12-23,registry,2025-12-29,6,2026-03-23,backfill,True,flagship,False,True,True,2,73.0,5.0,False
-kimi-k2-5,Kimi K2.5,moonshot,2026-01-27,registry,2026-01-29,2,2026-04-27,backfill,True,flagship,False,True,True,3,12.0,3.0,False
-kimi-k2-5-instant,kimi-k2.5-instant,moonshot,2026-01-29,arena_first_seen,2026-01-29,0,2026-04-29,backfill,True,flagship,False,True,False,1,24.0,5.0,False
-claude-opus-4-6,Claude Opus 4.6,anthropic,2026-02-05,registry,2026-02-06,1,2026-05-06,backfill,True,flagship,False,False,True,5,1.0,1.0,True
-gpt-5-3-codex,GPT-5.3 Codex,openai,2026-02-05,registry,2026-03-03,26,2026-05-06,backfill,True,flagship,False,False,True,2,,14.0,True
-glm-5,GLM-5,zai,2026-02-11,registry,2026-02-10,-1,2026-05-12,backfill,True,flagship,False,True,True,2,8.0,6.0,False
-dola-seed-2-0,dola-seed-2.0,bytedance,2026-02-11,arena_first_seen,2026-02-11,0,2026-05-12,backfill,True,flagship,False,False,False,1,7.0,4.0,False
-minimax-m2-5,MiniMax-M2.5,minimax,2026-02-12,registry,2026-02-16,4,2026-05-13,backfill,True,flagship,False,True,True,2,64.0,7.0,False
-qwen3-5-397b-a17b,Qwen3.5 397B-A17B,alibaba,2026-02-13,registry,2026-02-19,6,2026-05-14,backfill,True,flagship,False,True,True,2,17.0,11.0,False
-gpt-5-2-chat,gpt-5.2-chat,openai,2026-02-16,arena_first_seen,2026-02-16,0,2026-05-17,backfill,True,flagship,False,False,False,2,3.0,1.0,True
-claude-sonnet-4-6,Claude Sonnet 4.6,anthropic,2026-02-17,registry,2026-02-19,2,2026-05-18,backfill,True,mid,False,False,True,2,14.0,3.0,True
-grok-4-20,Grok 4.20,xai,2026-02-17,registry,2026-10-16,241,2026-05-18,backfill,True,flagship,False,False,True,2,37.0,25.0,True
-gemini-3-1-pro,Gemini 3.1 Pro,google,2026-02-19,registry,2026-02-06,-13,2026-05-20,backfill,True,flagship,False,False,True,2,2.0,1.0,True
-grok-4-20-beta1,grok-4.20-beta1,xai,2026-02-19,arena_first_seen,2026-02-19,0,2026-05-20,backfill,True,flagship,False,False,False,1,3.0,2.0,True
-gemini-3-1-flash-lite,Gemini 3.1 Flash-Lite,google,2026-03-03,registry,2026-03-03,0,2026-06-01,backfill,True,small,False,False,True,2,32.0,13.0,True
-gpt-5-3-chat,gpt-5.3-chat,openai,2026-03-04,arena_first_seen,2026-03-04,0,2026-06-02,backfill,True,flagship,False,False,False,2,10.0,10.0,True
-gpt-5-4,GPT-5.4,openai,2026-03-05,registry,2026-03-11,6,2026-06-03,backfill,True,flagship,False,False,True,9,6.0,1.0,True
-grok-4-20-beta-0309-reasoning,grok-4.20-beta-0309-reasoning,xai,2026-03-16,arena_first_seen,2026-03-16,0,2026-06-14,backfill,True,flagship,False,False,False,1,7.0,6.0,True
-grok-4-20-multi-agent,grok-4.20-multi-agent,xai,2026-03-16,arena_first_seen,2026-03-16,0,2026-06-14,backfill,True,flagship,False,False,False,2,9.0,6.0,True
-qwen3-5-max,qwen3.5-max,alibaba,2026-03-16,arena_first_seen,2026-03-16,0,2026-06-14,backfill,True,flagship,False,False,False,2,14.0,5.0,False
-gpt-5-4-mini,GPT-5.4 Mini,openai,2026-03-17,registry,2026-03-18,1,2026-06-15,backfill,True,small,False,False,True,2,12.0,12.0,True
-gpt-5-4-nano,GPT-5.4 Nano,openai,2026-03-17,registry,2026-03-18,1,2026-06-15,backfill,True,small,False,False,True,2,77.0,27.0,True
-minimax-m2-7,MiniMax-M2.7,minimax,2026-03-18,registry,2026-03-18,0,2026-06-16,backfill,True,flagship,False,True,True,3,76.0,8.0,False
-gemma-4-31b,gemma-4-31b,google,2026-03-31,arena_first_seen,2026-03-31,0,2026-06-29,backfill,True,flagship,False,True,False,2,24.0,8.0,True
-gemma-4-26b-a4b,Gemma 4 26B A4B,google,2026-04-02,registry,2026-03-31,-2,2026-07-01,backfill,True,flagship,False,True,True,2,40.0,10.0,True
-dola-seed-2-0-pro,dola-seed-2.0-pro,bytedance,2026-04-02,arena_first_seen,2026-04-02,0,2026-07-01,backfill,True,flagship,False,False,False,2,17.0,14.0,False
-qwen3-6-plus,qwen3.6-plus,alibaba,2026-04-02,arena_first_seen,2026-04-02,0,2026-07-01,backfill,True,mid,False,False,False,2,36.0,6.0,False
-glm-5-1,GLM-5.1,zai,2026-04-07,registry,2026-04-07,0,2026-07-06,backfill,True,flagship,False,True,True,3,13.0,3.0,False
-muse-spark,Muse Spark,meta,2026-04-08,registry,2026-04-09,1,2026-07-07,backfill,True,flagship,False,False,True,2,3.0,2.0,True
-claude-opus-4-7,Claude Opus 4.7,anthropic,2026-04-16,registry,2026-04-17,1,2026-07-15,backfill,True,flagship,False,False,True,6,1.0,1.0,True
-kimi-k2-6,Kimi K2.6,moonshot,2026-04-20,registry,2026-04-22,2,2026-07-19,backfill,True,flagship,False,True,True,2,24.0,6.0,False
-gpt-5-5,GPT-5.5,openai,2026-04-23,registry,2026-04-27,4,2026-07-22,backfill,True,flagship,False,False,True,14,7.0,1.0,True
-mimo-v2-5-pro,MiMo-V2.5-Pro,xiaomi,2026-04-23,registry,2026-04-28,5,2026-07-22,backfill,True,flagship,False,True,True,3,22.0,10.0,False
-deepseek-v4-flash,DeepSeek-V4-Flash,deepseek,2026-04-24,registry,2026-04-23,-1,2026-07-23,backfill,True,mid,False,True,True,9,47.0,7.0,False
-deepseek-v4-pro,DeepSeek-V4-Pro,deepseek,2026-04-24,registry,2026-04-23,-1,2026-07-23,backfill,True,flagship,False,True,True,9,20.0,8.0,False
-ernie-5-1,ernie-5.1,baidu,2026-04-29,arena_first_seen,2026-04-29,0,2026-07-28,backfill,True,flagship,False,False,False,3,13.0,9.0,False
-qwen3-6-max,qwen3.6-max,alibaba,2026-04-30,arena_first_seen,2026-04-30,0,2026-07-29,backfill,True,flagship,False,False,False,1,31.0,9.0,False
-grok-4-3,grok-4.3,xai,2026-05-01,arena_first_seen,2026-05-01,0,2026-07-30,backfill,True,flagship,False,False,False,3,34.0,13.0,True
-gpt-5-5-instant,GPT-5.5 Instant,openai,2026-05-05,registry,2026-05-06,1,2026-08-03,backfill,True,flagship,False,False,True,2,17.0,10.0,True
-gemini-3-5-flash,Gemini 3.5 Flash,google,2026-05-19,registry,2026-05-19,0,2026-08-17,backfill,True,mid,False,False,True,6,9.0,1.0,True
-qwen3-7-max,Qwen3.7-Max,alibaba,2026-05-19,registry,2026-05-18,-1,2026-08-17,backfill,True,flagship,False,False,True,6,13.0,4.0,False
-claude-opus-4-8,Claude Opus 4.8,anthropic,2026-05-28,registry,2026-06-03,6,2026-08-26,backfill,True,flagship,False,False,True,6,7.0,1.0,True
-grok-build-0-1,Grok Build 0.1,xai,2026-05-29,registry,2026-06-12,14,2026-08-27,backfill,True,flagship,False,False,True,1,,19.0,True
-minimax-m3,MiniMax-M3,minimax,2026-06-01,registry,2026-06-03,2,2026-08-30,backfill,True,flagship,False,True,True,3,42.0,9.0,False
-claude-fable-5,Claude Fable 5,anthropic,2026-06-09,registry,2026-06-10,1,2026-09-07,backfill,True,flagship,False,False,True,3,1.0,1.0,True
-glm-5-2,GLM-5.2,zai,2026-06-16,registry,2026-06-16,0,2026-09-14,backfill,True,flagship,False,True,True,3,25.0,2.0,False
-seed-2-1-pro,seed-2.1-pro,bytedance,2026-06-16,arena_first_seen,2026-06-16,0,2026-09-14,backfill,True,flagship,False,False,False,1,,6.0,False
-claude-sonnet-5,Claude Sonnet 5,anthropic,2026-06-30,registry,2026-07-02,2,2026-09-28,backfill,True,mid,False,False,True,3,32.0,5.0,True
-grok-4-5,Grok 4.5,xai,2026-07-08,registry,2026-07-09,1,2026-10-06,backfill,True,flagship,False,False,True,2,29.0,2.0,True
-gpt-5-6-luna,GPT-5.6 Luna,openai,2026-07-09,registry,2026-07-27,18,2026-10-07,backfill,True,small,False,False,True,5,56.0,17.0,True
-gpt-5-6-sol,GPT-5.6 Sol,openai,2026-07-09,registry,2026-07-10,1,2026-10-07,backfill,True,flagship,False,False,True,5,8.0,1.0,True
-gpt-5-6-terra,GPT-5.6 Terra,openai,2026-07-09,registry,2026-07-27,18,2026-10-07,backfill,True,mid,False,False,True,5,34.0,14.0,True
-muse-spark-1-1,Muse Spark 1.1,meta,2026-07-09,registry,2026-07-10,1,2026-10-07,backfill,True,flagship,False,False,True,2,5.0,5.0,True
-kimi-k3,Kimi K3,moonshot,2026-07-16,registry,2026-07-16,0,2026-10-14,backfill,True,flagship,False,True,True,3,8.0,1.0,False
-gemini-3-5-flash-lite,Gemini 3.5 Flash-Lite,google,2026-07-21,registry,2026-07-21,0,2026-10-19,backfill,True,small,False,False,True,3,43.0,28.0,True
-gemini-3-6-flash,Gemini 3.6 Flash,google,2026-07-21,registry,2026-07-21,0,2026-10-19,backfill,True,mid,False,False,True,3,12.0,2.0,True
-claude-opus-5,Claude Opus 5,anthropic,2026-07-24,registry,2026-07-26,2,2026-10-22,backfill,True,flagship,False,False,True,3,5.0,1.0,True
-glm-5-2-max,glm-5.2-max,zai,2026-07-26,arena_first_seen,2026-07-26,0,2026-10-24,backfill,True,flagship,False,True,False,1,30.0,5.0,False
-kimi-k3-max,kimi-k3-max,moonshot,2026-07-26,arena_first_seen,2026-07-26,0,2026-10-24,backfill,True,flagship,False,True,False,1,10.0,1.0,False
-claude-opus-5-max,claude-opus-5-max,anthropic,2026-07-27,arena_first_seen,2026-07-27,0,2026-10-25,backfill,True,flagship,False,False,False,1,5.0,1.0,True
-qwen-3-8-max,Qwen 3.8 Max,alibaba,2026-08-02,registry,2026-10-16,75,2026-10-31,backfill,True,flagship,False,False,True,1,23.0,2.0,False
-qwen3-8-max,qwen3.8-max,alibaba,2026-08-02,arena_first_seen,2026-08-02,0,2026-10-31,backfill,True,flagship,False,False,False,3,5.0,1.0,False
-muse-spark-1-2,Muse Spark 1.2,meta,2026-08-05,registry,2026-08-06,1,2026-11-03,backfill,True,flagship,False,False,True,2,4.0,4.0,True
-muse-glimmer,Muse Glimmer,meta,2026-08-10,registry,2026-08-10,0,2026-11-08,backfill,True,flagship,False,True,True,2,97.0,53.0,True
-grok-4-6,Grok 4.6,xai,2026-08-12,registry,2026-08-12,0,2026-11-10,backfill,True,flagship,False,False,True,3,43.0,5.0,True
-gemini-3-7-flash,Gemini 3.7 Flash,google,2026-08-13,registry,2026-08-13,0,2026-11-11,backfill,True,mid,False,False,True,2,9.0,3.0,True
-glm-5-3-max,glm-5.3-max,zai,2026-08-19,arena_first_seen,2026-08-19,0,2026-11-17,backfill,True,flagship,False,True,False,1,13.0,6.0,False
-glm-5-3-flash,GLM-5.3-Flash,zai,2026-08-20,registry,2026-08-27,7,2026-11-18,backfill,True,mid,False,True,True,3,27.0,7.0,False
-qwen3-8-27b,qwen3.8-27b,alibaba,2026-08-21,arena_first_seen,2026-08-21,0,2026-11-19,backfill,True,flagship,False,True,False,1,81.0,9.0,False
-hy4,hy4,tencent,2026-08-30,arena_first_seen,2026-08-30,0,2026-11-28,backfill,True,flagship,False,True,False,3,,5.0,False
-qwen3-8-flash-next,qwen3.8-flash-next,alibaba,2026-08-30,arena_first_seen,2026-08-30,0,2026-11-28,backfill,True,mid,False,True,False,3,,8.0,False
-claude-fable-5-1,Claude Fable 5.1,anthropic,2026-09-01,registry,2026-09-05,4,2026-11-30,backfill,True,flagship,False,False,True,1,5.0,1.0,True
-qwen3-8-max-0902,Qwen3.8 Max (0902),alibaba,2026-09-01,registry,2026-10-16,45,2026-11-30,backfill,True,flagship,False,False,True,1,,10.0,False
-gemini-3-8-flash,Gemini 3.8 Flash,google,2026-09-02,registry,2026-09-01,-1,2026-12-01,backfill,True,mid,False,False,True,2,8.0,3.0,True
-muse-spark-1-3,Muse Spark 1.3,meta,2026-09-02,registry,2026-09-04,2,2026-12-01,backfill,True,flagship,False,False,True,3,10.0,9.0,True
-claude-fable-5-1-max,claude-fable-5.1-max,anthropic,2026-09-02,arena_first_seen,2026-09-02,0,2026-12-01,backfill,True,flagship,False,False,False,1,3.0,1.0,True
-gpt-6-astra,GPT-6 Astra,openai,2026-09-03,registry,2026-09-08,5,2026-12-02,backfill,True,flagship,False,False,True,2,32.0,2.0,True
-gpt-6-astra-max,gpt-6-astra-max,openai,2026-09-05,arena_first_seen,2026-09-05,0,2026-12-04,backfill,True,flagship,False,False,False,1,24.0,1.0,True
-muse-spark-1-3-max,muse-spark-1.3-max,meta,2026-09-08,arena_first_seen,2026-09-08,0,2026-12-07,backfill,True,flagship,False,False,False,1,8.0,6.0,True
-deepseek-v4-1-flash-max,deepseek-v4.1-flash-max,deepseek,2026-09-11,arena_first_seen,2026-09-11,0,2026-12-10,backfill,True,mid,False,True,False,1,29.0,7.0,False
-grok-4-7,Grok 4.7,xai,2026-09-21,registry,2026-09-22,1,2026-12-20,prospective,False,flagship,False,False,True,2,88.0,10.0,True
-mimo-v2-6-pro,MiMo-V2.6 Pro,xiaomi,2026-09-21,registry,2026-09-24,3,2026-12-20,prospective,False,flagship,False,True,True,3,23.0,7.0,False
-claude-opus-5-5,Claude Opus 5.5,anthropic,2026-09-22,registry,2026-09-25,3,2026-12-21,prospective,False,flagship,False,False,True,3,1.0,1.0,True
-gpt-6-luna,GPT-6 Luna,openai,2026-09-22,registry,2026-09-28,6,2026-12-21,prospective,False,small,False,False,True,4,91.0,18.0,True
-gpt-6-sol,GPT-6 Sol,openai,2026-09-22,registry,2026-09-25,3,2026-12-21,prospective,False,flagship,False,False,True,2,62.0,3.0,True
-claude-opus-5-5-max,claude-opus-5.5-max,anthropic,2026-09-23,arena_first_seen,2026-09-23,0,2026-12-22,prospective,False,flagship,False,False,False,1,,1.0,True
-gpt-6-sol-max,gpt-6-sol-max,openai,2026-09-23,arena_first_seen,2026-09-23,0,2026-12-22,prospective,False,flagship,False,False,False,1,60.0,5.0,True
-gpt-6-luna-max,gpt-6-luna-max,openai,2026-09-24,arena_first_seen,2026-09-24,0,2026-12-23,prospective,False,small,False,False,False,1,85.0,24.0,True
-claude-sonnet-5-5,Claude Sonnet 5.5,anthropic,2026-09-28,registry,2026-09-29,1,2026-12-27,prospective,False,mid,False,False,True,5,29.0,2.0,True
-gpt-6-1-sol,GPT-6.1 Sol,openai,2026-09-29,registry,2026-10-02,3,2026-12-28,prospective,False,flagship,False,False,True,3,24.0,2.0,True
-gpt-6-1-sol-max,gpt-6.1-sol-max,openai,2026-09-30,arena_first_seen,2026-09-30,0,2026-12-29,prospective,False,flagship,False,False,False,1,21.0,3.0,True
-claude-haiku-5-5,Claude Haiku 5.5,anthropic,2026-10-07,registry,2026-10-08,1,2027-01-05,prospective,False,small,False,False,True,2,126.0,24.0,True
-muse-wonder,Muse Wonder,meta,2026-10-12,registry,2026-10-14,2,2027-01-10,prospective,False,flagship,False,False,True,1,2.0,2.0,True
-gemini-4-argon,Gemini 4 Argon,google,2026-10-13,registry,2026-09-30,-13,2027-01-11,prospective,False,flagship,False,False,True,2,1.0,1.0,True
-muse-wonder-max,muse-wonder-max,meta,2026-10-13,arena_first_seen,2026-10-13,0,2027-01-11,prospective,False,flagship,False,False,False,1,2.0,2.0,True
-muse-spark-open,Muse Spark Open,meta,2026-10-15,registry,2026-10-16,1,2027-01-13,prospective,False,flagship,False,True,True,1,,50.0,True
-llama-3-2-11b-vision,Llama 3.2 11B Vision,meta,2026-10-19,arena_first_seen,2026-10-19,0,2027-01-17,prospective,False,flagship,False,True,False,1,,159.0,True
-llama-3-2-90b-vision,Llama 3.2 90B Vision,meta,2026-10-19,arena_first_seen,2026-10-19,0,2027-01-17,prospective,False,flagship,False,True,False,1,,148.0,True
-muse-wonder-full,Muse Wonder Full,meta,2026-10-19,arena_first_seen,2026-10-19,0,2027-01-17,prospective,False,flagship,False,False,False,1,,6.0,True
-code-llama-34b,Code Llama 34B,meta,2026-10-20,arena_first_seen,2026-10-20,0,2027-01-18,prospective,False,flagship,False,True,False,1,388.0,376.0,True
-code-llama-70b,Code Llama 70B,meta,2026-10-20,arena_first_seen,2026-10-20,0,2027-01-18,prospective,False,flagship,False,True,False,1,395.0,395.0,True
-kimi-k3-1-pro,Kimi K3.1 Pro,moonshot,2026-10-23,registry,2026-10-23,0,2027-01-21,prospective,False,flagship,False,True,True,1,23.0,8.0,False
-gpt-6-1-terra,GPT-6.1 Terra,openai,2026-10-26,registry,2026-10-27,1,2027-01-24,prospective,False,mid,False,False,True,2,44.0,7.0,True
-claude-fable-5-2,Claude Fable 5.2,anthropic,2026-11-09,registry,2026-11-10,1,2027-02-07,prospective,False,flagship,False,False,True,2,7.0,1.0,True
-muse-ember,Muse Ember,meta,2026-11-09,registry,2026-11-09,0,2027-02-07,prospective,False,small,False,False,True,1,,25.0,True
-gemini-4-carbon,Gemini 4 Carbon,google,2026-11-10,registry,2026-10-28,-13,2027-02-08,prospective,False,flagship,False,False,True,1,1.0,1.0,True
-gemini-4-hydrogen,Gemini 4 Hydrogen,google,2026-11-12,registry,2026-11-11,-1,2027-02-10,prospective,False,flagship,False,False,True,2,15.0,5.0,True
-qwen4-max,Qwen4-Max,alibaba,2026-11-16,registry,2026-11-15,-1,2027-02-14,prospective,False,flagship,False,False,True,1,,6.0,False
-gpt-6-2-astra,GPT-6.2 Astra,openai,2026-11-17,registry,2026-11-18,1,2027-02-15,prospective,False,flagship,False,False,True,1,55.0,3.0,True
-gpt-6-2-sol,GPT-6.2 Sol,openai,2026-11-17,registry,2026-11-18,1,2027-02-15,prospective,False,flagship,False,False,True,1,64.0,8.0,True
-gemini-4-neon,Gemini 4 Neon,google,2026-11-18,registry,2026-11-18,0,2027-02-16,prospective,False,flagship,False,False,True,2,3.0,2.0,True
-muse-ember-1-1,Muse Ember 1.1,meta,2026-12-08,registry,2026-12-08,0,2027-03-08,prospective,False,small,False,False,True,1,,27.0,True
+deepseek-r1,DeepSeek-R1,deepseek,2025-01-20,registry,2025-01-24,4,2025-04-20,backfill,True,flagship,True,True,True,3,2.0,1.0,True
+qwen2-5-max,Qwen2.5-Max,alibaba,2025-01-25,registry,2025-02-03,9,2025-04-25,backfill,True,flagship,True,False,True,2,5.0,5.0,False
+qwen2-5-vl-72b,qwen2.5-vl-72b,alibaba,2025-01-26,manual_review,2025-02-09,14,2025-04-26,backfill,True,flagship,True,True,False,2,,10.0,False
+o3-mini,o3-mini,openai,2025-01-31,registry,2025-02-06,6,2025-05-01,backfill,True,small,True,False,True,3,4.0,2.0,True
+gemini-2-0-flash-feb-2025,Gemini 2.0 Flash (Feb 2025),google,2025-02-05,registry,2025-02-05,0,2025-05-06,backfill,True,mid,True,False,True,2,4.0,1.0,True
+gemini-2-0-flash-lite,Gemini 2.0 Flash-Lite,google,2025-02-05,registry,2025-02-09,4,2025-05-06,backfill,True,small,True,False,True,2,10.0,7.0,True
+claude-3-7-sonnet,Claude 3.7 Sonnet,anthropic,2025-02-24,registry,2025-02-27,3,2025-05-25,backfill,True,mid,True,False,True,4,3.0,1.0,True
+gpt-4-5,GPT-4.5,openai,2025-02-27,registry,2025-03-03,4,2025-05-28,backfill,True,flagship,True,False,True,2,1.0,1.0,True
+hunyuan-turbos,Hunyuan Turbo S,tencent,2025-02-27,manual_review,2025-03-15,16,2025-05-28,backfill,True,flagship,True,False,False,4,12.0,9.0,False
+gemma-3-27b,Gemma 3 27B,google,2025-03-11,registry,2025-03-11,0,2025-06-09,backfill,True,flagship,True,True,True,2,11.0,11.0,True
+gemma-3-12b,Gemma 3 12B,google,2025-03-12,registry,2025-05-05,54,2025-06-10,backfill,True,flagship,True,True,True,2,25.0,21.0,True
+gemma-3-4b,Gemma 3 4B,google,2025-03-12,registry,2025-05-05,54,2025-06-10,backfill,True,small,True,True,True,2,65.0,59.0,True
+command-a-03,command-a-03,cohere,2025-03-13,manual_review,2025-03-17,4,2025-06-11,backfill,True,flagship,True,True,False,1,13.0,13.0,False
+deepseek-v3-mar-2025,DeepSeek-V3 (Mar 2025),deepseek,2025-03-24,registry,2026-10-20,575,2025-06-22,backfill,True,flagship,True,True,True,1,168.0,129.0,True
+grok-3,Grok 3,xai,2025-04-09,registry,2025-03-03,-37,2025-07-08,backfill,True,flagship,True,False,True,2,2.0,2.0,True
+grok-3-mini,Grok-3 mini,xai,2025-04-09,registry,2025-06-01,53,2025-07-08,backfill,True,small,True,False,True,4,26.0,17.0,True
+gpt-4-1,GPT-4.1,openai,2025-04-14,registry,2025-04-23,9,2025-07-13,backfill,True,flagship,True,False,True,2,4.0,3.0,True
+gpt-4-1-mini,GPT-4.1 mini,openai,2025-04-14,registry,2025-04-23,9,2025-07-13,backfill,True,small,True,False,True,2,13.0,5.0,True
+gpt-4-1-nano,GPT-4.1 nano,openai,2025-04-14,registry,2025-04-16,2,2025-07-13,backfill,True,small,True,False,True,2,44.0,20.0,True
+o3,o3,openai,2025-04-16,registry,2025-04-23,7,2025-07-15,backfill,True,flagship,True,False,True,2,1.0,1.0,True
+o4-mini,o4-mini,openai,2025-04-16,registry,2025-04-23,7,2025-07-15,backfill,True,small,True,False,True,2,6.0,1.0,True
+qwen3-235b-a22b,Qwen3-235B-A22B,alibaba,2025-04-28,registry,2025-05-05,7,2025-07-27,backfill,True,flagship,True,True,True,6,5.0,1.0,False
+qwen3-32b,Qwen3-32B,alibaba,2025-04-28,registry,2025-05-19,21,2025-07-27,backfill,True,flagship,True,True,True,2,26.0,5.0,False
+gemma-3n-e4b,gemma-3n-e4b,google,2025-05-20,arena_first_seen,2025-05-20,0,2025-08-18,backfill,True,small,True,True,False,2,59.0,52.0,True
+claude-opus-4,Claude Opus 4,anthropic,2025-05-22,registry,2025-06-01,10,2025-08-20,backfill,True,flagship,True,False,True,4,4.0,1.0,True
+claude-sonnet-4,Claude Sonnet 4,anthropic,2025-05-22,registry,2025-06-01,10,2025-08-20,backfill,True,mid,True,False,True,4,7.0,5.0,True
+deepseek-r1-may-2025,DeepSeek-R1 (May 2025),deepseek,2025-05-28,registry,2026-10-20,510,2025-08-26,backfill,True,flagship,True,True,True,1,131.0,131.0,True
+gemini-2-5-pro-jun-2025,Gemini 2.5 Pro (Jun 2025),google,2025-06-05,registry,2025-06-24,19,2025-09-03,backfill,True,flagship,True,False,True,2,1.0,1.0,True
+minimax-m1,minimax-m1,minimax,2025-06-16,manual_review,2025-06-24,8,2025-09-14,backfill,True,flagship,True,True,False,2,14.0,1.0,False
+gemini-2-5-flash-jun-2025,Gemini 2.5 Flash (Jun 2025),google,2025-06-17,registry,2025-06-24,7,2025-09-15,backfill,True,mid,True,False,True,2,6.0,4.0,True
+gemini-2-5-flash-lite,gemini-2.5-flash-lite,google,2025-06-17,manual_review,2025-06-18,1,2025-09-15,backfill,True,small,True,False,False,3,14.0,10.0,True
+grok-4,Grok 4,xai,2025-07-09,registry,2025-07-15,6,2025-10-07,backfill,True,flagship,True,False,True,2,5.0,1.0,True
+kimi-k2,Kimi K2,moonshot,2025-07-11,manual_review,2025-07-17,6,2025-10-09,backfill,True,flagship,True,True,False,4,6.0,6.0,False
+qwen3-coder-480b-a35b,Qwen3-Coder-480B-A35B,alibaba,2025-07-31,registry,2025-07-28,-3,2025-10-29,backfill,True,flagship,True,True,True,2,20.0,9.0,False
+glm-4-5,GLM-4.5,zai,2025-08-03,registry,2025-08-04,1,2025-11-01,backfill,True,flagship,True,True,True,2,10.0,10.0,False
+claude-opus-4-1,Claude Opus 4.1,anthropic,2025-08-05,registry,2025-08-07,2,2025-11-03,backfill,True,flagship,True,False,True,4,2.0,1.0,True
+gpt-oss-120b,gpt-oss-120b,openai,2025-08-05,registry,2025-08-07,2,2025-11-03,backfill,True,flagship,True,True,True,1,33.0,12.0,True
+gpt-oss-20b,gpt-oss-20b,openai,2025-08-05,registry,2025-08-07,2,2025-11-03,backfill,True,flagship,True,True,True,1,72.0,50.0,True
+gpt-5,GPT-5,openai,2025-08-07,registry,2025-08-07,0,2025-11-05,backfill,True,flagship,True,False,True,6,1.0,1.0,True
+gpt-5-mini,GPT-5 mini,openai,2025-08-07,registry,2025-08-14,7,2025-11-05,backfill,True,small,True,False,True,2,25.0,8.0,True
+gpt-5-nano,GPT-5 nano,openai,2025-08-07,registry,2025-08-14,7,2025-11-05,backfill,True,small,True,False,True,2,54.0,23.0,True
+deepseek-v3-1,DeepSeek-V3.1,deepseek,2025-08-21,registry,2025-08-27,6,2025-11-19,backfill,True,flagship,True,True,True,4,11.0,7.0,True
+grok-code-fast-1,grok-code-fast-1,xai,2025-08-28,registry,2025-11-12,76,2025-11-26,backfill,True,mid,True,False,True,2,,8.0,True
+longcat-flash-chat,longcat-flash-chat,meituan,2025-09-01,manual_review,2025-09-17,16,2025-11-30,backfill,True,mid,True,True,False,4,29.0,6.0,False
+qwen3-next-80b-a3b,qwen3-next-80b-a3b,alibaba,2025-09-11,manual_review,2025-09-17,6,2025-12-10,backfill,True,flagship,True,True,False,3,24.0,9.0,False
+grok-4-fast,Grok 4 Fast,xai,2025-09-19,registry,2025-09-30,11,2025-12-18,backfill,True,mid,True,False,True,4,10.0,6.0,True
+deepseek-v3-1-terminus,DeepSeek-V3.1-Terminus,deepseek,2025-09-22,registry,2025-09-30,8,2025-12-21,backfill,True,flagship,True,True,True,4,19.0,7.0,True
+qwen3-vl-235b-a22b,qwen3-vl-235b-a22b,alibaba,2025-09-23,manual_review,2025-09-30,7,2025-12-22,backfill,True,flagship,True,True,False,4,11.0,6.0,False
+qwen3-max,Qwen3-Max,alibaba,2025-09-24,registry,2025-09-08,-16,2025-12-23,backfill,True,flagship,True,False,True,4,8.0,1.0,False
+gemini-2-5-flash-sep-2025,Gemini 2.5 Flash (Sep 2025),google,2025-09-25,registry,2025-09-30,5,2025-12-24,backfill,True,mid,True,False,True,2,24.0,4.0,True
+gemini-2-5-flash-lite-preview-09-2025-no,Gemini 2.5 Flash-Lite (Sep 2025),google,2025-09-25,manual_review,2025-10-07,12,2025-12-24,backfill,True,small,True,False,False,1,57.0,23.0,True
+claude-sonnet-4-5,Claude Sonnet 4.5,anthropic,2025-09-29,registry,2025-10-01,2,2025-12-28,backfill,True,mid,True,False,True,5,1.0,1.0,True
+deepseek-v3-2-exp,DeepSeek-V3.2-Exp,deepseek,2025-09-29,registry,2026-10-16,382,2025-12-28,backfill,True,flagship,True,True,True,2,123.0,93.0,True
+glm-4-6,GLM-4.6,zai,2025-09-30,registry,2025-10-03,3,2025-12-29,backfill,True,flagship,True,True,True,2,11.0,4.0,False
+claude-haiku-4-5,Claude Haiku 4.5,anthropic,2025-10-15,registry,2025-10-16,1,2026-01-13,backfill,True,small,True,False,True,2,36.0,6.0,True
+minimax-m2,MiniMax-M2,minimax,2025-10-27,registry,2025-11-05,9,2026-01-25,backfill,True,flagship,True,True,True,2,78.0,5.0,False
+kimi-k2-thinking-turbo,Kimi K2 Thinking,moonshot,2025-11-06,manual_review,2025-11-16,10,2026-02-04,backfill,True,flagship,True,True,False,1,15.0,8.0,False
+gpt-5-1-codex,GPT-5.1-Codex,openai,2025-11-12,registry,2025-11-21,9,2026-02-10,backfill,True,flagship,True,False,True,2,,10.0,True
+gpt-5-1-codex-mini,GPT-5.1-Codex-mini,openai,2025-11-12,registry,2025-11-21,9,2026-02-10,backfill,True,small,True,False,True,2,,14.0,True
+ernie-5-0,ERNIE 5.0,baidu,2025-11-13,manual_review,2025-11-16,3,2026-02-11,backfill,True,flagship,True,False,False,8,9.0,7.0,False
+gpt-5-1,GPT-5.1,openai,2025-11-13,registry,2025-11-16,3,2026-02-11,backfill,True,flagship,True,False,True,6,4.0,2.0,True
+grok-4-1,Grok 4.1,xai,2025-11-17,registry,2025-11-16,-1,2026-02-15,backfill,True,flagship,True,False,True,4,2.0,2.0,True
+gemini-3-pro,Gemini 3 Pro,google,2025-11-18,registry,2025-11-16,-2,2026-02-16,backfill,True,flagship,True,False,True,2,1.0,1.0,True
+grok-4-1-fast,Grok 4.1 Fast,xai,2025-11-19,registry,2025-11-25,6,2026-02-17,backfill,True,mid,True,False,True,2,18.0,15.0,True
+claude-opus-4-5,Claude Opus 4.5,anthropic,2025-11-24,registry,2025-11-26,2,2026-02-22,backfill,True,flagship,True,False,True,5,3.0,1.0,True
+deepseek-v3-2,DeepSeek-V3.2,deepseek,2025-12-01,registry,2025-10-03,-59,2026-03-01,backfill,True,flagship,True,True,True,6,12.0,10.0,True
+gpt-5-2,GPT-5.2,openai,2025-12-11,registry,2025-12-11,0,2026-03-11,backfill,True,flagship,True,False,True,6,3.0,1.0,True
+gemini-3-flash,Gemini 3 Flash,google,2025-12-17,registry,2025-12-16,-1,2026-03-17,backfill,True,mid,True,False,True,4,2.0,1.0,True
+gpt-5-2-codex,GPT-5.2 Codex,openai,2025-12-18,registry,2026-01-24,37,2026-03-18,backfill,True,flagship,True,False,True,2,,18.0,True
+glm-4-7,GLM-4.7,zai,2025-12-22,registry,2025-12-22,0,2026-03-22,backfill,True,flagship,True,True,True,2,15.0,5.0,False
+minimax-m2-1,MiniMax-M2.1,minimax,2025-12-23,registry,2025-12-29,6,2026-03-23,backfill,True,flagship,True,True,True,2,73.0,5.0,False
+kimi-k2-5,Kimi K2.5,moonshot,2026-01-27,registry,2026-01-29,2,2026-04-27,backfill,True,flagship,True,True,True,4,12.0,3.0,False
+claude-opus-4-6,Claude Opus 4.6,anthropic,2026-02-05,registry,2026-02-06,1,2026-05-06,backfill,True,flagship,True,False,True,5,1.0,1.0,True
+gpt-5-3-codex,GPT-5.3 Codex,openai,2026-02-05,registry,2026-03-03,26,2026-05-06,backfill,True,flagship,True,False,True,2,,14.0,True
+glm-5,GLM-5,zai,2026-02-11,registry,2026-02-10,-1,2026-05-12,backfill,True,flagship,True,True,True,2,8.0,6.0,False
+minimax-m2-5,MiniMax-M2.5,minimax,2026-02-12,registry,2026-02-16,4,2026-05-13,backfill,True,flagship,True,True,True,2,64.0,7.0,False
+qwen3-5-397b-a17b,Qwen3.5 397B-A17B,alibaba,2026-02-13,registry,2026-02-19,6,2026-05-14,backfill,True,flagship,True,True,True,2,17.0,11.0,False
+dola-seed-2-0,Doubao Seed 2.0,bytedance,2026-02-14,manual_review,2026-02-11,-3,2026-05-15,backfill,True,flagship,True,False,False,3,7.0,4.0,False
+claude-sonnet-4-6,Claude Sonnet 4.6,anthropic,2026-02-17,registry,2026-02-19,2,2026-05-18,backfill,True,mid,True,False,True,2,14.0,3.0,True
+grok-4-20,Grok 4.20,xai,2026-02-17,registry,2026-02-19,2,2026-05-18,backfill,True,flagship,True,False,True,6,3.0,2.0,True
+gemini-3-1-pro,Gemini 3.1 Pro,google,2026-02-19,registry,2026-02-06,-13,2026-05-20,backfill,True,flagship,True,False,True,2,2.0,1.0,True
+gpt-5-3-chat,GPT-5.3 Instant,openai,2026-03-03,manual_review,2026-03-04,1,2026-06-01,backfill,True,flagship,True,False,False,2,10.0,10.0,True
+gemini-3-1-flash-lite,Gemini 3.1 Flash-Lite,google,2026-03-03,registry,2026-03-03,0,2026-06-01,backfill,True,small,True,False,True,2,32.0,13.0,True
+gpt-5-4,GPT-5.4,openai,2026-03-05,registry,2026-03-11,6,2026-06-03,backfill,True,flagship,True,False,True,9,6.0,1.0,True
+gpt-5-4-mini,GPT-5.4 Mini,openai,2026-03-17,registry,2026-03-18,1,2026-06-15,backfill,True,small,True,False,True,2,12.0,12.0,True
+gpt-5-4-nano,GPT-5.4 Nano,openai,2026-03-17,registry,2026-03-18,1,2026-06-15,backfill,True,small,True,False,True,2,77.0,27.0,True
+minimax-m2-7,MiniMax-M2.7,minimax,2026-03-18,registry,2026-03-18,0,2026-06-16,backfill,True,flagship,True,True,True,3,76.0,8.0,False
+qwen3-5-max,Qwen3.5-Max,alibaba,2026-03-20,manual_review,2026-03-16,-4,2026-06-18,backfill,True,flagship,True,False,False,2,14.0,5.0,False
+qwen3-6-plus,qwen3.6-plus,alibaba,2026-03-30,manual_review,2026-04-02,3,2026-06-28,backfill,True,mid,True,False,False,2,36.0,6.0,False
+gemma-4-26b-a4b,Gemma 4 26B A4B,google,2026-04-02,registry,2026-03-31,-2,2026-07-01,backfill,True,flagship,True,True,True,2,40.0,10.0,True
+gemma-4-31b,gemma-4-31b,google,2026-04-02,manual_review,2026-03-31,-2,2026-07-01,backfill,True,flagship,True,True,False,2,24.0,8.0,True
+glm-5-1,GLM-5.1,zai,2026-04-07,registry,2026-04-07,0,2026-07-06,backfill,True,flagship,True,True,True,3,13.0,3.0,False
+muse-spark,Muse Spark,meta,2026-04-08,registry,2026-04-09,1,2026-07-07,backfill,True,flagship,True,False,True,2,3.0,2.0,True
+claude-opus-4-7,Claude Opus 4.7,anthropic,2026-04-16,registry,2026-04-17,1,2026-07-15,backfill,True,flagship,True,False,True,6,1.0,1.0,True
+grok-4-3,Grok 4.3,xai,2026-04-17,manual_review,2026-05-01,14,2026-07-16,backfill,True,flagship,True,False,False,3,34.0,13.0,True
+kimi-k2-6,Kimi K2.6,moonshot,2026-04-20,registry,2026-04-22,2,2026-07-19,backfill,True,flagship,True,True,True,2,24.0,6.0,False
+qwen3-6-max,Qwen3.6-Max,alibaba,2026-04-20,manual_review,2026-04-30,10,2026-07-19,backfill,True,flagship,True,False,False,1,31.0,9.0,False
+gpt-5-5,GPT-5.5,openai,2026-04-23,registry,2026-04-27,4,2026-07-22,backfill,True,flagship,True,False,True,14,7.0,1.0,True
+mimo-v2-5-pro,MiMo-V2.5-Pro,xiaomi,2026-04-23,registry,2026-04-28,5,2026-07-22,backfill,True,flagship,True,True,True,3,22.0,10.0,False
+deepseek-v4-flash,DeepSeek-V4-Flash,deepseek,2026-04-24,registry,2026-04-23,-1,2026-07-23,backfill,True,mid,True,True,True,9,47.0,7.0,False
+deepseek-v4-pro,DeepSeek-V4-Pro,deepseek,2026-04-24,registry,2026-04-23,-1,2026-07-23,backfill,True,flagship,True,True,True,9,20.0,8.0,False
+gpt-5-5-instant,GPT-5.5 Instant,openai,2026-05-05,registry,2026-05-06,1,2026-08-03,backfill,True,flagship,True,False,True,2,17.0,10.0,True
+ernie-5-1,ERNIE 5.1,baidu,2026-05-09,manual_review,2026-04-29,-10,2026-08-07,backfill,True,flagship,True,False,False,3,13.0,9.0,False
+gemini-3-5-flash,Gemini 3.5 Flash,google,2026-05-19,registry,2026-05-19,0,2026-08-17,backfill,True,mid,True,False,True,6,9.0,1.0,True
+qwen3-7-max,Qwen3.7-Max,alibaba,2026-05-19,registry,2026-05-18,-1,2026-08-17,backfill,True,flagship,True,False,True,6,13.0,4.0,False
+claude-opus-4-8,Claude Opus 4.8,anthropic,2026-05-28,registry,2026-06-03,6,2026-08-26,backfill,True,flagship,True,False,True,6,7.0,1.0,True
+grok-build-0-1,Grok Build 0.1,xai,2026-05-29,registry,2026-06-12,14,2026-08-27,backfill,True,flagship,True,False,True,1,,19.0,True
+minimax-m3,MiniMax-M3,minimax,2026-06-01,registry,2026-06-03,2,2026-08-30,backfill,True,flagship,True,True,True,3,42.0,9.0,False
+claude-fable-5,Claude Fable 5,anthropic,2026-06-09,registry,2026-06-10,1,2026-09-07,backfill,True,flagship,True,False,True,3,1.0,1.0,True
+glm-5-2,GLM-5.2,zai,2026-06-16,registry,2026-06-16,0,2026-09-14,backfill,True,flagship,True,True,True,4,25.0,2.0,False
+seed-2-1-pro,seed-2.1-pro,bytedance,2026-06-23,manual_review,2026-06-16,-7,2026-09-21,backfill,True,flagship,True,False,False,1,,6.0,False
+claude-sonnet-5,Claude Sonnet 5,anthropic,2026-06-30,registry,2026-07-02,2,2026-09-28,backfill,True,mid,True,False,True,3,32.0,5.0,True
+grok-4-5,Grok 4.5,xai,2026-07-08,registry,2026-07-09,1,2026-10-06,backfill,True,flagship,True,False,True,2,29.0,2.0,True
+gpt-5-6-luna,GPT-5.6 Luna,openai,2026-07-09,registry,2026-07-27,18,2026-10-07,backfill,True,small,True,False,True,5,56.0,17.0,True
+gpt-5-6-sol,GPT-5.6 Sol,openai,2026-07-09,registry,2026-07-10,1,2026-10-07,backfill,True,flagship,True,False,True,5,8.0,1.0,True
+gpt-5-6-terra,GPT-5.6 Terra,openai,2026-07-09,registry,2026-07-27,18,2026-10-07,backfill,True,mid,True,False,True,5,34.0,14.0,True
+muse-spark-1-1,Muse Spark 1.1,meta,2026-07-09,registry,2026-07-10,1,2026-10-07,backfill,True,flagship,True,False,True,2,5.0,5.0,True
+kimi-k3,Kimi K3,moonshot,2026-07-16,registry,2026-07-16,0,2026-10-14,backfill,True,flagship,True,True,True,4,8.0,1.0,False
+gemini-3-5-flash-lite,Gemini 3.5 Flash-Lite,google,2026-07-21,registry,2026-07-21,0,2026-10-19,backfill,True,small,True,False,True,3,43.0,28.0,True
+gemini-3-6-flash,Gemini 3.6 Flash,google,2026-07-21,registry,2026-07-21,0,2026-10-19,backfill,True,mid,True,False,True,3,12.0,2.0,True
+claude-opus-5,Claude Opus 5,anthropic,2026-07-24,registry,2026-07-26,2,2026-10-22,backfill,True,flagship,True,False,True,4,5.0,1.0,True
+qwen-3-8-max,Qwen 3.8 Max,alibaba,2026-08-02,registry,2026-08-02,0,2026-10-31,backfill,True,flagship,True,False,True,4,5.0,1.0,False
+muse-spark-1-2,Muse Spark 1.2,meta,2026-08-05,registry,2026-08-06,1,2026-11-03,backfill,True,flagship,True,False,True,2,4.0,4.0,True
+muse-glimmer,Muse Glimmer,meta,2026-08-10,registry,2026-08-10,0,2026-11-08,backfill,True,flagship,True,True,True,2,97.0,53.0,True
+grok-4-6,Grok 4.6,xai,2026-08-12,registry,2026-08-12,0,2026-11-10,backfill,True,flagship,True,False,True,3,43.0,5.0,True
+gemini-3-7-flash,Gemini 3.7 Flash,google,2026-08-13,registry,2026-08-13,0,2026-11-11,backfill,True,mid,True,False,True,2,9.0,3.0,True
+glm-5-3-max,GLM-5.3,zai,2026-08-14,manual_review,2026-08-19,5,2026-11-12,backfill,True,flagship,True,False,False,1,13.0,6.0,False
+qwen3-8-27b,qwen3.8-27b,alibaba,2026-08-14,manual_review,2026-08-21,7,2026-11-12,backfill,True,flagship,True,True,False,1,81.0,9.0,False
+glm-5-3-flash,GLM-5.3-Flash,zai,2026-08-20,registry,2026-08-27,7,2026-11-18,backfill,True,mid,True,True,True,3,27.0,7.0,False
+qwen3-8-flash-next,qwen3.8-flash-next,alibaba,2026-08-26,manual_review,2026-08-30,4,2026-11-24,backfill,True,mid,True,True,False,3,,8.0,False
+hy4,Tencent Hy4,tencent,2026-08-28,manual_review,2026-08-30,2,2026-11-26,backfill,True,flagship,True,True,False,3,,5.0,False
+claude-fable-5-1,Claude Fable 5.1,anthropic,2026-09-01,registry,2026-09-02,1,2026-11-30,backfill,True,flagship,True,False,True,2,3.0,1.0,True
+qwen3-8-max-0902,Qwen3.8 Max (0902),alibaba,2026-09-01,registry,2026-10-16,45,2026-11-30,backfill,True,flagship,True,False,True,1,,10.0,False
+gemini-3-8-flash,Gemini 3.8 Flash,google,2026-09-02,registry,2026-09-01,-1,2026-12-01,backfill,True,mid,True,False,True,2,8.0,3.0,True
+muse-spark-1-3,Muse Spark 1.3,meta,2026-09-02,registry,2026-09-04,2,2026-12-01,backfill,True,flagship,True,False,True,4,8.0,6.0,True
+gpt-6-astra,GPT-6 Astra,openai,2026-09-03,registry,2026-09-05,2,2026-12-02,backfill,True,flagship,True,False,True,3,24.0,1.0,True
+deepseek-v4-1-flash-max,DeepSeek-V4.1-Flash,deepseek,2026-09-10,manual_review,2026-09-11,1,2026-12-09,backfill,True,mid,True,True,False,1,29.0,7.0,False
+grok-4-7,Grok 4.7,xai,2026-09-21,registry,2026-09-22,1,2026-12-20,prospective,False,flagship,True,False,True,2,88.0,10.0,True
+mimo-v2-6-pro,MiMo-V2.6 Pro,xiaomi,2026-09-21,registry,2026-09-24,3,2026-12-20,prospective,False,flagship,True,True,True,3,23.0,7.0,False
+claude-opus-5-5,Claude Opus 5.5,anthropic,2026-09-22,registry,2026-09-23,1,2026-12-21,prospective,False,flagship,True,False,True,4,1.0,1.0,True
+gpt-6-luna,GPT-6 Luna,openai,2026-09-22,registry,2026-09-24,2,2026-12-21,prospective,False,small,True,False,True,5,85.0,18.0,True
+gpt-6-sol,GPT-6 Sol,openai,2026-09-22,registry,2026-09-23,1,2026-12-21,prospective,False,flagship,True,False,True,3,60.0,3.0,True
+claude-sonnet-5-5,Claude Sonnet 5.5,anthropic,2026-09-28,registry,2026-09-29,1,2026-12-27,prospective,False,mid,True,False,True,5,29.0,2.0,True
+gpt-6-1-sol,GPT-6.1 Sol,openai,2026-09-29,registry,2026-09-30,1,2026-12-28,prospective,False,flagship,True,False,True,4,21.0,2.0,True
+claude-haiku-5-5,Claude Haiku 5.5,anthropic,2026-10-07,registry,2026-10-08,1,2027-01-05,prospective,False,small,True,False,True,2,126.0,24.0,True
+muse-wonder,Muse Wonder,meta,2026-10-12,registry,2026-10-13,1,2027-01-10,prospective,False,flagship,True,False,True,3,2.0,2.0,True
+gemini-4-argon,Gemini 4 Argon,google,2026-10-13,registry,2026-09-30,-13,2027-01-11,prospective,False,flagship,True,False,True,2,1.0,1.0,True
+muse-spark-open,Muse Spark Open,meta,2026-10-15,registry,2026-10-16,1,2027-01-13,prospective,False,flagship,True,True,True,1,,50.0,True
+kimi-k3-1-pro,Kimi K3.1 Pro,moonshot,2026-10-23,registry,2026-10-23,0,2027-01-21,prospective,False,flagship,True,True,True,1,23.0,8.0,False
+gpt-6-1-terra,GPT-6.1 Terra,openai,2026-10-26,registry,2026-10-27,1,2027-01-24,prospective,False,mid,True,False,True,2,44.0,7.0,True
+claude-fable-5-2,Claude Fable 5.2,anthropic,2026-11-09,registry,2026-11-10,1,2027-02-07,prospective,False,flagship,True,False,True,2,7.0,1.0,True
+muse-ember,Muse Ember,meta,2026-11-09,registry,2026-11-09,0,2027-02-07,prospective,False,small,True,False,True,1,,25.0,True
+gemini-4-carbon,Gemini 4 Carbon,google,2026-11-10,registry,2026-10-28,-13,2027-02-08,prospective,False,flagship,True,False,True,1,1.0,1.0,True
+gemini-4-hydrogen,Gemini 4 Hydrogen,google,2026-11-12,registry,2026-11-11,-1,2027-02-10,prospective,False,flagship,True,False,True,2,15.0,5.0,True
+qwen4-max,Qwen4-Max,alibaba,2026-11-16,registry,2026-11-15,-1,2027-02-14,prospective,False,flagship,True,False,True,1,,6.0,False
+gpt-6-2-astra,GPT-6.2 Astra,openai,2026-11-17,registry,2026-11-18,1,2027-02-15,prospective,False,flagship,True,False,True,1,55.0,3.0,True
+gpt-6-2-sol,GPT-6.2 Sol,openai,2026-11-17,registry,2026-11-18,1,2027-02-15,prospective,False,flagship,True,False,True,1,64.0,8.0,True
+gemini-4-neon,Gemini 4 Neon,google,2026-11-18,registry,2026-11-18,0,2027-02-16,prospective,False,flagship,True,False,True,2,3.0,2.0,True
+muse-ember-1-1,Muse Ember 1.1,meta,2026-12-08,registry,2026-12-08,0,2027-03-08,prospective,False,small,True,False,True,1,,27.0,True
