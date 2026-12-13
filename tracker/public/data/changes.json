@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "date": "2026-12-13",
  "previous_date": "2026-12-12",
- "generated_at": "2026-12-13T21:30:02Z",
+ "generated_at": "2026-12-13T21:43:51Z",
  "new_models": [
   {
    "model_id": "gpt-6-3-astra",
