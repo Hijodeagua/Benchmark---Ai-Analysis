@@ -6,7 +6,7 @@ import re
 from datetime import date, timedelta
 
 from pipeline import spotlight, tiers
-from pipeline.config import DOMAINS, FEED_INFO, LOWER_IS_BETTER, SCHEMA_VERSION, SOURCES, STALE_FEED_DAYS
+from pipeline.config import DOMAINS, FEED_INFO, LOWER_IS_BETTER, SCHEMA_VERSION, SOURCES, STALE_FEED_DAYS, WEAK_FEED_TIER1_SHARE
 from pipeline.registry import Registry, Resolution, provisional_id, write_auto_report, write_unmatched_report
 
 SEED_ORDER = ("epoch", "aa")
@@ -132,7 +132,10 @@ def build_snapshot(payloads: dict, statuses: dict, data_date: str, generated_at:
         if top:
             cutoff = (date.fromisoformat(top) - timedelta(days=STALE_FEED_DAYS)).isoformat()
             stale = {f for f in present if newest[f] and newest[f] < cutoff}
-        voting = set(present) - stale
+        # A feed that puts most of its models in tier 1 cannot separate them; show it, don't count it.
+        weak = {f for f in present if feeds_out[f]["entries"] and
+                sum(e["tier"] == 1 for e in feeds_out[f]["entries"]) / len(feeds_out[f]["entries"]) > WEAK_FEED_TIER1_SHARE}
+        voting = set(present) - stale - weak
         zs = {f: _z(f) for f in present}
         per_model = {}
         for fid in present:
@@ -140,6 +143,8 @@ def build_snapshot(payloads: dict, statuses: dict, data_date: str, generated_at:
                 per_model.setdefault(e["model_id"], {})[fid] = {"tier": e["tier"], "method": feeds_out[fid]["method"]}
         entries = []
         for mid, by_feed in per_model.items():
+            if not set(by_feed) - weak:
+                continue  # only scored by feeds where most models tie: no meaningful domain tier
             t, support = tiers.combine(by_feed, voting)
             zv = [zs[f][mid] for f in by_feed if f in voting and mid in zs[f]] or \
                  [zs[f][mid] for f in by_feed if mid in zs[f]]
@@ -160,7 +165,7 @@ def build_snapshot(payloads: dict, statuses: dict, data_date: str, generated_at:
                 leaders[fid] = max(ents, key=key)["model_id"]
         domains_out.append({"id": d["id"], "name": d["name"], "status": d["status"],
                             "feeds": d["feeds"], "feeds_with_data": present,
-                            "stale_feeds": sorted(stale),
+                            "stale_feeds": sorted(stale), "weak_feeds": sorted(weak - stale),
                             "entries": entries, "top_point_estimate": leaders})
 
     # ---- history ----

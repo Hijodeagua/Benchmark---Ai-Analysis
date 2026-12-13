@@ -121,3 +121,5 @@ SCHEMA_VERSION = "1.0"
 # A feed whose newest scored model is this many days older than the newest model
 # scored by any feed in the same domain is shown but does not vote on domain tiers.
 STALE_FEED_DAYS = 90
+# A feed that puts more than this share of its models in tier 1 is shown but does not vote.
+WEAK_FEED_TIER1_SHARE = 0.5
