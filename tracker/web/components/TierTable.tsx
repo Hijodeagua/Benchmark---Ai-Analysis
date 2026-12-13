@@ -17,7 +17,9 @@ export default function TierTable({ data, domain, keep }: { data: Latest; domain
   return (
     <div className="card">
       <p className="muted">
-        Each score shows a 90% interval (±). Tier counts as supported when a source puts the model in that tier.
+        Each score shows a 90% interval (±). A model's tier is the average of its source tiers, rounded. Within a tier,
+        models scored by more sources come first, then by average score. Tier counts as supported when a source puts the model in that tier.
+        {(domain.stale_feeds ?? []).length > 0 && <> Not counted toward tiers because they have not scored recent models: {(domain.stale_feeds ?? []).map((f) => data.feeds[f].label).join(", ")}.</>}
         {banded.length > 0 && <> Sources marked “no uncertainty available” are tiered by score bands instead.</>}
       </p>
       <div className="scroll">
@@ -31,6 +33,7 @@ export default function TierTable({ data, domain, keep }: { data: Latest; domain
                 <th key={f} className="num">
                   {data.feeds[f].label}
                   {data.feeds[f].method === "bands" ? " (no uncertainty available)" : ""}
+                  {(domain.stale_feeds ?? []).includes(f) ? " (not counted: no recent models)" : ""}
                   <br /><span className="muted">{data.sources[data.feeds[f].source].name}, {sourceDate(data, f)}</span>
                 </th>
               ))}

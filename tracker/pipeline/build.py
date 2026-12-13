@@ -1,10 +1,12 @@
 """Turn source payloads into one snapshot dict (the shape of latest.json)."""
 from __future__ import annotations
 
+import math
 import re
+from datetime import date, timedelta
 
 from pipeline import spotlight, tiers
-from pipeline.config import DOMAINS, FEED_INFO, LOWER_IS_BETTER, SCHEMA_VERSION, SOURCES
+from pipeline.config import DOMAINS, FEED_INFO, LOWER_IS_BETTER, SCHEMA_VERSION, SOURCES, STALE_FEED_DAYS
 from pipeline.registry import Registry, Resolution, provisional_id, write_auto_report, write_unmatched_report
 
 SEED_ORDER = ("epoch", "aa")
@@ -75,30 +77,6 @@ def build_snapshot(payloads: dict, statuses: dict, data_date: str, generated_at:
                              "tier": tmap[e["id"]], "source_name": e["source_name"]} for e in entries],
             }
 
-    # ---- domains ----
-    domains_out = []
-    for d in DOMAINS:
-        present = [f for f in d["feeds"] if f in feeds_out]
-        per_model = {}
-        for fid in present:
-            for e in feeds_out[fid]["entries"]:
-                per_model.setdefault(e["model_id"], {})[fid] = {"tier": e["tier"], "method": feeds_out[fid]["method"]}
-        entries = []
-        for mid, by_feed in per_model.items():
-            t, support = tiers.combine(by_feed)
-            entries.append({"model_id": mid, "tier": t, "support": support,
-                            "feeds": {f: v["tier"] for f, v in by_feed.items()}})
-        entries.sort(key=lambda e: (e["tier"], -e["support"]["agree"], e["model_id"]))
-        leaders = {}
-        for fid in present:
-            if feeds_out[fid]["entries"]:
-                ents = feeds_out[fid]["entries"]
-                key = (lambda e: e["score"]) if feeds_out[fid]["higher_is_better"] else (lambda e: -e["score"])
-                leaders[fid] = max(ents, key=key)["model_id"]
-        domains_out.append({"id": d["id"], "name": d["name"], "status": d["status"],
-                            "feeds": d["feeds"], "feeds_with_data": present,
-                            "entries": entries, "top_point_estimate": leaders})
-
     # ---- models (only those that appear somewhere) ----
     used = {e["model_id"] for f in feeds_out.values() for e in f["entries"]}
     prices = {}
@@ -128,6 +106,62 @@ def build_snapshot(payloads: dict, statuses: dict, data_date: str, generated_at:
     for m in models.values():
         if m["provisional"] and m["lab"]:
             m["lab"] = canon_lab.get(re.sub(r"[^a-z0-9]", "", m["lab"].lower()), m["lab"])
+
+    # ---- domains ----
+    def _rel(mid):
+        return (models.get(mid) or {}).get("release_date") or ""
+
+    def _z(fid):
+        f = feeds_out[fid]
+        sc = [e["score"] for e in f["entries"]]
+        if len(sc) < 2:
+            return {}
+        if FEED_INFO.get(fid, {}).get("log"):
+            sc = [math.log(max(x, 1e-9)) for x in sc]
+        mu = sum(sc) / len(sc)
+        sd = (sum((x - mu) ** 2 for x in sc) / len(sc)) ** 0.5 or 1.0
+        sign = 1 if f["higher_is_better"] else -1
+        return {e["model_id"]: sign * (x - mu) / sd for e, x in zip(f["entries"], sc)}
+
+    domains_out = []
+    for d in DOMAINS:
+        present = [f for f in d["feeds"] if f in feeds_out]
+        newest = {f: max((_rel(e["model_id"]) for e in feeds_out[f]["entries"]), default="") for f in present}
+        top = max(newest.values(), default="")
+        stale = set()
+        if top:
+            cutoff = (date.fromisoformat(top) - timedelta(days=STALE_FEED_DAYS)).isoformat()
+            stale = {f for f in present if newest[f] and newest[f] < cutoff}
+        voting = set(present) - stale
+        zs = {f: _z(f) for f in present}
+        per_model = {}
+        for fid in present:
+            for e in feeds_out[fid]["entries"]:
+                per_model.setdefault(e["model_id"], {})[fid] = {"tier": e["tier"], "method": feeds_out[fid]["method"]}
+        entries = []
+        for mid, by_feed in per_model.items():
+            t, support = tiers.combine(by_feed, voting)
+            zv = [zs[f][mid] for f in by_feed if f in voting and mid in zs[f]] or \
+                 [zs[f][mid] for f in by_feed if mid in zs[f]]
+            entries.append({"model_id": mid, "tier": t, "support": support,
+                            "feeds": {f: v["tier"] for f, v in by_feed.items()},
+                            "_z": sum(zv) / len(zv) if zv else 0.0,
+                            "_cov": sum(1 for f in by_feed if f in voting)})
+        # Within a tier: models covered by more voting feeds first, then lower mean
+        # feed tier, then higher average standardized score.
+        entries.sort(key=lambda e: (e["tier"], -e["_cov"], e["support"]["mean_tier"], -e["_z"], e["model_id"]))
+        for e in entries:
+            e.pop("_z"); e.pop("_cov")
+        leaders = {}
+        for fid in present:
+            if feeds_out[fid]["entries"]:
+                ents = feeds_out[fid]["entries"]
+                key = (lambda e: e["score"]) if feeds_out[fid]["higher_is_better"] else (lambda e: -e["score"])
+                leaders[fid] = max(ents, key=key)["model_id"]
+        domains_out.append({"id": d["id"], "name": d["name"], "status": d["status"],
+                            "feeds": d["feeds"], "feeds_with_data": present,
+                            "stale_feeds": sorted(stale),
+                            "entries": entries, "top_point_estimate": leaders})
 
     # ---- history ----
     history = {}

@@ -76,19 +76,21 @@ def assign(entries: list[dict], higher_is_better: bool = True, log_scale: bool =
     return tiers_by_bands(entries, higher_is_better=higher_is_better, log_scale=log_scale), "bands"
 
 
-def combine(by_feed: dict[str, dict]) -> tuple[int, dict]:
+def combine(by_feed: dict[str, dict], voting: set[str] | None = None) -> tuple[int, dict]:
     """Domain-level tier for one model from its per-feed tiers.
 
-    Returns (tier, support). The domain tier is the most common tier among
-    feeds that measure uncertainty (ties go to the better tier); if no such
-    feed covers the model, the same rule over band-based feeds. `support`
-    says how many feeds put the model in that tier out of how many cover it.
+    Returns (tier, support). The domain tier is the mean of the per-feed tiers,
+    rounded to the nearest tier (exact halves go to the better tier), over
+    feeds that measure uncertainty; if none covers the model, over band-based
+    feeds. Feeds not in `voting` (stale feeds) are shown but do not vote,
+    unless they are the only feeds covering the model. `support` says how many
+    covering feeds put the model in that tier out of how many cover it.
     """
-    unc = {f: v for f, v in by_feed.items() if v["method"] == "uncertainty"}
-    pool = unc or by_feed
-    counts = {}
-    for v in pool.values():
-        counts[v["tier"]] = counts.get(v["tier"], 0) + 1
-    tier = min(counts, key=lambda t: (-counts[t], t))
+    vote = {f: v for f, v in by_feed.items() if voting is None or f in voting} or by_feed
+    unc = {f: v for f, v in vote.items() if v["method"] == "uncertainty"}
+    pool = unc or vote
+    mean = sum(v["tier"] for v in pool.values()) / len(pool)
+    tier = int(mean + 0.5) if mean % 1 != 0.5 else int(mean)
     agree = sum(1 for v in by_feed.values() if v["tier"] == tier)
-    return tier, {"agree": agree, "total": len(by_feed), "uncertainty_feeds": len(unc)}
+    return tier, {"agree": agree, "total": len(by_feed), "uncertainty_feeds": len(unc),
+                  "mean_tier": round(mean, 3)}

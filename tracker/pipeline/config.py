@@ -117,3 +117,7 @@ FEED_INFO = {
 }
 
 SCHEMA_VERSION = "1.0"
+
+# A feed whose newest scored model is this many days older than the newest model
+# scored by any feed in the same domain is shown but does not vote on domain tiers.
+STALE_FEED_DAYS = 90

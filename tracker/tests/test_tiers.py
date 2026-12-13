@@ -53,5 +53,20 @@ def test_combine_support():
     t, sup = tiers.combine({"f1": {"tier": 1, "method": "uncertainty"},
                             "f2": {"tier": 2, "method": "uncertainty"},
                             "f3": {"tier": 2, "method": "bands"}})
-    assert t == 1  # tie between 1 and 2 among uncertainty feeds -> better tier
-    assert sup == {"agree": 1, "total": 3, "uncertainty_feeds": 2}
+    assert t == 1  # mean 1.5 among uncertainty feeds -> exact half goes to the better tier
+    assert sup == {"agree": 1, "total": 3, "uncertainty_feeds": 2, "mean_tier": 1.5}
+
+
+def test_combine_split_sources_do_not_lift_to_tier_1():
+    t, _ = tiers.combine({"f1": {"tier": 4, "method": "uncertainty"},
+                          "f2": {"tier": 1, "method": "uncertainty"}})
+    assert t == 2  # mean 2.5 -> 2, not tier 1 from a single favourable source
+
+
+def test_combine_stale_feed_does_not_vote():
+    by = {"fresh1": {"tier": 4, "method": "uncertainty"},
+          "fresh2": {"tier": 1, "method": "uncertainty"},
+          "stale": {"tier": 1, "method": "uncertainty"}}
+    assert tiers.combine(by)[0] == 2
+    assert tiers.combine(by, voting={"fresh1", "fresh2"})[0] == 2
+    assert tiers.combine({"stale": {"tier": 1, "method": "uncertainty"}}, voting={"fresh1"})[0] == 1

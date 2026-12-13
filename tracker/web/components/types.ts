@@ -18,7 +18,8 @@ export type DomainEntry = {
 };
 export type Domain = {
   id: string; name: string; status: "active" | "placeholder"; feeds: string[];
-  feeds_with_data: string[]; entries: DomainEntry[]; top_point_estimate: Record<string, string>;
+  feeds_with_data: string[];
+  stale_feeds?: string[]; entries: DomainEntry[]; top_point_estimate: Record<string, string>;
 };
 export type PricePoint = { input: number | null; output: number | null; blended: number | null; tps: number | null };
 export type HistoryRow = { date: string; group: string; best: number; model: string };
