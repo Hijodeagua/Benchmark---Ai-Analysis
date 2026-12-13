@@ -1,10 +1,424 @@
 {
  "schema_version": "1.0",
- "date": "2026-12-12",
- "previous_date": "2026-12-11",
- "generated_at": "2026-12-12T22:17:30Z",
+ "date": "2026-12-13",
+ "previous_date": "2026-12-12",
+ "generated_at": "2026-12-13T01:22:24Z",
  "new_models": [],
- "tier_changes": [],
+ "tier_changes": [
+  {
+   "domain": "agentic",
+   "model_id": "claude-fable-5",
+   "name": "Claude Fable 5",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "claude-fable-5-1",
+   "name": "Claude Fable 5.1",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "claude-haiku-5-5",
+   "name": "Claude Haiku 5.5",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "claude-opus-4-6",
+   "name": "Claude Opus 4.6",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "claude-opus-4-7",
+   "name": "Claude Opus 4.7",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "claude-opus-5",
+   "name": "Claude Opus 5",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "claude-sonnet-5",
+   "name": "Claude Sonnet 5",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "claude-sonnet-5-5",
+   "name": "Claude Sonnet 5.5",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "deepseek-v4-pro-0813",
+   "name": "DeepSeek V4 Pro 0813",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "gemini-3-1-pro",
+   "name": "Gemini 3.1 Pro",
+   "from": 4,
+   "to": 3
+  },
+  {
+   "domain": "agentic",
+   "model_id": "gemini-3-6-flash",
+   "name": "Gemini 3.6 Flash",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "gemini-3-7-flash",
+   "name": "Gemini 3.7 Flash",
+   "from": 1,
+   "to": 3
+  },
+  {
+   "domain": "agentic",
+   "model_id": "gemini-3-8-flash",
+   "name": "Gemini 3.8 Flash",
+   "from": 1,
+   "to": 3
+  },
+  {
+   "domain": "agentic",
+   "model_id": "gemini-4-argon",
+   "name": "Gemini 4 Argon",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "glm-5-2",
+   "name": "GLM-5.2",
+   "from": 1,
+   "to": 3
+  },
+  {
+   "domain": "agentic",
+   "model_id": "glm-5-3",
+   "name": "GLM-5.3",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "glm-5-3-flash",
+   "name": "GLM-5.3-Flash",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "gpt-5",
+   "name": "GPT-5",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "gpt-5-4",
+   "name": "GPT-5.4",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "gpt-5-5",
+   "name": "GPT-5.5",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "gpt-5-6-luna",
+   "name": "GPT-5.6 Luna",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "gpt-5-6-sol",
+   "name": "GPT-5.6 Sol",
+   "from": 4,
+   "to": 3
+  },
+  {
+   "domain": "agentic",
+   "model_id": "gpt-5-6-terra",
+   "name": "GPT-5.6 Terra",
+   "from": 1,
+   "to": 3
+  },
+  {
+   "domain": "agentic",
+   "model_id": "gpt-6-1-sol",
+   "name": "GPT-6.1 Sol",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "gpt-6-1-terra",
+   "name": "GPT-6.1 Terra",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "gpt-6-2-astra",
+   "name": "GPT-6.2 Astra",
+   "from": 2,
+   "to": 3
+  },
+  {
+   "domain": "agentic",
+   "model_id": "gpt-6-2-sol",
+   "name": "GPT-6.2 Sol",
+   "from": 2,
+   "to": 3
+  },
+  {
+   "domain": "agentic",
+   "model_id": "gpt-6-astra",
+   "name": "GPT-6 Astra",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "gpt-6-luna",
+   "name": "GPT-6 Luna",
+   "from": 4,
+   "to": 3
+  },
+  {
+   "domain": "agentic",
+   "model_id": "gpt-6-sol",
+   "name": "GPT-6 Sol",
+   "from": 1,
+   "to": 3
+  },
+  {
+   "domain": "agentic",
+   "model_id": "grok-4-6",
+   "name": "Grok 4.6",
+   "from": 1,
+   "to": 3
+  },
+  {
+   "domain": "agentic",
+   "model_id": "grok-4-7",
+   "name": "Grok 4.7",
+   "from": 1,
+   "to": 3
+  },
+  {
+   "domain": "agentic",
+   "model_id": "inkling",
+   "name": "Inkling",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "inkling-2-small",
+   "name": "Inkling 2 Small",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "inkling-small",
+   "name": "Inkling-Small",
+   "from": 2,
+   "to": 3
+  },
+  {
+   "domain": "agentic",
+   "model_id": "kimi-k3",
+   "name": "Kimi K3",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "kimi-k3-1-pro",
+   "name": "Kimi K3.1 Pro",
+   "from": 1,
+   "to": 3
+  },
+  {
+   "domain": "agentic",
+   "model_id": "mimo-v2-5-pro",
+   "name": "MiMo-V2.5-Pro",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "mimo-v2-6-flash",
+   "name": "MiMo-V2.6 Flash",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "mimo-v2-6-pro",
+   "name": "MiMo-V2.6 Pro",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "minimax-m3",
+   "name": "MiniMax-M3",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "qwen-3-8-27b",
+   "name": "Qwen 3.8 27B",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "agentic",
+   "model_id": "qwen3-7-max",
+   "name": "Qwen3.7-Max",
+   "from": 4,
+   "to": 3
+  },
+  {
+   "domain": "agentic",
+   "model_id": "qwen3-7-plus",
+   "name": "Qwen3.7-Plus",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "coding",
+   "model_id": "claude-fable-5",
+   "name": "Claude Fable 5",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "coding",
+   "model_id": "claude-fable-5-2",
+   "name": "Claude Fable 5.2",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "coding",
+   "model_id": "claude-opus-4",
+   "name": "Claude Opus 4",
+   "from": 3,
+   "to": 4
+  },
+  {
+   "domain": "coding",
+   "model_id": "claude-opus-4-6",
+   "name": "Claude Opus 4.6",
+   "from": 2,
+   "to": 3
+  },
+  {
+   "domain": "coding",
+   "model_id": "claude-opus-4-7",
+   "name": "Claude Opus 4.7",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "coding",
+   "model_id": "claude-sonnet-5-5",
+   "name": "Claude Sonnet 5.5",
+   "from": 2,
+   "to": 3
+  },
+  {
+   "domain": "coding",
+   "model_id": "gemini-4-argon",
+   "name": "Gemini 4 Argon",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "coding",
+   "model_id": "gemini-4-carbon",
+   "name": "Gemini 4 Carbon",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "coding",
+   "model_id": "gpt-5-5",
+   "name": "GPT-5.5",
+   "from": 1,
+   "to": 4
+  },
+  {
+   "domain": "coding",
+   "model_id": "gpt-6-1-terra",
+   "name": "GPT-6.1 Terra",
+   "from": 2,
+   "to": 3
+  },
+  {
+   "domain": "coding",
+   "model_id": "gpt-6-2-astra",
+   "name": "GPT-6.2 Astra",
+   "from": 2,
+   "to": 3
+  },
+  {
+   "domain": "coding",
+   "model_id": "kimi-k3-1-pro",
+   "name": "Kimi K3.1 Pro",
+   "from": 2,
+   "to": 3
+  },
+  {
+   "domain": "coding",
+   "model_id": "mimo-v2-6-pro",
+   "name": "MiMo-V2.6 Pro",
+   "from": 2,
+   "to": 3
+  },
+  {
+   "domain": "coding",
+   "model_id": "muse-spark-1-2",
+   "name": "Muse Spark 1.2",
+   "from": 2,
+   "to": 3
+  },
+  {
+   "domain": "coding",
+   "model_id": "muse-wonder",
+   "name": "Muse Wonder",
+   "from": 2,
+   "to": 3
+  }
+ ],
  "price_changes": [],
  "new_leaders": [],
  "sources_failed": [
@@ -17,7 +431,7 @@
  ],
  "counts": {
   "new_models": 0,
-  "tier_changes": 0,
+  "tier_changes": 59,
   "price_changes": 0,
   "new_leaders": 0,
   "sources_failed": 1
