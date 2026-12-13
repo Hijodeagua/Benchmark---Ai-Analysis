@@ -27,10 +27,10 @@ S.headers["User-Agent"] = UA
 LAST = {}
 
 
-def get(url, params=None, tries=4):
+def get(url, params=None, tries=4, timeout=60):
     for k in range(tries):
         try:
-            r = S.get(url, params=params, timeout=60)
+            r = S.get(url, params=params, timeout=timeout)
             LAST["status"] = r.status_code
             LAST["body"] = r.text[:200].replace("\n", " ")
             if r.status_code == 200:
@@ -84,7 +84,7 @@ def to_text(fragment: str) -> str:
 _ARCHIVE = {}
 
 
-def substack_posts(host, start, end, log, span):
+def substack_posts(host, start, end, log, span, windows=()):
     """Archive listing (fetched once per host, newest first), then full posts in the window.
 
     If Substack refuses the request (it serves a Cloudflare challenge to GitHub's
@@ -97,7 +97,7 @@ def substack_posts(host, start, end, log, span):
             _ARCHIVE[host] = ("api", listing)
         else:
             log.append(f"{host}: live listing stops at {oldest[:10]}, short of {span[0]}; using Internet Archive copies")
-            _ARCHIVE[host] = ("wayback", _wayback_posts(host, span, log))
+            _ARCHIVE[host] = ("wayback", _wayback_posts(host, span, log, windows))
     how, items = _ARCHIVE[host]
     if how == "wayback":
         return [p for p in items if start <= p["published"][:10] <= end]
@@ -160,14 +160,14 @@ def _parse_substack_page(page):
     return meta, to_text("".join(p.body))
 
 
-def _wayback_posts(host, span, log):
+def _wayback_posts(host, span, log, windows=()):
     """Lists archived /p/ pages via the Wayback CDX API, keeps the ones first captured
-    inside the study span (plus 45 days for late captures), and reads each archived page."""
+    inside a launch window (plus 45 days for late captures), and reads each archived page."""
     lo, hi = span
     hi_cap = (date.fromisoformat(hi) + timedelta(days=45)).isoformat()
     r = get("https://web.archive.org/cdx/search/cdx",
             {"url": f"{host}/p/", "matchType": "prefix", "output": "json", "fl": "urlkey,timestamp,original",
-             "filter": "statuscode:200", "from": lo.replace("-", ""), "to": hi_cap.replace("-", "")})
+             "filter": "statuscode:200", "collapse": "urlkey", "from": lo.replace("-", ""), "to": hi_cap.replace("-", "")})
     if r is None:
         log.append(f"{host}: wayback CDX request failed (status {LAST.get('status')}: {LAST.get('body')})")
         return []
@@ -178,10 +178,17 @@ def _wayback_posts(host, span, log):
             continue
         if slug not in first or ts < first[slug][0]:
             first[slug] = (ts, orig)
-    log.append(f"{host}: wayback lists {len(first)} archived post pages first captured {lo} to {hi_cap}")
+    def near(ts):
+        d = f"{ts[:4]}-{ts[4:6]}-{ts[6:8]}"
+        return not windows or any(a <= d <= (date.fromisoformat(b) + timedelta(days=45)).isoformat() for a, b in windows)
+    cands = sorted(((sl, v) for sl, v in first.items() if near(v[0])), key=lambda kv: kv[1][0])
+    log.append(f"{host}: wayback lists {len(first)} archived post pages, {len(cands)} first captured near a launch window")
+    print(log[-1], flush=True)
     out = []
-    for slug, (ts, orig) in sorted(first.items(), key=lambda kv: kv[1][0]):
-        r = get(f"https://web.archive.org/web/{ts}id_/{orig}")
+    for i, (slug, (ts, orig)) in enumerate(cands, 1):
+        if i % 25 == 0:
+            print(f"{host}: {i}/{len(cands)} archived pages read", flush=True)
+        r = get(f"https://web.archive.org/web/{ts}id_/{orig}", tries=2, timeout=30)
         time.sleep(1.5)
         if r is None:
             log.append(f"{host}: wayback copy of {slug} not fetched (status {LAST.get('status')})")
@@ -302,7 +309,7 @@ def main(cfg_path, out_dir):
         posts = []
         for L in cfg["launches"]:
             s, e = windows[L["launch_id"]]
-            got = substack_posts(W["host"], s, e, log, span) if W["kind"] == "substack" else willison_posts(s, e, log)
+            got = substack_posts(W["host"], s, e, log, span, list(windows.values())) if W["kind"] == "substack" else willison_posts(s, e, log)
             log.append(f"{W['id']} {L['launch_id']}: {len(got)} posts in window")
             for p in got:
                 hits = matches(p["title"] + "\n" + p["text"], L)
