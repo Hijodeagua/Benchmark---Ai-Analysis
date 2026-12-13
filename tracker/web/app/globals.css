@@ -43,3 +43,7 @@ a { color: var(--accent); }
 .hero h2 { font-size: 1.3rem; }
 ul.links { padding-left: 18px; margin: 4px 0; }
 ul.links li { margin: 4px 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.chips button { font-size: 0.85rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
+.chips button[aria-pressed="true"] { border-color: var(--fg); }
+.chips .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }

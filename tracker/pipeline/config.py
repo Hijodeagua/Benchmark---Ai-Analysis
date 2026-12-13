@@ -125,3 +125,11 @@ SCHEMA_VERSION = "1.0"
 STALE_FEED_DAYS = 90
 # A feed that puts more than this share of its models in tier 1 is shown but does not vote.
 WEAK_FEED_TIER1_SHARE = 0.5
+# One display name per lab (keys: lowercase, alphanumerics only).
+LAB_ALIASES = {
+    "google": "Google DeepMind", "googledeepmind": "Google DeepMind", "meta": "Meta AI", "metaai": "Meta AI",
+    "mistral": "Mistral AI", "mistralai": "Mistral AI", "moonshot": "Moonshot AI", "moonshotai": "Moonshot AI",
+    "alibaba": "Alibaba (Qwen)", "qwen": "Alibaba (Qwen)", "alibabaqwen": "Alibaba (Qwen)", "zai": "Z.ai (Zhipu AI)",
+    "zaizhipuai": "Z.ai (Zhipu AI)", "deepseek": "DeepSeek", "deepseekai": "DeepSeek", "xai": "xAI",
+    "allenai": "Ai2", "ai2": "Ai2", "nvidia": "Nvidia", "amazon": "Amazon", "minimax": "MiniMax",
+}

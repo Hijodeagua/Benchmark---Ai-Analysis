@@ -5,7 +5,7 @@ import type { Changes, Latest } from "./types";
 import TierTable from "./TierTable";
 import ChangesPanel from "./ChangesPanel";
 import NewestModel from "./NewestModel";
-import { PriceScatter, DateScatter, HistoryLines } from "./Charts";
+import { PriceScatter, DateScatter, HistoryLines, SERIES } from "./Charts";
 import Footer from "./Footer";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -18,6 +18,8 @@ export default function Dashboard() {
   const [lab, setLab] = useState("all");
   const [weights, setWeights] = useState("all");
   const [feedId, setFeedId] = useState<string | null>(null);
+  const [since, setSince] = useState("all");
+  const [highlight, setHighlight] = useState<string[]>(["Anthropic", "OpenAI", "Google DeepMind"]);
 
   useEffect(() => {
     Promise.all([
@@ -38,6 +40,18 @@ export default function Dashboard() {
     return [...s].sort((a, b) => a.localeCompare(b));
   }, [data, domain]);
 
+  const chipLabs = useMemo(() => {
+    if (!data || !domain) return [] as string[];
+    const seen: string[] = [];
+    for (const e of domain.entries) {
+      const l = data.models[e.model_id]?.lab;
+      if (l && !seen.includes(l)) seen.push(l);
+      if (seen.length >= 8) break;
+    }
+    for (const l of ["Alibaba (Qwen)", "Moonshot AI"]) if (!seen.includes(l) && labs.includes(l)) seen.push(l);
+    return seen;
+  }, [data, domain, labs]);
+
   if (error) return <main><p>Could not load data: {error}</p></main>;
   if (!data || !changes || !domain) return <main><p className="muted">Loading…</p></main>;
 
@@ -47,6 +61,11 @@ export default function Dashboard() {
     if (lab !== "all" && m.lab !== lab) return false;
     if (weights === "open" && m.open_weights !== true) return false;
     if (weights === "closed" && m.open_weights !== false) return false;
+    if (since !== "all") {
+      const cut = new Date(data.data_date);
+      cut.setMonth(cut.getMonth() - Number(since));
+      if (!m.release_date || m.release_date < cut.toISOString().slice(0, 10)) return false;
+    }
     return true;
   };
 
@@ -84,6 +103,14 @@ export default function Dashboard() {
             <option value="closed">Closed weights</option>
           </select>
         </label>
+        <label>Released
+          <select value={since} onChange={(e) => setSince(e.target.value)}>
+            <option value="all">Any time</option>
+            <option value="3">Last 3 months</option>
+            <option value="6">Last 6 months</option>
+            <option value="12">Last 12 months</option>
+          </select>
+        </label>
       </div>
 
       {domain.feeds_with_data.length === 0 ? (
@@ -104,9 +131,18 @@ export default function Dashboard() {
               </label>
             </div>
           )}
-          <PriceScatter data={data} feedId={activeFeed} keep={keep} />
-          <DateScatter data={data} feedId={activeFeed} keep={keep} />
-          <HistoryLines data={data} domain={domain} />
+          <div className="chips" role="group" aria-label="Labs to color (up to 3)">
+            <span className="muted">Color:</span>
+            {chipLabs.map((l) => (
+              <button key={l} aria-pressed={highlight.includes(l)} onClick={() => setHighlight((h) =>
+                h.includes(l) ? h.filter((x) => x !== l) : [...h, l].slice(-3))}>
+                {highlight.includes(l) && <span className="dot" style={{ background: SERIES[highlight.indexOf(l)] }} />}{l}
+              </button>
+            ))}
+          </div>
+          <PriceScatter data={data} feedId={activeFeed} keep={keep} highlight={highlight} />
+          <DateScatter data={data} feedId={activeFeed} keep={keep} highlight={highlight} />
+          <HistoryLines data={data} domain={domain} highlight={highlight} />
         </>
       )}
 

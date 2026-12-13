@@ -6,7 +6,7 @@ import re
 from datetime import date, timedelta
 
 from pipeline import spotlight, tiers
-from pipeline.config import DOMAINS, FEED_INFO, LOWER_IS_BETTER, SCHEMA_VERSION, SOURCES, STALE_FEED_DAYS, WEAK_FEED_TIER1_SHARE
+from pipeline.config import DOMAINS, FEED_INFO, LOWER_IS_BETTER, SCHEMA_VERSION, SOURCES, STALE_FEED_DAYS, WEAK_FEED_TIER1_SHARE, LAB_ALIASES
 from pipeline.registry import Registry, Resolution, provisional_id, write_auto_report, write_unmatched_report
 
 SEED_ORDER = ("epoch", "aa")
@@ -106,6 +106,8 @@ def build_snapshot(payloads: dict, statuses: dict, data_date: str, generated_at:
     for m in models.values():
         if m["provisional"] and m["lab"]:
             m["lab"] = canon_lab.get(re.sub(r"[^a-z0-9]", "", m["lab"].lower()), m["lab"])
+        if m["lab"]:
+            m["lab"] = LAB_ALIASES.get(re.sub(r"[^a-z0-9]", "", m["lab"].lower()), m["lab"])
 
     # ---- domains ----
     def _rel(mid):

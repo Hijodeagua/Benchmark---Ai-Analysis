@@ -7,24 +7,20 @@ import {
 import type { Domain, Latest } from "./types";
 import { fmtScore, priceOf, sourceDate, sourceName } from "./format";
 
-// Validated categorical palette (dataviz reference instance). Scatter uses at most
-// three hues plus grey "Other" so every pair stays distinguishable.
-const SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
+// Validated categorical palette (dataviz reference instance). Charts color at most
+// three labs (the first three slots pass all-pairs checks); everything else is grey.
+export const SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
 const OTHER = "#9a9a9a";
 const AXIS = { fontSize: 11, fill: "currentColor" };
 
 type Pt = { x: number; y: number; name: string; lab: string };
 
-function topGroups(points: Pt[], n: number): string[] {
-  const best: Record<string, number> = {};
-  for (const p of points) best[p.lab] = Math.max(best[p.lab] ?? -Infinity, p.y);
-  return Object.keys(best).sort((a, b) => best[b] - best[a]).slice(0, n);
-}
+const histKey = (lab: string) => lab.toLowerCase().replace(/[^a-z0-9]/g, "");
 
 function byGroup(points: Pt[], groups: string[]) {
   const out: { name: string; color: string; pts: Pt[] }[] = groups.map((g, i) => ({
     name: g, color: SERIES[i], pts: points.filter((p) => p.lab === g),
-  }));
+  })).filter((g) => g.pts.length > 0);
   const rest = points.filter((p) => !groups.includes(p.lab));
   if (rest.length) out.push({ name: "Other labs", color: OTHER, pts: rest });
   return out;
@@ -50,12 +46,13 @@ function ScatterTip({ active, payload, fmtX, fmtY }: {
   );
 }
 
-function ScatterBlock({ title, points, xLabel, yLabel, fmtX, fmtY, xScale, xDomain, xTicks, caption }: {
+function ScatterBlock({ title, points, xLabel, yLabel, fmtX, fmtY, xScale, xDomain, xTicks, caption, highlight }: {
+  highlight: string[];
   title: string; points: Pt[]; xLabel: string; yLabel: string; fmtX: (v: number) => string;
   fmtY: (v: number) => string; xScale: "log" | "time"; xDomain: [number, number]; xTicks?: number[];
   caption: React.ReactNode;
 }) {
-  const groups = byGroup(points, topGroups(points, 3));
+  const groups = byGroup(points, highlight);
   return (
     <section className="card">
       <h3 style={{ marginTop: 0 }}>{title}</h3>
@@ -82,7 +79,7 @@ function ScatterBlock({ title, points, xLabel, yLabel, fmtX, fmtY, xScale, xDoma
   );
 }
 
-export function PriceScatter({ data, feedId, keep }: { data: Latest; feedId: string; keep: (m: string) => boolean }) {
+export function PriceScatter({ data, feedId, keep, highlight }: { data: Latest; feedId: string; keep: (m: string) => boolean; highlight: string[] }) {
   const feed = data.feeds[feedId];
   const points: Pt[] = feed.entries.flatMap((e) => {
     const price = priceOf(data, e.model_id);
@@ -99,7 +96,7 @@ export function PriceScatter({ data, feedId, keep }: { data: Latest; feedId: str
   for (let t = lo; t <= hi; t *= 10) ticks.push(t);
   const priceSrc = data.sources.aa?.status === "ok" || data.sources.aa?.last_success ? "aa" : "openrouter";
   return (
-    <ScatterBlock title="Score against price" points={points}
+    <ScatterBlock title="Score against price" points={points} highlight={highlight}
       xLabel="Price, US dollars per million tokens (log scale)" yLabel={feed.metric}
       fmtX={(v) => `$${v < 1 ? v.toFixed(2) : v.toFixed(0)}`} fmtY={(v) => fmtScore(feed, v)}
       xScale="log" xDomain={[lo, hi]} xTicks={ticks}
@@ -108,7 +105,7 @@ export function PriceScatter({ data, feedId, keep }: { data: Latest; feedId: str
   );
 }
 
-export function DateScatter({ data, feedId, keep }: { data: Latest; feedId: string; keep: (m: string) => boolean }) {
+export function DateScatter({ data, feedId, keep, highlight }: { data: Latest; feedId: string; keep: (m: string) => boolean; highlight: string[] }) {
   const feed = data.feeds[feedId];
   const points: Pt[] = feed.entries.flatMap((e) => {
     const m = data.models[e.model_id];
@@ -123,7 +120,7 @@ export function DateScatter({ data, feedId, keep }: { data: Latest; feedId: stri
   const xs = points.map((p) => p.x);
   const fmtDate = (v: number) => new Date(v).toISOString().slice(0, 7);
   return (
-    <ScatterBlock title="Score against release date" points={points}
+    <ScatterBlock title="Score against release date" points={points} highlight={highlight}
       xLabel="Release date" yLabel={feed.metric} fmtX={fmtDate} fmtY={(v) => fmtScore(feed, v)}
       xScale="time" xDomain={[Math.min(...xs), Math.max(...xs)]}
       caption={<Caption data={data} feedId={feedId}
@@ -131,7 +128,7 @@ export function DateScatter({ data, feedId, keep }: { data: Latest; feedId: stri
   );
 }
 
-export function HistoryLines({ data, domain }: { data: Latest; domain: Domain }) {
+export function HistoryLines({ data, domain, highlight }: { data: Latest; domain: Domain; highlight: string[] }) {
   const feeds = domain.feeds_with_data.filter((f) => data.history[f]);
   const [mode, setMode] = useState<"by_lab" | "by_weights">("by_lab");
   const [feedId, setFeedId] = useState<string | null>(null);
@@ -140,32 +137,31 @@ export function HistoryLines({ data, domain }: { data: Latest; domain: Domain })
   const { rows, groups } = useMemo(() => {
     if (!fid) return { rows: [], groups: [] as string[] };
     const h = data.history[fid][mode];
-    const last = h.length ? h[h.length - 1].date : "";
-    const latestBest: Record<string, number> = {};
-    for (const r of h) if (r.date === last) latestBest[r.group] = r.best;
-    const groups = mode === "by_weights" ? ["closed", "open"].filter((g) => h.some((r) => r.group === g))
-      : Object.keys(latestBest).sort((a, b) => latestBest[b] - latestBest[a]).slice(0, 5);
+    const keys = [...new Set(h.map((r) => r.group))];
+    const groups = mode === "by_weights" ? ["closed", "open"].filter((g) => keys.includes(g))
+      : highlight.map((l) => keys.find((k) => histKey(l).startsWith(k)) ?? "").filter(Boolean);
     const byDate: Record<string, Record<string, number | string>> = {};
     for (const r of h) {
       if (!groups.includes(r.group)) continue;
       (byDate[r.date] ??= { date: r.date })[r.group] = r.best;
     }
     return { rows: Object.values(byDate).sort((a, b) => String(a.date).localeCompare(String(b.date))), groups };
-  }, [data, fid, mode]);
+  }, [data, fid, mode, highlight]);
 
   if (!fid) {
     return <section className="card"><h3 style={{ marginTop: 0 }}>Best score over time</h3>
       <p className="muted">No history for this domain's sources yet.</p></section>;
   }
   const feed = data.feeds[fid];
-  const label = (g: string) => (mode === "by_weights" ? (g === "open" ? "Open weights" : "Closed weights") : g);
+  const label = (g: string) => (mode === "by_weights" ? (g === "open" ? "Open weights" : "Closed weights")
+    : highlight.find((l) => histKey(l).startsWith(g)) ?? g);
   return (
     <section className="card">
       <h3 style={{ marginTop: 0 }}>Best score over time</h3>
       <div className="controls">
         <label>Split
           <select value={mode} onChange={(e) => setMode(e.target.value as "by_lab" | "by_weights")}>
-            <option value="by_lab">By lab (five highest today)</option>
+            <option value="by_lab">Colored labs</option>
             <option value="by_weights">Open versus closed weights</option>
           </select>
         </label>
