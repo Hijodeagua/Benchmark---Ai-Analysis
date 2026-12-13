@@ -22,9 +22,9 @@ def coverage_report(launches, outcomes, tiers, adoption, top_labs, notes, today)
              "## Launches", "",
              f"- Included launches: {len(launches)} ({len(bf)} backfill, {len(launches) - len(bf)} prospective).",
              f"- Backfill launches whose day 90 has passed: {len(due)}.",
-             f"- Release date from the tracker registry: {(launches['release_date_source'] == 'registry').sum()}; "
-             f"from first Arena appearance: {(launches['release_date_source'] == 'arena_first_seen').sum()}.",
-             f"- By class (name heuristic, not yet reviewed): {launches['class'].value_counts().to_dict()}.",
+             f"- Release date source: {launches['release_date_source'].value_counts().to_dict()}.",
+             f"- By class: {launches['class'].value_counts().to_dict()} "
+             f"({int(launches['class_reviewed'].sum())} of {len(launches)} hand-reviewed).",
              f"- By release year: {launches['release_date'].str.slice(0, 4).value_counts().sort_index().to_dict()}.",
              "", "## Day-90 coverage by domain (overall scope, backfill launches with day 90 passed)", "",
              "| Domain | Snapshot available | Model rated in primary | Model rated in any source | Stale snapshot | Contested |",
