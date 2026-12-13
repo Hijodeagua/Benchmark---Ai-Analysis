@@ -157,6 +157,21 @@ def _parse_substack_page(page):
             meta = meta[0]
     except Exception:
         pass
+    if not isinstance(meta, dict):
+        meta = {}
+    if not meta.get("datePublished"):
+        # Newer page layouts drop the JSON-LD date; fall back to other date fields on the page.
+        for pat in (r'"datePublished"\s*:\s*"([^"]+)"', r'article:published_time"\s+content="([^"]+)"',
+                    r'content="([^"]+)"\s+property="article:published_time"', r'\\?"post_date\\?"\s*:\s*\\?"([0-9T:.\-+Z]+)',
+                    r'<time[^>]+datetime="([^"]+)"'):
+            m = re.search(pat, page)
+            if m:
+                meta["datePublished"] = m.group(1)
+                break
+    if not meta.get("headline"):
+        m = re.search(r'<meta[^>]+property="og:title"[^>]+content="([^"]*)"', page)
+        if m:
+            meta["headline"] = html.unescape(m.group(1))
     return meta, to_text("".join(p.body))
 
 
