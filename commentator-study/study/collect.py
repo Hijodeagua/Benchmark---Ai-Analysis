@@ -35,8 +35,10 @@ def get(url, params=None, tries=4):
             LAST["body"] = r.text[:200].replace("\n", " ")
             if r.status_code == 200:
                 return r
-            if r.status_code in (401, 403, 404):
+            if r.status_code in (400, 401, 403, 404):
                 return None
+            if r.status_code == 429:
+                time.sleep(30)
         except requests.RequestException as e:
             LAST["status"], LAST["body"] = "error", str(e)[:200]
         time.sleep(2 ** k)
@@ -82,15 +84,124 @@ def to_text(fragment: str) -> str:
 _ARCHIVE = {}
 
 
-def substack_posts(host, start, end, log):
-    """Archive listing (fetched once per host, newest first), then full posts in the window."""
+def substack_posts(host, start, end, log, span):
+    """Archive listing (fetched once per host, newest first), then full posts in the window.
+
+    If Substack refuses the request (it serves a Cloudflare challenge to GitHub's
+    runners), fall back to Internet Archive copies of the post pages (TW, 2026-12-13).
+    """
     if host not in _ARCHIVE:
-        _ARCHIVE[host] = _archive(host, log)
-    out = [p for p in _ARCHIVE[host] if start <= (p.get("post_date") or "")[:10] <= end]
+        listing = _archive(host, log)
+        oldest = min((p.get("post_date") or "9")[:10] for p in listing) if listing else "9"
+        if oldest <= span[0]:
+            _ARCHIVE[host] = ("api", listing)
+        else:
+            log.append(f"{host}: live listing stops at {oldest[:10]}, short of {span[0]}; using Internet Archive copies")
+            _ARCHIVE[host] = ("wayback", _wayback_posts(host, span, log))
+    how, items = _ARCHIVE[host]
+    if how == "wayback":
+        return [p for p in items if start <= p["published"][:10] <= end]
+    out = [p for p in items if start <= (p.get("post_date") or "")[:10] <= end]
     return _full_posts(host, out, log)
 
 
-def _archive(host, log, earliest="2025-01-01"):
+class _SubstackPage(HTMLParser):
+    """Pulls the post body (div.body.markup) and the JSON-LD metadata from a post page."""
+
+    def __init__(self):
+        super().__init__()
+        self.depth, self.body, self.ld, self.in_ld, self.done = 0, [], [], False, False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "script" and a.get("type") == "application/ld+json":
+            self.in_ld = True
+        if self.done:
+            return
+        if self.depth:
+            if tag == "div":
+                self.depth += 1
+            self.body.append(self.get_starttag_text() or "")
+        elif tag == "div" and {"body", "markup"} <= set((a.get("class") or "").split()):
+            self.depth = 1
+
+    def handle_startendtag(self, tag, attrs):
+        if self.depth and not self.done:
+            self.body.append(self.get_starttag_text() or "")
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_ld = False
+        if self.depth and not self.done:
+            if tag == "div":
+                self.depth -= 1
+                if not self.depth:
+                    self.done = True
+                    return
+            self.body.append(f"</{tag}>")
+
+    def handle_data(self, data):
+        if self.in_ld:
+            self.ld.append(data)
+        elif self.depth and not self.done:
+            self.body.append(html.escape(data, quote=False))
+
+
+def _parse_substack_page(page):
+    p = _SubstackPage()
+    p.feed(page)
+    meta = {}
+    try:
+        meta = json.loads("".join(p.ld))
+        if isinstance(meta, list):
+            meta = meta[0]
+    except Exception:
+        pass
+    return meta, to_text("".join(p.body))
+
+
+def _wayback_posts(host, span, log):
+    """Lists archived /p/ pages via the Wayback CDX API, keeps the ones first captured
+    inside the study span (plus 45 days for late captures), and reads each archived page."""
+    lo, hi = span
+    hi_cap = (date.fromisoformat(hi) + timedelta(days=45)).isoformat()
+    r = get("https://web.archive.org/cdx/search/cdx",
+            {"url": f"{host}/p/", "matchType": "prefix", "output": "json", "fl": "urlkey,timestamp,original",
+             "filter": "statuscode:200", "from": lo.replace("-", ""), "to": hi_cap.replace("-", "")})
+    if r is None:
+        log.append(f"{host}: wayback CDX request failed (status {LAST.get('status')}: {LAST.get('body')})")
+        return []
+    first = {}
+    for key, ts, orig in r.json()[1:]:
+        slug = re.sub(r"[?#].*$", "", orig.split("/p/", 1)[-1]).strip("/")
+        if not slug or "/" in slug or slug.endswith(("comments", "comment")):
+            continue
+        if slug not in first or ts < first[slug][0]:
+            first[slug] = (ts, orig)
+    log.append(f"{host}: wayback lists {len(first)} archived post pages first captured {lo} to {hi_cap}")
+    out = []
+    for slug, (ts, orig) in sorted(first.items(), key=lambda kv: kv[1][0]):
+        r = get(f"https://web.archive.org/web/{ts}id_/{orig}")
+        time.sleep(1.5)
+        if r is None:
+            log.append(f"{host}: wayback copy of {slug} not fetched (status {LAST.get('status')})")
+            continue
+        meta, text = _parse_substack_page(r.text)
+        published = str(meta.get("datePublished") or "")
+        if not published or not text:
+            log.append(f"{host}: wayback copy of {slug} has no {'date' if not published else 'body'}")
+            continue
+        if not lo <= published[:10] <= hi:
+            continue
+        out.append({"url": f"https://{host}/p/{slug}", "title": str(meta.get("headline") or slug),
+                    "published": published, "updated": str(meta.get("dateModified") or ""),
+                    "audience": "paid" if meta.get("isAccessibleForFree") in (False, "False", "false") else "everyone",
+                    "text": text, "kind": "post", "wayback": ts})
+    log.append(f"{host}: {len(out)} archived posts dated inside the study span")
+    return out
+
+
+def _archive(host, log, earliest="2024-12-01"):
     out, offset = [], 0
     while True:
         r = get(f"https://{host}/api/v1/archive", {"sort": "new", "offset": offset, "limit": 12})
@@ -185,21 +296,23 @@ def main(cfg_path, out_dir):
                                 (date.fromisoformat(L["release_date"]) + timedelta(days=after)).isoformat())
                for L in cfg["launches"]}
     lo, hi = min(w[0] for w in windows.values()), max(w[1] for w in windows.values())
+    span = (lo, hi)
     log, rows = [], []
     for W in cfg["writers"]:
         posts = []
         for L in cfg["launches"]:
             s, e = windows[L["launch_id"]]
-            got = substack_posts(W["host"], s, e, log) if W["kind"] == "substack" else willison_posts(s, e, log)
+            got = substack_posts(W["host"], s, e, log, span) if W["kind"] == "substack" else willison_posts(s, e, log)
             log.append(f"{W['id']} {L['launch_id']}: {len(got)} posts in window")
             for p in got:
                 hits = matches(p["title"] + "\n" + p["text"], L)
                 rec = {"writer_id": W["id"], "launch_id": L["launch_id"], "window_start": s, "window_end": e,
                        "url": p["url"], "title": p["title"], "published": p["published"], "updated": p["updated"],
-                       "audience": p["audience"], "kind": p.get("kind", "post"), "chars": len(p["text"]),
+                       "audience": p["audience"], "kind": p.get("kind", "post"),
+                       "source": "wayback" if p.get("wayback") else "live", "chars": len(p["text"]),
                        "keyword_hits": " ".join(hits), "kept": bool(hits), "wayback": "", "file": ""}
                 if hits:
-                    rec["wayback"] = wayback(p["url"], e) if p["url"] else ""
+                    rec["wayback"] = p.get("wayback") or (wayback(p["url"], e) if p["url"] else "")
                     name = re.sub(r"[^a-z0-9]+", "-", (p["published"][:10] + "-" + p["title"]).lower())[:90].strip("-")
                     f = out / W["id"] / L["launch_id"] / f"{name}.txt"
                     f.parent.mkdir(parents=True, exist_ok=True)
