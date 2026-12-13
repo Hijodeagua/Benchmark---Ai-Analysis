@@ -2,8 +2,17 @@
  "schema_version": "1.0",
  "date": "2026-12-13",
  "previous_date": "2026-12-12",
- "generated_at": "2026-12-13T02:01:19Z",
- "new_models": [],
+ "generated_at": "2026-12-13T18:15:35Z",
+ "new_models": [
+  {
+   "model_id": "gpt-6-3-astra",
+   "name": "GPT-6.3 Astra",
+   "lab": "OpenAI",
+   "domains": [
+    "agentic"
+   ]
+  }
+ ],
  "tier_changes": [
   {
    "domain": "agentic",
@@ -52,7 +61,7 @@
    "model_id": "claude-sonnet-5-5",
    "name": "Claude Sonnet 5.5",
    "from": 1,
-   "to": 3
+   "to": 4
   },
   {
    "domain": "agentic",
@@ -423,7 +432,7 @@
   }
  ],
  "counts": {
-  "new_models": 0,
+  "new_models": 1,
   "tier_changes": 58,
   "price_changes": 0,
   "new_leaders": 0,
