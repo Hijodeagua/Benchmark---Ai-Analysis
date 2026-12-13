@@ -53,23 +53,19 @@ export default function Dashboard() {
   return (
     <main>
       <h1>AI model tracker</h1>
-      <p className="muted">
-        Which models sit in the top tier for each use, from public leaderboards. Tier 1 is every model that cannot be
-        told apart from the top score at 90% confidence; there is no single ranking and no overall score.
-        Data date {data.data_date}.
-      </p>
+      <p className="muted">Tier 1 = statistically tied for the top score. Public leaderboards, updated nightly.</p>
 
       <NewestModel data={data} />
 
       <ChangesPanel changes={changes} data={data} />
 
-      <h2>Tiers by domain</h2>
+      <h2>Tiers</h2>
       <div className="tabs" role="group" aria-label="Domain">
-        {data.domains.map((d) => (
+        {data.domains.filter((d) => d.status !== "placeholder" && d.feeds_with_data.length > 0).map((d) => (
           <button key={d.id} aria-pressed={d.id === domainId} disabled={d.status === "placeholder"}
             title={d.status === "placeholder" ? "Coming in version 2" : undefined}
             onClick={() => { setDomainId(d.id); setFeedId(null); setLab("all"); }}>
-            {d.name}{d.status === "placeholder" ? " (v2)" : ""}
+            {d.name}
           </button>
         ))}
       </div>
@@ -91,18 +87,17 @@ export default function Dashboard() {
       </div>
 
       {domain.feeds_with_data.length === 0 ? (
-        <p className="card">No source for this domain has data yet. {domain.id === "cost_speed"
-          ? "Cost and speed need the Artificial Analysis key (see footer)." : ""}</p>
+        <p className="card muted">No data yet.</p>
       ) : (
         <TierTable data={data} domain={domain} keep={keep} />
       )}
 
       {chartFeeds.length > 0 && activeFeed && (
         <>
-          <h2>Charts for {domain.name}</h2>
+          <h2>Charts</h2>
           {chartFeeds.length > 1 && (
             <div className="controls">
-              <label>Score shown in charts
+              <label>Score
                 <select value={activeFeed} onChange={(e) => setFeedId(e.target.value)}>
                   {chartFeeds.map((f) => <option key={f} value={f}>{data.feeds[f].label}</option>)}
                 </select>

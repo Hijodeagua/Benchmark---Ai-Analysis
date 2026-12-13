@@ -136,6 +136,9 @@ def build_snapshot(payloads: dict, statuses: dict, data_date: str, generated_at:
         weak = {f for f in present if feeds_out[f]["entries"] and
                 sum(e["tier"] == 1 for e in feeds_out[f]["entries"]) / len(feeds_out[f]["entries"]) > WEAK_FEED_TIER1_SHARE}
         voting = set(present) - stale - weak
+        head = d.get("headline") or (present[0] if len(present) == 1 else None)
+        if head in present:
+            voting = {head}  # one headline source decides the tier; others are context only
         zs = {f: _z(f) for f in present}
         per_model = {}
         for fid in present:
@@ -143,6 +146,8 @@ def build_snapshot(payloads: dict, statuses: dict, data_date: str, generated_at:
                 per_model.setdefault(e["model_id"], {})[fid] = {"tier": e["tier"], "method": feeds_out[fid]["method"]}
         entries = []
         for mid, by_feed in per_model.items():
+            if head in present and head not in by_feed:
+                continue  # not scored by the headline source
             if not set(by_feed) - weak:
                 continue  # only scored by feeds where most models tie: no meaningful domain tier
             t, support = tiers.combine(by_feed, voting)
@@ -154,7 +159,12 @@ def build_snapshot(payloads: dict, statuses: dict, data_date: str, generated_at:
                             "_cov": sum(1 for f in by_feed if f in voting)})
         # Within a tier: models covered by more voting feeds first, then lower mean
         # feed tier, then higher average standardized score.
-        entries.sort(key=lambda e: (e["tier"], -e["_cov"], e["support"]["mean_tier"], -e["_z"], e["model_id"]))
+        if head in present:
+            hs = {e["model_id"]: e["score"] for e in feeds_out[head]["entries"]}
+            sign = -1 if feeds_out[head]["higher_is_better"] else 1
+            entries.sort(key=lambda e: (e["tier"], sign * hs[e["model_id"]], e["model_id"]))
+        else:
+            entries.sort(key=lambda e: (e["tier"], -e["_cov"], e["support"]["mean_tier"], -e["_z"], e["model_id"]))
         for e in entries:
             e.pop("_z"); e.pop("_cov")
         leaders = {}
@@ -166,6 +176,7 @@ def build_snapshot(payloads: dict, statuses: dict, data_date: str, generated_at:
         domains_out.append({"id": d["id"], "name": d["name"], "status": d["status"],
                             "feeds": d["feeds"], "feeds_with_data": present,
                             "stale_feeds": sorted(stale), "weak_feeds": sorted(weak - stale),
+                            "headline": head if head in present else None,
                             "entries": entries, "top_point_estimate": leaders})
 
     # ---- history ----

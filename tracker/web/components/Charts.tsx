@@ -33,7 +33,7 @@ function byGroup(points: Pt[], groups: string[]) {
 function Caption({ data, feedId, extra }: { data: Latest; feedId: string; extra?: string }) {
   return (
     <p className="muted">
-      Source: {sourceName(data, feedId)}, retrieved {sourceDate(data, feedId)}{extra ? `; ${extra}` : ""}.
+      {sourceName(data, feedId)}, {sourceDate(data, feedId)}{extra ? ` · ${extra}` : ""}
     </p>
   );
 }
@@ -90,13 +90,7 @@ export function PriceScatter({ data, feedId, keep }: { data: Latest; feedId: str
     return price && price > 0 && keep(e.model_id) ? [{ x: price, y: e.score, name: m.name, lab: m.lab || "Unknown" }] : [];
   });
   if (points.length < 2) {
-    return (
-      <section className="card">
-        <h3 style={{ marginTop: 0 }}>Score against price</h3>
-        <p className="muted">No price data for these models yet. Prices come from Artificial Analysis, which is
-          added once its free API key is configured.</p>
-      </section>
-    );
+    return null;
   }
   const xs = points.map((p) => p.x);
   const lo = Math.pow(10, Math.floor(Math.log10(Math.min(...xs))));
@@ -201,8 +195,7 @@ export function HistoryLines({ data, domain }: { data: Latest; domain: Domain })
         </ResponsiveContainer>
       </div>
       <p className="muted">
-        Source: {sourceName(data, fid)}, {feed.label}, retrieved {sourceDate(data, fid)}. Ratings are as published on each
-        date; Arena re-fits ratings over time, so small shifts between dates are not all model changes.
+        {sourceName(data, fid)}, {feed.label}.
       </p>
     </section>
   );

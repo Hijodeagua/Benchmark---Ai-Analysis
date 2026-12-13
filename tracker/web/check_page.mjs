@@ -42,7 +42,7 @@ const overflow = await page.evaluate(() => document.documentElement.scrollWidth 
 await page.screenshot({ path: fileURLToPath(new URL("../reports/page_390.png", import.meta.url)), fullPage: true });
 
 // exercise every active domain tab so each chart renders at least once
-for (const d of latest.domains.filter((d) => d.status === "active")) {
+for (const d of latest.domains.filter((d) => d.status === "active" && d.feeds_with_data.length > 0)) {
   await page.click(`.tabs button:has-text("${d.name}")`);
   await page.waitForTimeout(150);
 }

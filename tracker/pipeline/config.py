@@ -70,12 +70,14 @@ SOURCES = {
 # one source. "higher_is_better" defaults to True.
 DOMAINS = [
     {"id": "coding", "name": "Coding", "status": "active",
+     "headline": "arena:webdev:overall",
      "feeds": ["arena:webdev:overall", "arena:text_style_control:coding", "epoch:swe_bench_verified"]},
     {"id": "writing", "name": "Writing", "status": "active",
      "feeds": ["arena:text_style_control:creative_writing"]},
     {"id": "everyday", "name": "Everyday use", "status": "active",
      "feeds": ["arena:text_style_control:overall"]},
     {"id": "agentic", "name": "Agentic (benchmarks)", "status": "active",
+     "headline": "arena:agent:overall",
      "feeds": ["arena:agent:overall", "epoch:agentic", "openrouter:tau2_airline"]},
     {"id": "cost_speed", "name": "Cost and speed", "status": "active",
      "feeds": ["aa:price_blended", "aa:output_speed", "openrouter:price"]},
