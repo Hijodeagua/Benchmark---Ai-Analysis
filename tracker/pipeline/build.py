@@ -169,10 +169,29 @@ def build_snapshot(payloads: dict, statuses: dict, data_date: str, generated_at:
             entries.sort(key=lambda e: (e["tier"], -e["_cov"], e["support"]["mean_tier"], -e["_z"], e["model_id"]))
         for e in entries:
             e.pop("_z"); e.pop("_cov")
-        # Grade: percentile within the domain, 100 = top, 0 = bottom.
-        n = len(entries)
-        for i, e in enumerate(entries):
-            e["grade"] = 100 if n == 1 else round(100 * (n - 1 - i) / (n - 1))
+        # Grade: distance from the top score of the headline source, 100 = top.
+        #   Arena ratings (Elo scale): 2 x expected win rate against the top model, so
+        #   100 pts behind = 72, 200 = 48, 400 = 18.
+        #   Other scores: position between the lowest (0) and highest (100) score.
+        gfeed = head if head in present else None
+        if gfeed:
+            f = feeds_out[gfeed]
+            sc = {e["model_id"]: e["score"] for e in f["entries"]}
+            hib = f["higher_is_better"]
+            best = max(sc.values()) if hib else min(sc.values())
+            worst = min(sc.values()) if hib else max(sc.values())
+            elo = FEED_INFO.get(gfeed, {}).get("metric") == "Arena rating"
+            for e in entries:
+                x = sc[e["model_id"]]
+                if elo:
+                    g = 200 / (1 + 10 ** ((best - x) / 400))
+                else:
+                    g = 100 if best == worst else 100 * (x - worst) / (best - worst)
+                e["grade"] = max(0, min(100, round(g)))
+        else:
+            n = len(entries)
+            for i, e in enumerate(entries):
+                e["grade"] = 100 if n == 1 else round(100 * (n - 1 - i) / (n - 1))
         leaders = {}
         for fid in present:
             if feeds_out[fid]["entries"]:

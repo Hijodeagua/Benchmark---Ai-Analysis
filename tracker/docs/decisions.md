@@ -34,3 +34,4 @@ Routine choices, each with the alternative rejected.
 30. **Chart colors: up to three labs the reader picks (chips), everything else grey.** The validated palette clears all-pairs checks for three hues only, so Alibaba (Qwen) and Moonshot AI are added as selectable labs, not as permanent fourth and fifth colors. Rejected: five fixed lab colors, which fail the normal-vision and CVD floors.
 31. **Lab names normalized** (LAB_ALIASES) so Google/Google DeepMind, meta/Meta AI, etc. filter as one lab.
 32. **Released filter** (any time, 3, 6, 12 months) applies to the table and charts; models without a release date drop out when it is set.
+33. **Grade = distance from the top score, not rank** (TW, 2026-12-14: a rank percentile of 99 in tier 2 was meaningless). Arena ratings: 2 x expected win rate vs the top model (100 pts behind = 72). Other scores: min-max between lowest and highest. Replaces #29.

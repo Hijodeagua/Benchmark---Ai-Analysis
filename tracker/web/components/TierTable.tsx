@@ -16,7 +16,7 @@ export default function TierTable({ data, domain, keep }: { data: Latest; domain
 
   return (
     <div className="card">
-      <p className="muted">Grade = percentile (100 = top). {data.sources[feed.source].name} · {feed.label} · {sourceDate(data, fid)}</p>
+      <p className="muted">Grade: 100 = top score, lower = further behind. {data.sources[feed.source].name} · {feed.label} · {sourceDate(data, fid)}</p>
       <div className="scroll">
         <table className="tiertable">
           <thead>
