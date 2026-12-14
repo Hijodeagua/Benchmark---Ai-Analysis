@@ -13,11 +13,11 @@ not a match.
 
 | Source | Names seen | Matched | Unmatched | Unmatched with a variant hint |
 |---|---:|---:|---:|---:|
-| arena | 485 | 264 | 221 | 50 |
-| epoch | 81 | 81 | 0 | 0 |
+| arena | 486 | 264 | 222 | 50 |
+| epoch | 82 | 82 | 0 | 0 |
 | openrouter | 139 | 107 | 32 | 0 |
 
-## arena (221)
+## arena (222)
 
 | Source name | Best tier on page | Variant of | Fuzzy suggestions (model_id, similarity) |
 |---|---:|---|---|
@@ -161,6 +161,7 @@ not a match.
 | `Llama 3.3 Nemotron Super 49B v1.5` | 4 |  | none |
 | `LongCat-Flash-Chat` | 4 |  | none |
 | `LongCat-Flash-Chat Exp (2602)` | 4 |  | none |
+| `MAI-Code-2.1` | 4 |  | none |
 | `Mercury` | 4 |  | `mercury-2` (0.93), `mercury-2-5` (0.88) |
 | `MiMo-V2-Flash (Non-Thinking)` | 4 | `mimo-v2-flash` | none |
 | `MiMo-V2-Flash (Thinking)` | 4 | `mimo-v2-flash` | none |
