@@ -1,98 +1,12 @@
 {
  "schema_version": "1.0",
- "date": "2026-12-14",
- "previous_date": "2026-12-13",
- "generated_at": "2026-12-14T21:42:54Z",
- "new_models": [
-  {
-   "model_id": "arena~mai-code-2-1",
-   "name": "MAI-Code-2.1",
-   "lab": "microsoft-ai",
-   "domains": [
-    "coding"
-   ]
-  }
- ],
- "tier_changes": [
-  {
-   "domain": "coding",
-   "model_id": "claude-fable-5-2",
-   "name": "Claude Fable 5.2",
-   "from": 1,
-   "to": 2
-  },
-  {
-   "domain": "coding",
-   "model_id": "claude-opus-5-5",
-   "name": "Claude Opus 5.5",
-   "from": 1,
-   "to": 2
-  },
-  {
-   "domain": "coding",
-   "model_id": "claude-sonnet-5-5",
-   "name": "Claude Sonnet 5.5",
-   "from": 2,
-   "to": 3
-  },
-  {
-   "domain": "coding",
-   "model_id": "gemini-4-carbon",
-   "name": "Gemini 4 Carbon",
-   "from": 3,
-   "to": 4
-  },
-  {
-   "domain": "coding",
-   "model_id": "gemini-4-neon",
-   "name": "Gemini 4 Neon",
-   "from": 2,
-   "to": 4
-  },
-  {
-   "domain": "coding",
-   "model_id": "gpt-6-1-sol",
-   "name": "GPT-6.1 Sol",
-   "from": 3,
-   "to": 4
-  },
-  {
-   "domain": "coding",
-   "model_id": "gpt-6-2-astra",
-   "name": "GPT-6.2 Astra",
-   "from": 2,
-   "to": 3
-  },
-  {
-   "domain": "coding",
-   "model_id": "gpt-6-2-sol",
-   "name": "GPT-6.2 Sol",
-   "from": 3,
-   "to": 4
-  },
-  {
-   "domain": "coding",
-   "model_id": "gpt-6-astra",
-   "name": "GPT-6 Astra",
-   "from": 2,
-   "to": 3
-  }
- ],
+ "date": "2026-12-15",
+ "previous_date": "2026-12-14",
+ "generated_at": "2026-12-15T01:54:29Z",
+ "new_models": [],
+ "tier_changes": [],
  "price_changes": [],
- "new_leaders": [
-  {
-   "domain": "coding",
-   "feed": "arena:webdev:overall",
-   "previous": {
-    "model_id": "claude-opus-5-5",
-    "name": "Claude Opus 5.5"
-   },
-   "current": {
-    "model_id": "gpt-6-3-astra",
-    "name": "GPT-6.3 Astra"
-   }
-  }
- ],
+ "new_leaders": [],
  "sources_failed": [
   {
    "source": "aa",
@@ -102,10 +16,10 @@
   }
  ],
  "counts": {
-  "new_models": 1,
-  "tier_changes": 9,
+  "new_models": 0,
+  "tier_changes": 0,
   "price_changes": 0,
-  "new_leaders": 1,
+  "new_leaders": 0,
   "sources_failed": 1
  }
 }
