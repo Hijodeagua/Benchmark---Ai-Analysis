@@ -936,9 +936,12 @@ epoch,Gemma 3 27B,gemma-3-27b,seed,
 epoch,Gemma 3 4B,gemma-3-4b,seed,
 epoch,Gemma 4 26B A4B,gemma-4-26b-a4b,seed,
 epoch,Gemma 4 31B IT,gemma-4-31b-it,seed,
+epoch,Gemma 4 31B IT (no thinking),gemma-4-31b-it,seed_alias,listed under Gemma 4 31B IT
 epoch,"Gemma 4 31B IT (self-hosted, no thinking)",gemma-4-31b-it,seed_alias,listed under Gemma 4 31B IT
 epoch,"Gemma 4 31B IT (self-hosted, thinking)",gemma-4-31b-it,seed_alias,listed under Gemma 4 31B IT
 epoch,"Gemma 4 31B IT (self-hosted, unknown)",gemma-4-31b-it,seed_alias,listed under Gemma 4 31B IT
+epoch,Gemma 4 31B IT (thinking),gemma-4-31b-it,seed_alias,listed under Gemma 4 31B IT
+epoch,Gemma 4 31B IT (unknown),gemma-4-31b-it,seed_alias,listed under Gemma 4 31B IT
 epoch,Gemma 4 31B IT QAT,gemma-4-31b-it-qat,seed,
 epoch,Gemma 4 31B IT QAT (no thinking),gemma-4-31b-it-qat,seed_alias,listed under Gemma 4 31B IT QAT
 epoch,Gemma 4 31B IT QAT (thinking),gemma-4-31b-it-qat,seed_alias,listed under Gemma 4 31B IT QAT

@@ -2,11 +2,228 @@
  "schema_version": "1.0",
  "date": "2026-12-16",
  "previous_date": "2026-12-15",
- "generated_at": "2026-12-16T02:23:53Z",
- "new_models": [],
- "tier_changes": [],
+ "generated_at": "2026-12-16T17:18:13Z",
+ "new_models": [
+  {
+   "model_id": "arena~deepseek-v4-1-flash-20261214-max",
+   "name": "DeepSeek-V4.1-Flash-20261214 (Max)",
+   "lab": "DeepSeek",
+   "domains": [
+    "coding"
+   ]
+  },
+  {
+   "model_id": "arena~hy4-flash",
+   "name": "Hy4 Flash",
+   "lab": "Tencent",
+   "domains": [
+    "agentic",
+    "coding"
+   ]
+  }
+ ],
+ "tier_changes": [
+  {
+   "domain": "agentic",
+   "model_id": "gemini-4-carbon",
+   "name": "Gemini 4 Carbon",
+   "from": 3,
+   "to": 4
+  },
+  {
+   "domain": "everyday",
+   "model_id": "claude-fable-5",
+   "name": "Claude Fable 5",
+   "from": 3,
+   "to": 4
+  },
+  {
+   "domain": "everyday",
+   "model_id": "claude-fable-5-1",
+   "name": "Claude Fable 5.1",
+   "from": 3,
+   "to": 4
+  },
+  {
+   "domain": "everyday",
+   "model_id": "claude-opus-4-6",
+   "name": "Claude Opus 4.6",
+   "from": 3,
+   "to": 4
+  },
+  {
+   "domain": "everyday",
+   "model_id": "claude-opus-4-7",
+   "name": "Claude Opus 4.7",
+   "from": 3,
+   "to": 4
+  },
+  {
+   "domain": "everyday",
+   "model_id": "claude-opus-5-5",
+   "name": "Claude Opus 5.5",
+   "from": 2,
+   "to": 4
+  },
+  {
+   "domain": "everyday",
+   "model_id": "gemini-4-argon",
+   "name": "Gemini 4 Argon",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "everyday",
+   "model_id": "gemini-4-carbon",
+   "name": "Gemini 4 Carbon",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "everyday",
+   "model_id": "gemini-4-neon",
+   "name": "Gemini 4 Neon",
+   "from": 2,
+   "to": 3
+  },
+  {
+   "domain": "everyday",
+   "model_id": "muse-wonder",
+   "name": "Muse Wonder",
+   "from": 2,
+   "to": 3
+  },
+  {
+   "domain": "writing",
+   "model_id": "claude-fable-5",
+   "name": "Claude Fable 5",
+   "from": 2,
+   "to": 4
+  },
+  {
+   "domain": "writing",
+   "model_id": "claude-fable-5-1",
+   "name": "Claude Fable 5.1",
+   "from": 2,
+   "to": 4
+  },
+  {
+   "domain": "writing",
+   "model_id": "claude-fable-5-2",
+   "name": "Claude Fable 5.2",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "writing",
+   "model_id": "claude-opus-4-6",
+   "name": "Claude Opus 4.6",
+   "from": 2,
+   "to": 4
+  },
+  {
+   "domain": "writing",
+   "model_id": "claude-opus-4-7",
+   "name": "Claude Opus 4.7",
+   "from": 3,
+   "to": 4
+  },
+  {
+   "domain": "writing",
+   "model_id": "claude-opus-5-5",
+   "name": "Claude Opus 5.5",
+   "from": 1,
+   "to": 3
+  },
+  {
+   "domain": "writing",
+   "model_id": "gemini-3-7-flash",
+   "name": "Gemini 3.7 Flash",
+   "from": 3,
+   "to": 4
+  },
+  {
+   "domain": "writing",
+   "model_id": "gemini-3-8-flash",
+   "name": "Gemini 3.8 Flash",
+   "from": 3,
+   "to": 4
+  },
+  {
+   "domain": "writing",
+   "model_id": "gemini-3-pro",
+   "name": "Gemini 3 Pro",
+   "from": 3,
+   "to": 4
+  },
+  {
+   "domain": "writing",
+   "model_id": "gemini-4-argon",
+   "name": "Gemini 4 Argon",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "writing",
+   "model_id": "gemini-4-hydrogen",
+   "name": "Gemini 4 Hydrogen",
+   "from": 2,
+   "to": 4
+  },
+  {
+   "domain": "writing",
+   "model_id": "gemini-4-neon",
+   "name": "Gemini 4 Neon",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "domain": "writing",
+   "model_id": "muse-wonder",
+   "name": "Muse Wonder",
+   "from": 3,
+   "to": 4
+  }
+ ],
  "price_changes": [],
- "new_leaders": [],
+ "new_leaders": [
+  {
+   "domain": "coding",
+   "feed": "arena:text_style_control:coding",
+   "previous": {
+    "model_id": "gemini-4-carbon",
+    "name": "Gemini 4 Carbon"
+   },
+   "current": {
+    "model_id": "gpt-6-3-astra",
+    "name": "GPT-6.3 Astra"
+   }
+  },
+  {
+   "domain": "writing",
+   "feed": "arena:text_style_control:creative_writing",
+   "previous": {
+    "model_id": "claude-fable-5-2",
+    "name": "Claude Fable 5.2"
+   },
+   "current": {
+    "model_id": "gemini-4-carbon",
+    "name": "Gemini 4 Carbon"
+   }
+  },
+  {
+   "domain": "everyday",
+   "feed": "arena:text_style_control:overall",
+   "previous": {
+    "model_id": "gemini-4-carbon",
+    "name": "Gemini 4 Carbon"
+   },
+   "current": {
+    "model_id": "gpt-6-3-astra",
+    "name": "GPT-6.3 Astra"
+   }
+  }
+ ],
  "sources_failed": [
   {
    "source": "aa",
@@ -16,10 +233,10 @@
   }
  ],
  "counts": {
-  "new_models": 0,
-  "tier_changes": 0,
+  "new_models": 2,
+  "tier_changes": 23,
   "price_changes": 0,
-  "new_leaders": 0,
+  "new_leaders": 3,
   "sources_failed": 1
  }
 }

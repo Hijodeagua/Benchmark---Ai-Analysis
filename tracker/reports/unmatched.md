@@ -13,15 +13,16 @@ not a match.
 
 | Source | Names seen | Matched | Unmatched | Unmatched with a variant hint |
 |---|---:|---:|---:|---:|
-| arena | 486 | 264 | 222 | 50 |
+| arena | 485 | 262 | 223 | 50 |
 | epoch | 82 | 82 | 0 | 0 |
 | openrouter | 139 | 107 | 32 | 0 |
 
-## arena (222)
+## arena (223)
 
 | Source name | Best tier on page | Variant of | Fuzzy suggestions (model_id, similarity) |
 |---|---:|---|---|
 | `Claude Opus 4.5 (High, 32K, 20251101)` | 3 | `claude-opus-4-5` | `claude-opus-4-5` (0.85) |
+| `MiniMax-M4` | 3 |  | `minimax-m3` (0.89), `minimax-m2` (0.89), `minimax-m2-7` (0.84) |
 | `Qwen3.7-Max-Preview` | 3 | `qwen3-7-max` | `qwen-3-6-max-preview` (0.94) |
 | `Alpaca 13B` | 4 |  | none |
 | `Amazon Nova 2 Lite` | 4 |  | `amazon-nova-lite` (0.97) |
@@ -58,8 +59,8 @@ not a match.
 | `DeepSeek-V4-Flash Preview (High)` | 4 |  | `deepseek-v4-flash` (0.84), `deepseek-v4-1-flash` (0.83), `deepseek-v4-flash-0731` (0.78) |
 | `DeepSeek-V4-Pro (High, 20260813)` | 4 |  | `deepseek-v4-pro` (0.81), `deepseek-v4-pro-0813` (0.81) |
 | `DeepSeek-V4-Pro Preview (High)` | 4 |  | `deepseek-v4-pro` (0.83), `deepseek-v4-pro-0813` (0.76) |
-| `DeepSeek-V4.1-Flash-20260910 (Max)` | 4 |  | `deepseek-v4-1-flash-1017` (0.84), `deepseek-v4-1-flash` (0.83), `deepseek-v4-flash-0731` (0.82) |
 | `DeepSeek-V4.1-Flash-20261017 (Max)` | 4 |  | `deepseek-v4-1-flash-1017` (0.92), `deepseek-v4-1-flash` (0.83), `deepseek-v4-flash-0731` (0.82) |
+| `DeepSeek-V4.1-Flash-20261214 (Max)` | 4 |  | `deepseek-v4-1-flash-1017` (0.84), `deepseek-v4-1-flash` (0.83), `deepseek-v4-flash-0731` (0.82) |
 | `Devstral 2` | 4 |  | `devstral-small-2` (0.78), `codestral` (0.78) |
 | `Devstral Medium (2507)` | 4 |  | `mistral-medium-3-1` (0.8), `mistral-medium-3` (0.8), `magistral-medium-1-2` (0.76) |
 | `Dola Seed 2.0 Pro` | 4 |  | `doubao-seed-2-0-pro` (0.86), `doubao-seed-2-1-pro` (0.79) |
@@ -137,6 +138,7 @@ not a match.
 | `Hy3` | 4 |  | none |
 | `Hy3 preview` | 4 |  | none |
 | `Hy4` | 4 |  | none |
+| `Hy4 Flash` | 4 |  | none |
 | `Hy4 preview` | 4 |  | none |
 | `INTELLECT-3` | 4 |  | `intellect-1` (0.9), `intellect-math` (0.78) |
 | `InternLM2.5 20B Chat` | 4 |  | `internlm-20b` (0.79), `internlm-chat-20b` (0.75) |
@@ -169,7 +171,6 @@ not a match.
 | `MiniMax-M1` | 4 |  | `minimax-m2-1` (0.95), `minimax-m3` (0.89), `minimax-m2` (0.89) |
 | `MiniMax-M2.1 Preview` | 4 | `minimax-m2-1` | none |
 | `MiniMax-M3.1-Flash` | 4 |  | `minimax-m3` (0.75) |
-| `MiniMax-M4` | 4 |  | `minimax-m3` (0.89), `minimax-m2` (0.89), `minimax-m2-7` (0.84) |
 | `Mistral 7B Instruct` | 4 |  | `mistral-7b-v0-3` (0.92), `mistral-7b-v0-2` (0.92), `mistral-7b-v0-1` (0.92) |
 | `Mistral Large 2 (2407)` | 4 |  | `mistral-large-2-jul-2024` (0.97), `mistral-large` (0.91), `mistral-large-4` (0.87) |
 | `Mistral Medium 3 (2505)` | 4 | `mistral-medium-3` | `mistral-medium-3` (0.97), `mistral-medium-3-1` (0.91), `mistral-medium-3-5` (0.91) |
