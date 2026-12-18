@@ -379,6 +379,8 @@ minimax-m2-7,MiniMax-M2.7,MiniMax,2026-03-18,true,MiniMax
 minimax-m3,MiniMax-M3,MiniMax,2026-06-01,true,MiniMax
 ministral-3b,Ministral 3B,Mistral AI,2024-10-16,false,Ministral
 ministral-8b,Ministral 8B,Mistral AI,2024-10-16,true,Ministral
+mistral-5-flash-preview,Mistral 5 Flash Preview,Mistral AI,2026-12-17,true,Mistral
+mistral-5-nano-preview,Mistral 5 Nano Preview,Mistral AI,2026-12-17,true,Mistral
 mistral-7b-v0-1,Mistral 7B v0.1,Mistral AI,2023-09-27,true,Mistral
 mistral-7b-v0-2,Mistral 7B v0.2,Mistral AI,2023-12-11,true,Mistral
 mistral-7b-v0-3,Mistral 7B v0.3,Mistral AI,2023-09-27,true,Mistral
@@ -464,9 +466,9 @@ qvq-max,QVQ-Max,Alibaba,2025-03-25,,QVQ Max
 qwen-1-8b,Qwen-1_8B,,2023-11-30,,Qwen
 qwen-14b,Qwen-14B,Alibaba,2023-09-24,true,Qwen
 qwen-3-5-flash-hosted-35b-a3b,Qwen 3.5 Flash (hosted 35B-A3B),Alibaba,2026-02-25,false,Qwen
-qwen-3-5-plus-hosted-397b-a17b,Qwen 3.5 Plus (hosted 397B-A17B),Alibaba,2026-02-16,,Qwen
+qwen-3-5-plus-hosted-397b-a17b,Qwen 3.5 Plus (hosted 397B-A17B),Alibaba,2026-02-16,false,Qwen
 qwen-3-6-35b-a3b,Qwen 3.6 35B-A3B,Alibaba,2026-04-14,true,Qwen
-qwen-3-6-flash,Qwen 3.6 Flash,Alibaba,2026-04-27,,Qwen
+qwen-3-6-flash,Qwen 3.6 Flash,Alibaba,2026-04-27,false,Qwen
 qwen-3-6-max-preview,Qwen 3.6 Max (Preview),Alibaba,2026-04-20,false,Qwen
 qwen-3-6-plus,Qwen 3.6 Plus,Alibaba,2026-03-31,false,Qwen
 qwen-3-8-27b,Qwen 3.8 27B,Alibaba,2026-08-14,true,Qwen

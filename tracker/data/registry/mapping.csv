@@ -113,6 +113,7 @@ arena,GPT-6.1 Terra (Medium),gpt-6-1-terra,auto_exact,
 arena,GPT-6.2 Astra (Max),gpt-6-2-astra,auto_exact,
 arena,GPT-6.2 Sol (Max),gpt-6-2-sol,auto_exact,
 arena,GPT-6.3 Astra (Max),gpt-6-3-astra,auto_exact,
+arena,GPT-6.3 Astra (Medium),gpt-6-3-astra,auto_exact,
 arena,Gemini 1.5 Flash (001),gemini-1-5-flash-may-2024,auto_exact,
 arena,Gemini 1.5 Flash (002),gemini-1-5-flash-sep-2024,auto_exact,
 arena,Gemini 1.5 Flash-8B (001),gemini-1-5-flash-8b,auto_exact,
@@ -200,6 +201,7 @@ arena,Mistral Small 3.2 (2506),mistral-small-3-2,auto_exact,
 arena,Mixtral 8x22B Instruct v0.1,mixtral-8x22b,auto_exact,
 arena,Mixtral 8x7B Instruct v0.1,mixtral-8x7b,auto_exact,
 arena,Muse Ember (Max),muse-ember,auto_exact,
+arena,Muse Ember 1.0 (Max),muse-ember,auto_exact,
 arena,Muse Ember 1.1 (Max),muse-ember-1-1,auto_exact,
 arena,Muse Glimmer,muse-glimmer,auto_exact,
 arena,Muse Spark,muse-spark,auto_exact,
@@ -1145,6 +1147,16 @@ epoch,Ministral 3B,ministral-3b,seed,
 epoch,Ministral 8B,ministral-8b,seed,
 epoch,Ministral-3B,ministral-3b,seed_alias,listed under Ministral 3B
 epoch,Ministral-8B-Instruct-2410,ministral-8b,seed_alias,listed under Ministral 8B
+epoch,Mistral 5 Flash Preview,mistral-5-flash-preview,seed,
+epoch,Mistral 5 Flash Preview (high),mistral-5-flash-preview,seed_alias,listed under Mistral 5 Flash Preview
+epoch,Mistral 5 Flash Preview (low),mistral-5-flash-preview,seed_alias,listed under Mistral 5 Flash Preview
+epoch,Mistral 5 Flash Preview (max),mistral-5-flash-preview,seed_alias,listed under Mistral 5 Flash Preview
+epoch,Mistral 5 Flash Preview (unknown),mistral-5-flash-preview,seed_alias,listed under Mistral 5 Flash Preview
+epoch,Mistral 5 Nano Preview,mistral-5-nano-preview,seed,
+epoch,Mistral 5 Nano Preview (high),mistral-5-nano-preview,seed_alias,listed under Mistral 5 Nano Preview
+epoch,Mistral 5 Nano Preview (low),mistral-5-nano-preview,seed_alias,listed under Mistral 5 Nano Preview
+epoch,Mistral 5 Nano Preview (max),mistral-5-nano-preview,seed_alias,listed under Mistral 5 Nano Preview
+epoch,Mistral 5 Nano Preview (unknown),mistral-5-nano-preview,seed_alias,listed under Mistral 5 Nano Preview
 epoch,Mistral 7B v0.1,mistral-7b-v0-1,seed,
 epoch,Mistral 7B v0.2,mistral-7b-v0-2,seed,
 epoch,Mistral 7B v0.3,mistral-7b-v0-3,seed,
@@ -2283,6 +2295,14 @@ epoch,mimo-v2.6-flash,mimo-v2-6-flash,seed_alias,listed under MiMo-V2.6 Flash
 epoch,mimo-v2.6-pro,mimo-v2-6-pro,seed_alias,listed under MiMo-V2.6 Pro
 epoch,ministral-3b-2410,ministral-3b,seed_alias,listed under Ministral 3B
 epoch,ministral-8b-2410,ministral-8b,seed_alias,listed under Ministral 8B
+epoch,mistral-5-0-flash_high,mistral-5-flash-preview,seed_alias,listed under Mistral 5 Flash Preview
+epoch,mistral-5-0-flash_low,mistral-5-flash-preview,seed_alias,listed under Mistral 5 Flash Preview
+epoch,mistral-5-0-flash_max,mistral-5-flash-preview,seed_alias,listed under Mistral 5 Flash Preview
+epoch,mistral-5-0-flash_unknown,mistral-5-flash-preview,seed_alias,listed under Mistral 5 Flash Preview
+epoch,mistral-5-0-nano_high,mistral-5-nano-preview,seed_alias,listed under Mistral 5 Nano Preview
+epoch,mistral-5-0-nano_low,mistral-5-nano-preview,seed_alias,listed under Mistral 5 Nano Preview
+epoch,mistral-5-0-nano_max,mistral-5-nano-preview,seed_alias,listed under Mistral 5 Nano Preview
+epoch,mistral-5-0-nano_unknown,mistral-5-nano-preview,seed_alias,listed under Mistral 5 Nano Preview
 epoch,mistral-large-2402,mistral-large,seed_alias,listed under Mistral Large
 epoch,mistral-large-2407,mistral-large-2-jul-2024,seed_alias,listed under Mistral Large 2 (Jul 2024)
 epoch,mistral-large-2411,mistral-large-2-nov-2024,seed_alias,listed under Mistral Large 2 (Nov 2024)
