@@ -1,0 +1,83 @@
+{
+ "schema_version": "1.0",
+ "date": "2026-01-02",
+ "previous_date": "2026-01-01",
+ "generated_at": "2026-01-02T06:00:00Z",
+ "new_models": [
+  {
+   "model_id": "arena~nova-2",
+   "name": "nova-2",
+   "lab": "",
+   "domains": [
+    "everyday"
+   ]
+  }
+ ],
+ "tier_changes": [
+  {
+   "domain": "coding",
+   "model_id": "beta-one",
+   "name": "Beta One",
+   "from": 2,
+   "to": 1
+  }
+ ],
+ "price_changes": [
+  {
+   "model_id": "alpha-one",
+   "name": "Alpha One",
+   "source": "aa",
+   "field": "input",
+   "from": 4.0,
+   "to": 3.2,
+   "pct": -20.0
+  },
+  {
+   "model_id": "alpha-one",
+   "name": "Alpha One",
+   "source": "aa",
+   "field": "output",
+   "from": 28.0,
+   "to": 22.4,
+   "pct": -20.0
+  },
+  {
+   "model_id": "alpha-one",
+   "name": "Alpha One",
+   "source": "aa",
+   "field": "blended",
+   "from": 10.0,
+   "to": 8.0,
+   "pct": -20.0
+  }
+ ],
+ "new_leaders": [
+  {
+   "domain": "writing",
+   "feed": "arena:text_style_control:creative_writing",
+   "previous": {
+    "model_id": "alpha-one",
+    "name": "Alpha One"
+   },
+   "current": {
+    "model_id": "gamma-one",
+    "name": "Gamma One"
+   }
+  }
+ ],
+ "sources_failed": [
+  {
+   "source": "openrouter",
+   "status": "failed",
+   "message": "HTTP 503 (showing cached data from 2026-01-01)",
+   "last_success": "2026-01-01"
+  }
+ ],
+ "counts": {
+  "new_models": 1,
+  "tier_changes": 1,
+  "price_changes": 3,
+  "new_leaders": 1,
+  "sources_failed": 1
+ }
+}

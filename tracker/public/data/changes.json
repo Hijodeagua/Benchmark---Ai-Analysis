@@ -1,0 +1,73 @@
+{
+ "schema_version": "1.0",
+ "date": "2026-12-19",
+ "previous_date": "2026-12-18",
+ "generated_at": "2026-12-19T12:17:24Z",
+ "new_models": [
+  {
+   "model_id": "arena~gemini-helium-xhigh",
+   "name": "Gemini Helium (xHigh)",
+   "lab": "Google DeepMind",
+   "domains": [
+    "coding",
+    "everyday",
+    "writing"
+   ]
+  },
+  {
+   "model_id": "arena~seed-2-2-turbo",
+   "name": "Seed-2.2-turbo",
+   "lab": "ByteDance",
+   "domains": [
+    "coding"
+   ]
+  }
+ ],
+ "tier_changes": [
+  {
+   "domain": "writing",
+   "model_id": "claude-fable-5",
+   "name": "Claude Fable 5",
+   "from": 4,
+   "to": 3
+  },
+  {
+   "domain": "writing",
+   "model_id": "claude-opus-5-5",
+   "name": "Claude Opus 5.5",
+   "from": 3,
+   "to": 2
+  },
+  {
+   "domain": "writing",
+   "model_id": "gemini-4-hydrogen",
+   "name": "Gemini 4 Hydrogen",
+   "from": 4,
+   "to": 3
+  },
+  {
+   "domain": "writing",
+   "model_id": "gemini-4-neon",
+   "name": "Gemini 4 Neon",
+   "from": 2,
+   "to": 3
+  }
+ ],
+ "price_changes": [],
+ "new_leaders": [],
+ "sources_failed": [
+  {
+   "source": "aa",
+   "status": "skipped",
+   "message": "AA_API_KEY not set; Artificial Analysis skipped (no cached data)",
+   "last_success": null
+  }
+ ],
+ "counts": {
+  "new_models": 2,
+  "tier_changes": 4,
+  "price_changes": 0,
+  "new_leaders": 0,
+  "sources_failed": 1
+ }
+}

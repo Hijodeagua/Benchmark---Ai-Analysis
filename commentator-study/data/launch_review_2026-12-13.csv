@@ -1,0 +1,196 @@
+launch_id,name,lab,release_date,check_release_date,possible_duplicate_of,class,arm,open_weights,keep (y/n),corrected_release_date,corrected_class,notes
+qwen3-8-max,qwen3.8-max,alibaba,2026-08-02,True,qwen3-8-max-0902,flagship,backfill,False,n,,,"Duplicate of qwen-3-8-max (same launch, same date). Official launch was Aug 3 China time; a Max-Preview shipped via Qoder on 2026-07-19 and weights followed 2026-08-13."
+qwen3-235b-a22b-no,qwen3-235b-a22b-no,alibaba,2025-06-17,True,qwen3-235b-a22b,flagship,backfill,True,n,,,No-thinking mode variant of qwen3-235b-a22b; one release per the reasoning-mode rule.
+muse-wonder-max,muse-wonder-max,meta,2026-10-13,True,muse-wonder,flagship,prospective,False,n,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+muse-wonder-full,Muse Wonder Full,meta,2026-10-19,True,muse-wonder,flagship,prospective,False,n,2026-10-12,,"JUDGMENT CALL. Launched 2026-10-12 in the same announcement as Muse Wonder (id muse-wonder-full-1.0), but only inside paid Muse Code plans, not on the API, so it fails the distinct-API-string test. Folded into muse-wonder. If you want it as its own unit, flip to y and use 2026-10-12."
+muse-spark-1-3-max,muse-spark-1.3-max,meta,2026-09-08,True,muse-spark|muse-spark-1-3,flagship,backfill,False,n,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+kimi-k3-max,kimi-k3-max,moonshot,2026-07-26,True,kimi-k3,flagship,backfill,True,n,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+kimi-k2,kimi-k2,moonshot,2025-07-17,True,kimi-k2-5|kimi-k2-6,flagship,backfill,True,y,2025-07-11,,"Original Kimi K2 open-weight launch, a distinct release from K2.5 and K2.6. Date from memory, not re-searched today."
+kimi-k2-5-instant,kimi-k2.5-instant,moonshot,2026-01-29,True,kimi-k2-5,flagship,backfill,True,n,,,Instant (non-thinking) mode of kimi-k2-5; same release.
+grok-4-fast-chat,grok-4-fast-chat,xai,2025-09-30,True,grok-4|grok-4-fast,mid,backfill,False,n,,,Non-reasoning endpoint of grok-4-fast; same release.
+grok-4-fast-reasoning,grok-4-fast-reasoning,xai,2025-09-30,True,grok-4|grok-4-fast,mid,backfill,False,n,,,Reasoning endpoint of grok-4-fast; same release.
+grok-4-20-beta1,grok-4.20-beta1,xai,2026-02-19,True,grok-4|grok-4-20,flagship,backfill,False,n,,,Beta build of grok-4-20 (already in registry at 2026-02-17); preview and GA are one release.
+grok-4-20-beta-0309-reasoning,grok-4.20-beta-0309-reasoning,xai,2026-03-16,True,grok-4|grok-4-20,flagship,backfill,False,n,,,Dated beta snapshot plus mode variant of grok-4-20; log as update event.
+grok-4-20-multi-agent,grok-4.20-multi-agent,xai,2026-03-16,True,grok-4|grok-4-20,flagship,backfill,False,n,,,"Multi-agent mode of grok-4-20; mode attribute, not a new release."
+grok-4-1-fast-reasoning,grok-4-1-fast-reasoning,xai,2025-11-25,True,grok-4|grok-4-1|grok-4-1-fast,mid,backfill,False,n,,,Reasoning endpoint of grok-4-1-fast; same release.
+grok-4-3,grok-4.3,xai,2026-05-01,True,grok-4,flagship,backfill,False,y,2026-04-17,,"Distinct release, not a duplicate of grok-4. Beta went to SuperGrok and Premium+ on 2026-04-17 with no launch post (Epoch uses this date). API launch was 2026-04-30. Used first availability per the preview rule."
+gpt-6-sol-max,gpt-6-sol-max,openai,2026-09-23,True,gpt-6-sol,flagship,prospective,False,n,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+gpt-6-luna-max,gpt-6-luna-max,openai,2026-09-24,True,gpt-6-luna,small,prospective,False,n,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+gpt-6-astra-max,gpt-6-astra-max,openai,2026-09-05,True,gpt-6-astra,flagship,backfill,False,n,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+gpt-6-1-sol-max,gpt-6.1-sol-max,openai,2026-09-30,True,gpt-6-1-sol,flagship,prospective,False,n,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+gpt-5-2-chat,gpt-5.2-chat,openai,2026-02-16,True,gpt-5|gpt-5-2,flagship,backfill,False,n,,,"ChatGPT snapshot alias (GPT-5.2 Instant), which shipped with GPT-5.2 on 2025-12-11. A Feb 2026 refresh is an update event at most."
+gpt-5-chat,gpt-5-chat,openai,2025-08-14,True,gpt-5,flagship,backfill,False,n,,,ChatGPT snapshot alias of GPT-5; same release as gpt-5.
+gpt-5-3-chat,gpt-5.3-chat,openai,2026-03-04,True,gpt-5,flagship,backfill,False,y,2026-03-03,,"Rename to GPT-5.3 Instant. Separately announced by OpenAI on 2026-03-03 (API string gpt-5.3-chat-latest), and there is no base GPT-5.3 row. Consistent with the existing gpt-5-5-instant row."
+glm-5-2-max,glm-5.2-max,zai,2026-07-26,True,glm-5|glm-5-2,flagship,backfill,True,n,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+glm-5-3-max,glm-5.3-max,zai,2026-08-19,True,glm-5,flagship,backfill,True,y,2026-08-14,,"Rename to GLM-5.3 and drop the max suffix; registry has no base GLM-5.3 row. Launched 2026-08-14 China time (Aug 13 US) via Coding Plan and ZCode. Weights were held about two weeks for safety review, so open_weights was false at launch."
+gemini-2-5-pro,gemini-2.5-pro,google,2025-06-24,True,gemini-2-5-pro-jun-2025,flagship,backfill,False,n,,,"Duplicate of gemini-2-5-pro-jun-2025. The 06-24 date looks like a provider listing date, not a launch."
+gemini-2-5-flash,gemini-2.5-flash,google,2025-06-24,True,gemini-2-5-flash-jun-2025|gemini-2-5-flash-sep-2025,mid,backfill,False,n,,,Duplicate of gemini-2-5-flash-jun-2025 (GA 2025-06-17).
+gemini-2-0-flash,gemini-2.0-flash,google,2025-02-05,True,gemini-2-0-flash-feb-2025|gemini-2-0-flash-lite,mid,backfill,False,n,,,Exact duplicate of gemini-2-0-flash-feb-2025 (same date).
+claude-opus-5-5-max,claude-opus-5.5-max,anthropic,2026-09-23,True,claude-opus-5|claude-opus-5-5,flagship,prospective,False,n,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+claude-opus-5-max,claude-opus-5-max,anthropic,2026-07-27,True,claude-opus-5,flagship,backfill,False,n,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+claude-fable-5-1-max,claude-fable-5.1-max,anthropic,2026-09-02,True,claude-fable-5|claude-fable-5-1,flagship,backfill,False,n,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+step-2,step-2,stepfun,2025-01-15,True,,flagship,backfill,False,n,,,Out of window. Step-2 launched officially at WAIC in July 2024; 2025-01-15 is a tracker or listing date.
+step-1o-vision-32k-highres,step-1o-vision-32k-highres,stepfun,2025-01-19,True,,flagship,backfill,False,n,,,"LOW CONFIDENCE. Context and resolution SKU of Step-1o vision, no separate launch announcement found."
+qwen2-5-vl-72b,qwen2.5-vl-72b,alibaba,2025-02-09,True,,flagship,backfill,True,y,2025-01-26,,Qwen2.5-VL family launch. Weights and blog went up 2025-01-26 US time; the repo changelog says 2025-01-28.
+qwen-plus,qwen-plus,alibaba,2025-02-14,True,,mid,backfill,False,n,,,Rolling alias with no discrete launch event; snapshots under it are update events.
+hunyuan-turbo,hunyuan-turbo,tencent,2025-03-15,True,,mid,backfill,False,n,,,Out of window. Hunyuan Turbo dates to 2024; superseded by Turbo S on 2025-02-27.
+hunyuan-turbos,hunyuan-turbos,tencent,2025-03-15,True,,flagship,backfill,False,y,2025-02-27,,"Hunyuan Turbo S, officially released 2025-02-27 on Tencent Cloud API."
+command-a-03,command-a-03,cohere,2025-03-17,True,,flagship,backfill,True,y,2025-03-13,,"Cohere Command A (command-a-03-2025). Date from memory, not re-searched today."
+gemma-3n-e4b,gemma-3n-e4b,google,2025-05-20,True,,flagship,backfill,True,y,,small,"Date is right: Gemma 3n preview was announced 2025-05-20 at I/O. Class set to small (on-device, 4B effective), matching the gemma-3-4b row."
+gemini-2-5-flash-lite,gemini-2.5-flash-lite,google,2025-06-18,True,,small,backfill,False,y,2025-06-17,,"Preview launched 2025-06-17 alongside 2.5 Flash and Pro GA. Date from memory, not re-searched today."
+minimax-m1,minimax-m1,minimax,2025-06-24,True,,flagship,backfill,True,y,2025-06-16,,"MiniMax-M1 open-weight launch. Date from memory, not re-searched today."
+longcat-flash-chat,longcat-flash-chat,meituan,2025-09-17,True,,mid,backfill,True,y,2025-09-01,,Released and open-sourced 2025-09-01 (some trackers say 08-29). Confirm Meituan is on your versioned frontier-vendor list.
+qwen3-next-80b-a3b,qwen3-next-80b-a3b,alibaba,2025-09-17,True,,flagship,backfill,True,y,2025-09-11,,Weights on Hugging Face 2025-09-11; announcement coverage 09-12 China time.
+gemini-2-5-flash-preview-09,gemini-2.5-flash-preview-09,google,2025-09-30,True,,mid,backfill,False,n,,,Duplicate of gemini-2-5-flash-sep-2025 (2025-09-25).
+qwen3-vl-235b-a22b,qwen3-vl-235b-a22b,alibaba,2025-09-30,True,,flagship,backfill,True,y,2025-09-23,,"Qwen3-VL launch. Date from memory, not re-searched today."
+gemini-2-5-flash-lite-preview-09-2025-no,gemini-2.5-flash-lite-preview-09-2025-no,google,2025-10-07,True,,small,backfill,False,y,2025-09-25,,JUDGMENT CALL. Rename to Gemini 2.5 Flash-Lite (Sep 2025) and drop the no-thinking suffix. Announced as a capability update in the same 2025-09-25 post as the Flash Sep 2025 row you already keep. Drop it if you would rather treat it as an update event on gemini-2-5-flash-lite.
+ernie-5-0,ernie-5.0,baidu,2025-11-16,True,,flagship,backfill,False,y,2025-11-13,,Unveiled at Baidu World 2025-11-13 with the preview live on ERNIE Bot and Qianfan the same day. Official GA followed in January 2026 (update event).
+kimi-k2-thinking-turbo,kimi-k2-thinking-turbo,moonshot,2025-11-16,True,,mid,backfill,True,y,2025-11-06,flagship,"Rename to Kimi K2 Thinking; turbo is only the faster serving tier and there is no base K2 Thinking row. Date from memory, not re-searched today."
+dola-seed-2-0,dola-seed-2.0,bytedance,2026-02-11,True,,flagship,backfill,False,y,2026-02-14,,"Doubao Seed 2.0 (Dola is the international Doubao brand, as named on Arena). Family launched 2026-02-14."
+qwen3-5-max,qwen3.5-max,alibaba,2026-03-16,True,,flagship,backfill,False,y,2026-03-20,,"UNCERTAIN. Only found as Qwen3.5-Max-Preview: added to Arena 2026-03-19, announced 03-20, with release promised within two weeks. I could not confirm a GA or API date. If it never got an API string it fails your inclusion rule; verify before locking."
+gemma-4-31b,gemma-4-31b,google,2026-03-31,True,,flagship,backfill,True,y,2026-04-02,,"Gemma 4 family launch, same day as the gemma-4-26b-a4b row."
+dola-seed-2-0-pro,dola-seed-2.0-pro,bytedance,2026-04-02,True,,flagship,backfill,False,n,,,"Duplicate of dola-seed-2-0. Seed 2.0 Pro was the flagship tier of the 2026-02-14 launch, not a later release."
+qwen3-6-plus,qwen3.6-plus,alibaba,2026-04-02,True,,mid,backfill,False,y,2026-03-30,,Preview was live on OpenRouter as qwen3.6-plus-preview on 2026-03-30; official launch post 2026-04-02. Used first availability per the preview rule; keep 04-02 if you anchor to the launch post.
+ernie-5-1,ernie-5.1,baidu,2026-04-29,True,,flagship,backfill,False,y,2026-05-09,,"Official release 2026-05-09 on Qianfan and ERNIE Bot. An Arena-only preview appeared 2026-04-30, which is probably what the 04-29 date reflects."
+qwen3-6-max,qwen3.6-max,alibaba,2026-04-30,True,,flagship,backfill,False,y,2026-04-20,,Exists only as Qwen3.6-Max-Preview. Released 2026-04-20 on Qwen Studio and Model Studio API; OpenRouter listed it 04-27.
+seed-2-1-pro,seed-2.1-pro,bytedance,2026-06-16,True,,flagship,backfill,False,y,2026-06-23,,Seed 2.1 officially released 2026-06-23 (FORCE conference). An Arena-only Seed-2.1-Pro-Preview appeared 2026-06-19.
+qwen3-8-27b,qwen3.8-27b,alibaba,2026-08-21,True,,flagship,backfill,True,y,2026-08-14,,"Open weights released 2026-08-14, one day after the Qwen3.8-Max weights."
+hy4,hy4,tencent,2026-08-30,True,,flagship,backfill,True,y,2026-08-28,,"Shipped as Tencent Hy4 preview, released and open-sourced 2026-08-28. The later full Hy4 release is an update event."
+qwen3-8-flash-next,qwen3.8-flash-next,alibaba,2026-08-30,True,,mid,backfill,True,y,2026-08-26,,Open weights released 2026-08-26. Qwen3.8-Flash is the hosted production version of the same model; treat as one release.
+deepseek-v4-1-flash-max,deepseek-v4.1-flash-max,deepseek,2026-09-11,True,,mid,backfill,True,y,2026-09-10,,Rename to DeepSeek-V4.1-Flash and drop the max suffix; registry has no base row. API and open weights both went live 2026-09-10.
+llama-3-2-11b-vision,Llama 3.2 11B Vision,meta,2026-10-19,True,,flagship,prospective,True,n,2024-09-25,,Out of window. Llama 3.2 launched 2024-09-25; the Oct 2026 date is a provider listing artifact.
+llama-3-2-90b-vision,Llama 3.2 90B Vision,meta,2026-10-19,True,,flagship,prospective,True,n,2024-09-25,,Out of window. Llama 3.2 launched 2024-09-25; the Oct 2026 date is a provider listing artifact.
+code-llama-34b,Code Llama 34B,meta,2026-10-20,True,,flagship,prospective,True,n,2023-08-24,,Out of window. Code Llama launched 2023-08-24; the Oct 2026 date is a provider listing artifact.
+code-llama-70b,Code Llama 70B,meta,2026-10-20,True,,flagship,prospective,True,n,2024-01-29,,Out of window. Code Llama 70B launched 2024-01-29; the Oct 2026 date is a provider listing artifact.
+deepseek-r1,DeepSeek-R1,deepseek,2025-01-20,False,,flagship,backfill,True,y,,,
+qwen2-5-max,Qwen2.5-Max,alibaba,2025-01-25,False,,flagship,backfill,False,y,,,"FLAG (from memory): I recall the launch as 2025-01-28 or 01-29, not 01-25."
+o3-mini,o3-mini,openai,2025-01-31,False,,small,backfill,False,y,,,
+gemini-2-0-flash-feb-2025,Gemini 2.0 Flash (Feb 2025),google,2025-02-05,False,,mid,backfill,False,y,,,
+gemini-2-0-flash-lite,Gemini 2.0 Flash-Lite,google,2025-02-05,False,,small,backfill,False,y,,,
+claude-3-7-sonnet,Claude 3.7 Sonnet,anthropic,2025-02-24,False,,mid,backfill,False,y,,,
+gpt-4-5,GPT-4.5,openai,2025-02-27,False,,flagship,backfill,False,y,,,
+gemma-3-27b,Gemma 3 27B,google,2025-03-11,False,,flagship,backfill,True,y,,,
+gemma-3-12b,Gemma 3 12B,google,2025-03-12,False,,flagship,backfill,True,y,,,
+gemma-3-4b,Gemma 3 4B,google,2025-03-12,False,,small,backfill,True,y,,,
+deepseek-v3-mar-2025,DeepSeek-V3 (Mar 2025),deepseek,2025-03-24,False,,flagship,backfill,True,y,,,
+grok-3,Grok 3,xai,2025-04-09,False,,flagship,backfill,False,y,,,"FLAG (not date-checked, from memory): Grok 3 launched to users 2025-02-17; 04-09 is the API date. Under the first-availability rule the sentiment window was February."
+grok-3-mini,Grok-3 mini,xai,2025-04-09,False,,small,backfill,False,y,,,"FLAG (from memory): same as grok-3; consumer launch was 2025-02-17, 04-09 is the API date."
+gpt-4-1,GPT-4.1,openai,2025-04-14,False,,flagship,backfill,False,y,,,
+gpt-4-1-mini,GPT-4.1 mini,openai,2025-04-14,False,,small,backfill,False,y,,,
+gpt-4-1-nano,GPT-4.1 nano,openai,2025-04-14,False,,small,backfill,False,y,,,
+o3,o3,openai,2025-04-16,False,,flagship,backfill,False,y,,,
+o4-mini,o4-mini,openai,2025-04-16,False,,small,backfill,False,y,,,
+qwen3-235b-a22b,Qwen3-235B-A22B,alibaba,2025-04-28,False,,flagship,backfill,True,y,,,
+qwen3-32b,Qwen3-32B,alibaba,2025-04-28,False,,flagship,backfill,True,y,,,
+claude-opus-4,Claude Opus 4,anthropic,2025-05-22,False,,flagship,backfill,False,y,,,
+claude-sonnet-4,Claude Sonnet 4,anthropic,2025-05-22,False,,mid,backfill,False,y,,,
+deepseek-r1-may-2025,DeepSeek-R1 (May 2025),deepseek,2025-05-28,False,,flagship,backfill,True,y,,,
+gemini-2-5-pro-jun-2025,Gemini 2.5 Pro (Jun 2025),google,2025-06-05,False,,flagship,backfill,False,y,,,FLAG (from memory): Gemini 2.5 Pro was first public as an experimental model on 2025-03-25. Under the preview rule that is the release and 06-05 is a snapshot update.
+gemini-2-5-flash-jun-2025,Gemini 2.5 Flash (Jun 2025),google,2025-06-17,False,,mid,backfill,False,y,,,
+grok-4,Grok 4,xai,2025-07-09,False,,flagship,backfill,False,y,,,
+qwen3-coder-480b-a35b,Qwen3-Coder-480B-A35B,alibaba,2025-07-31,False,,flagship,backfill,True,y,,,"FLAG (from memory): I recall the launch as 2025-07-22, not 07-31."
+glm-4-5,GLM-4.5,zai,2025-08-03,False,,flagship,backfill,True,y,,,"FLAG (from memory): I recall the launch as 2025-07-28, not 08-03."
+claude-opus-4-1,Claude Opus 4.1,anthropic,2025-08-05,False,,flagship,backfill,False,y,,,
+gpt-oss-120b,gpt-oss-120b,openai,2025-08-05,False,,flagship,backfill,True,y,,,
+gpt-oss-20b,gpt-oss-20b,openai,2025-08-05,False,,flagship,backfill,True,y,,,
+gpt-5,GPT-5,openai,2025-08-07,False,,flagship,backfill,False,y,,,
+gpt-5-mini,GPT-5 mini,openai,2025-08-07,False,,small,backfill,False,y,,,
+gpt-5-nano,GPT-5 nano,openai,2025-08-07,False,,small,backfill,False,y,,,
+deepseek-v3-1,DeepSeek-V3.1,deepseek,2025-08-21,False,,flagship,backfill,True,y,,,
+grok-code-fast-1,grok-code-fast-1,xai,2025-08-28,False,,mid,backfill,False,y,,,
+grok-4-fast,Grok 4 Fast,xai,2025-09-19,False,,mid,backfill,False,y,,,
+deepseek-v3-1-terminus,DeepSeek-V3.1-Terminus,deepseek,2025-09-22,False,,flagship,backfill,True,y,,,
+qwen3-max,Qwen3-Max,alibaba,2025-09-24,False,,flagship,backfill,False,y,,,
+gemini-2-5-flash-sep-2025,Gemini 2.5 Flash (Sep 2025),google,2025-09-25,False,,mid,backfill,False,y,,,
+claude-sonnet-4-5,Claude Sonnet 4.5,anthropic,2025-09-29,False,,mid,backfill,False,y,,,
+deepseek-v3-2-exp,DeepSeek-V3.2-Exp,deepseek,2025-09-29,False,,flagship,backfill,True,y,,,
+glm-4-6,GLM-4.6,zai,2025-09-30,False,,flagship,backfill,True,y,,,
+claude-haiku-4-5,Claude Haiku 4.5,anthropic,2025-10-15,False,,small,backfill,False,y,,,
+minimax-m2,MiniMax-M2,minimax,2025-10-27,False,,flagship,backfill,True,y,,,
+gpt-5-1-codex,GPT-5.1-Codex,openai,2025-11-12,False,,flagship,backfill,False,y,,,
+gpt-5-1-codex-mini,GPT-5.1-Codex-mini,openai,2025-11-12,False,,small,backfill,False,y,,,
+gpt-5-1,GPT-5.1,openai,2025-11-13,False,,flagship,backfill,False,y,,,
+grok-4-1,Grok 4.1,xai,2025-11-17,False,,flagship,backfill,False,y,,,
+gemini-3-pro,Gemini 3 Pro,google,2025-11-18,False,,flagship,backfill,False,y,,,
+grok-4-1-fast,Grok 4.1 Fast,xai,2025-11-19,False,,mid,backfill,False,y,,,
+claude-opus-4-5,Claude Opus 4.5,anthropic,2025-11-24,False,,flagship,backfill,False,y,,,
+deepseek-v3-2,DeepSeek-V3.2,deepseek,2025-12-01,False,,flagship,backfill,True,y,,,
+gpt-5-2,GPT-5.2,openai,2025-12-11,False,,flagship,backfill,False,y,,,
+gemini-3-flash,Gemini 3 Flash,google,2025-12-17,False,,mid,backfill,False,y,,,
+gpt-5-2-codex,GPT-5.2 Codex,openai,2025-12-18,False,,flagship,backfill,False,y,,,
+glm-4-7,GLM-4.7,zai,2025-12-22,False,,flagship,backfill,True,y,,,
+minimax-m2-1,MiniMax-M2.1,minimax,2025-12-23,False,,flagship,backfill,True,y,,,
+kimi-k2-5,Kimi K2.5,moonshot,2026-01-27,False,,flagship,backfill,True,y,,,
+claude-opus-4-6,Claude Opus 4.6,anthropic,2026-02-05,False,,flagship,backfill,False,y,,,
+gpt-5-3-codex,GPT-5.3 Codex,openai,2026-02-05,False,,flagship,backfill,False,y,,,
+glm-5,GLM-5,zai,2026-02-11,False,,flagship,backfill,True,y,,,
+minimax-m2-5,MiniMax-M2.5,minimax,2026-02-12,False,,flagship,backfill,True,y,,,
+qwen3-5-397b-a17b,Qwen3.5 397B-A17B,alibaba,2026-02-13,False,,flagship,backfill,True,y,,,
+claude-sonnet-4-6,Claude Sonnet 4.6,anthropic,2026-02-17,False,,mid,backfill,False,y,,,
+grok-4-20,Grok 4.20,xai,2026-02-17,False,,flagship,backfill,False,y,,,
+gemini-3-1-pro,Gemini 3.1 Pro,google,2026-02-19,False,,flagship,backfill,False,y,,,
+gemini-3-1-flash-lite,Gemini 3.1 Flash-Lite,google,2026-03-03,False,,small,backfill,False,y,,,
+gpt-5-4,GPT-5.4,openai,2026-03-05,False,,flagship,backfill,False,y,,,
+gpt-5-4-mini,GPT-5.4 Mini,openai,2026-03-17,False,,small,backfill,False,y,,,
+gpt-5-4-nano,GPT-5.4 Nano,openai,2026-03-17,False,,small,backfill,False,y,,,
+minimax-m2-7,MiniMax-M2.7,minimax,2026-03-18,False,,flagship,backfill,True,y,,,
+gemma-4-26b-a4b,Gemma 4 26B A4B,google,2026-04-02,False,,flagship,backfill,True,y,,,
+glm-5-1,GLM-5.1,zai,2026-04-07,False,,flagship,backfill,True,y,,,
+muse-spark,Muse Spark,meta,2026-04-08,False,,flagship,backfill,False,y,,,
+claude-opus-4-7,Claude Opus 4.7,anthropic,2026-04-16,False,,flagship,backfill,False,y,,,
+kimi-k2-6,Kimi K2.6,moonshot,2026-04-20,False,,flagship,backfill,True,y,,,
+gpt-5-5,GPT-5.5,openai,2026-04-23,False,,flagship,backfill,False,y,,,
+mimo-v2-5-pro,MiMo-V2.5-Pro,xiaomi,2026-04-23,False,,flagship,backfill,True,y,,,
+deepseek-v4-flash,DeepSeek-V4-Flash,deepseek,2026-04-24,False,,mid,backfill,True,y,,,
+deepseek-v4-pro,DeepSeek-V4-Pro,deepseek,2026-04-24,False,,flagship,backfill,True,y,,,
+gpt-5-5-instant,GPT-5.5 Instant,openai,2026-05-05,False,,flagship,backfill,False,y,,,
+gemini-3-5-flash,Gemini 3.5 Flash,google,2026-05-19,False,,mid,backfill,False,y,,,
+qwen3-7-max,Qwen3.7-Max,alibaba,2026-05-19,False,,flagship,backfill,False,y,,,
+claude-opus-4-8,Claude Opus 4.8,anthropic,2026-05-28,False,,flagship,backfill,False,y,,,
+grok-build-0-1,Grok Build 0.1,xai,2026-05-29,False,,flagship,backfill,False,y,,,
+minimax-m3,MiniMax-M3,minimax,2026-06-01,False,,flagship,backfill,True,y,,,
+claude-fable-5,Claude Fable 5,anthropic,2026-06-09,False,,flagship,backfill,False,y,,,
+glm-5-2,GLM-5.2,zai,2026-06-16,False,,flagship,backfill,True,y,,,
+claude-sonnet-5,Claude Sonnet 5,anthropic,2026-06-30,False,,mid,backfill,False,y,,,
+grok-4-5,Grok 4.5,xai,2026-07-08,False,,flagship,backfill,False,y,,,
+gpt-5-6-luna,GPT-5.6 Luna,openai,2026-07-09,False,,small,backfill,False,y,,,
+gpt-5-6-sol,GPT-5.6 Sol,openai,2026-07-09,False,,flagship,backfill,False,y,,,
+gpt-5-6-terra,GPT-5.6 Terra,openai,2026-07-09,False,,mid,backfill,False,y,,,
+muse-spark-1-1,Muse Spark 1.1,meta,2026-07-09,False,,flagship,backfill,False,y,,,
+kimi-k3,Kimi K3,moonshot,2026-07-16,False,,flagship,backfill,True,y,,,
+gemini-3-5-flash-lite,Gemini 3.5 Flash-Lite,google,2026-07-21,False,,small,backfill,False,y,,,
+gemini-3-6-flash,Gemini 3.6 Flash,google,2026-07-21,False,,mid,backfill,False,y,,,
+claude-opus-5,Claude Opus 5,anthropic,2026-07-24,False,,flagship,backfill,False,y,,,
+qwen-3-8-max,Qwen 3.8 Max,alibaba,2026-08-02,False,,flagship,backfill,False,y,,,"Verified today: official launch 2026-08-03 China time (Aug 2 US). A Max-Preview was usable via Qoder from 2026-07-19, so the preview rule would move this to 07-19."
+muse-spark-1-2,Muse Spark 1.2,meta,2026-08-05,False,,flagship,backfill,False,y,,,
+muse-glimmer,Muse Glimmer,meta,2026-08-10,False,,flagship,backfill,True,y,,,
+grok-4-6,Grok 4.6,xai,2026-08-12,False,,flagship,backfill,False,y,,,
+gemini-3-7-flash,Gemini 3.7 Flash,google,2026-08-13,False,,mid,backfill,False,y,,,
+glm-5-3-flash,GLM-5.3-Flash,zai,2026-08-20,False,,mid,backfill,True,y,,,
+claude-fable-5-1,Claude Fable 5.1,anthropic,2026-09-01,False,,flagship,backfill,False,y,,,
+qwen3-8-max-0902,Qwen3.8 Max (0902),alibaba,2026-09-01,False,,flagship,backfill,False,y,,,FLAG: dated snapshot of Qwen3.8-Max. Keep as its own release only if Alibaba announced it as a capability change; otherwise log as an update event on qwen-3-8-max.
+gemini-3-8-flash,Gemini 3.8 Flash,google,2026-09-02,False,,mid,backfill,False,y,,,
+muse-spark-1-3,Muse Spark 1.3,meta,2026-09-02,False,,flagship,backfill,False,y,,,
+gpt-6-astra,GPT-6 Astra,openai,2026-09-03,False,,flagship,backfill,False,y,,,
+grok-4-7,Grok 4.7,xai,2026-09-21,False,,flagship,prospective,False,y,,,
+mimo-v2-6-pro,MiMo-V2.6 Pro,xiaomi,2026-09-21,False,,flagship,prospective,True,y,,,
+claude-opus-5-5,Claude Opus 5.5,anthropic,2026-09-22,False,,flagship,prospective,False,y,,,
+gpt-6-luna,GPT-6 Luna,openai,2026-09-22,False,,small,prospective,False,y,,,
+gpt-6-sol,GPT-6 Sol,openai,2026-09-22,False,,flagship,prospective,False,y,,,
+claude-sonnet-5-5,Claude Sonnet 5.5,anthropic,2026-09-28,False,,mid,prospective,False,y,,,
+gpt-6-1-sol,GPT-6.1 Sol,openai,2026-09-29,False,,flagship,prospective,False,y,,,
+claude-haiku-5-5,Claude Haiku 5.5,anthropic,2026-10-07,False,,small,prospective,False,y,,,
+muse-wonder,Muse Wonder,meta,2026-10-12,False,,flagship,prospective,False,y,,,
+gemini-4-argon,Gemini 4 Argon,google,2026-10-13,False,,flagship,prospective,False,y,,,
+muse-spark-open,Muse Spark Open,meta,2026-10-15,False,,flagship,prospective,True,y,,,
+kimi-k3-1-pro,Kimi K3.1 Pro,moonshot,2026-10-23,False,,flagship,prospective,True,y,,,
+gpt-6-1-terra,GPT-6.1 Terra,openai,2026-10-26,False,,mid,prospective,False,y,,,
+claude-fable-5-2,Claude Fable 5.2,anthropic,2026-11-09,False,,flagship,prospective,False,y,,,
+muse-ember,Muse Ember,meta,2026-11-09,False,,small,prospective,False,y,,,
+gemini-4-carbon,Gemini 4 Carbon,google,2026-11-10,False,,flagship,prospective,False,y,,,
+gemini-4-hydrogen,Gemini 4 Hydrogen,google,2026-11-12,False,,flagship,prospective,False,y,,,
+qwen4-max,Qwen4-Max,alibaba,2026-11-16,False,,flagship,prospective,False,y,,,
+gpt-6-2-astra,GPT-6.2 Astra,openai,2026-11-17,False,,flagship,prospective,False,y,,,
+gpt-6-2-sol,GPT-6.2 Sol,openai,2026-11-17,False,,flagship,prospective,False,y,,,
+gemini-4-neon,Gemini 4 Neon,google,2026-11-18,False,,flagship,prospective,False,y,,,
+muse-ember-1-1,Muse Ember 1.1,meta,2026-12-08,False,,small,prospective,False,y,,,
