@@ -13,16 +13,16 @@ not a match.
 
 | Source | Names seen | Matched | Unmatched | Unmatched with a variant hint |
 |---|---:|---:|---:|---:|
-| arena | 487 | 264 | 223 | 50 |
+| arena | 488 | 263 | 225 | 50 |
 | epoch | 82 | 82 | 0 | 0 |
 | openrouter | 138 | 106 | 32 | 0 |
 
-## arena (223)
+## arena (225)
 
 | Source name | Best tier on page | Variant of | Fuzzy suggestions (model_id, similarity) |
 |---|---:|---|---|
+| `Gemini Helium (xHigh)` | 1 |  | none |
 | `Claude Opus 4.5 (High, 32K, 20251101)` | 3 | `claude-opus-4-5` | `claude-opus-4-5` (0.85) |
-| `MiniMax-M4` | 3 |  | `minimax-m3` (0.89), `minimax-m2` (0.89), `minimax-m2-7` (0.84) |
 | `Qwen3.7-Max-Preview` | 3 | `qwen3-7-max` | `qwen-3-6-max-preview` (0.94) |
 | `Alpaca 13B` | 4 |  | none |
 | `Amazon Nova 2 Lite` | 4 |  | `amazon-nova-lite` (0.97) |
@@ -171,6 +171,7 @@ not a match.
 | `MiniMax-M1` | 4 |  | `minimax-m2-1` (0.95), `minimax-m3` (0.89), `minimax-m2` (0.89) |
 | `MiniMax-M2.1 Preview` | 4 | `minimax-m2-1` | none |
 | `MiniMax-M3.1-Flash` | 4 |  | `minimax-m3` (0.75) |
+| `MiniMax-M4` | 4 |  | `minimax-m3` (0.89), `minimax-m2` (0.89), `minimax-m2-7` (0.84) |
 | `Mistral 7B Instruct` | 4 |  | `mistral-7b-v0-3` (0.92), `mistral-7b-v0-2` (0.92), `mistral-7b-v0-1` (0.92) |
 | `Mistral Large 2 (2407)` | 4 |  | `mistral-large-2-jul-2024` (0.97), `mistral-large` (0.91), `mistral-large-4` (0.87) |
 | `Mistral Medium 3 (2505)` | 4 | `mistral-medium-3` | `mistral-medium-3` (0.97), `mistral-medium-3-1` (0.91), `mistral-medium-3-5` (0.91) |
@@ -221,6 +222,7 @@ not a match.
 | `Reka Flash 21B (Online, 20240226)` | 4 |  | none |
 | `Ring-flash-2.0` | 4 |  | none |
 | `RWKV-4 Raven 14B` | 4 |  | none |
+| `Seed-2.2-turbo` | 4 |  | none |
 | `Seed2.1 Pro Preview` | 4 |  | none |
 | `SmolLM2 1.7B Instruct` | 4 |  | `llama-3-2-1b` (0.8), `llama-3-1-70b` (0.78) |
 | `Snowflake Arctic Instruct` | 4 |  | none |
@@ -254,7 +256,7 @@ not a match.
 | `inclusionai/ling-3.0-flash` | 1 |  | none |
 | `inclusionai/ling-3.0-flash-vl` | 1 |  | none |
 | `inclusionai/ling-3.1-flash` | 1 |  | none |
-| `meta/muse-glimmer-30b` | 1 |  | `muse-glimmer` (0.88) |
+| `meta/muse-glimmer-30b` | 1 |  | `muse-glimmer` (0.88), `muse-glimmer-1-5` (0.85) |
 | `minimax/minimax-m3.1-flash` | 1 |  | `minimax-m3` (0.75) |
 | `nvidia/nemotron-3.5-super-vl` | 1 |  | `nemotron-3-super` (0.9) |
 | `openai/gpt-5.6-luna-pro` | 1 |  | `gpt-5-6-luna` (0.86), `gpt-6-luna` (0.8) |
