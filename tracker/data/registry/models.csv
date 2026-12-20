@@ -416,6 +416,7 @@ muse-ember,Muse Ember,Meta AI,2026-11-09,false,Muse Ember
 muse-ember-1-1,Muse Ember 1.1,Meta AI,2026-12-08,false,Muse Ember
 muse-glimmer,Muse Glimmer,Meta AI,2026-08-10,true,Muse Glimmer
 muse-glimmer-1-5,Muse Glimmer 1.5,Meta AI,2026-12-18,true,Muse Glimmer
+muse-glimmer-1-5-int4,Muse Glimmer 1.5 INT4,Meta AI,2026-12-18,true,Muse Glimmer
 muse-spark,Muse Spark,Meta AI,2026-04-08,false,Muse Spark
 muse-spark-1-1,Muse Spark 1.1,Meta AI,2026-07-09,false,Muse Spark
 muse-spark-1-2,Muse Spark 1.2,Meta AI,2026-08-05,false,Muse Spark

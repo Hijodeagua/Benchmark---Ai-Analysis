@@ -13,11 +13,11 @@ not a match.
 
 | Source | Names seen | Matched | Unmatched | Unmatched with a variant hint |
 |---|---:|---:|---:|---:|
-| arena | 488 | 263 | 225 | 50 |
-| epoch | 82 | 82 | 0 | 0 |
+| arena | 490 | 263 | 227 | 52 |
+| epoch | 83 | 83 | 0 | 0 |
 | openrouter | 138 | 106 | 32 | 0 |
 
-## arena (225)
+## arena (227)
 
 | Source name | Best tier on page | Variant of | Fuzzy suggestions (model_id, similarity) |
 |---|---:|---|---|
@@ -172,6 +172,8 @@ not a match.
 | `MiniMax-M2.1 Preview` | 4 | `minimax-m2-1` | none |
 | `MiniMax-M3.1-Flash` | 4 |  | `minimax-m3` (0.75) |
 | `MiniMax-M4` | 4 |  | `minimax-m3` (0.89), `minimax-m2` (0.89), `minimax-m2-7` (0.84) |
+| `Mistral 5 Flash (max)` | 4 | `mistral-5-flash-preview` | `mistral-5-flash-preview` (0.97), `mistral-5-nano-preview` (0.75) |
+| `Mistral 5 Nano (max)` | 4 | `mistral-5-nano-preview` | `mistral-5-nano-preview` (0.97), `mistral-5-flash-preview` (0.75) |
 | `Mistral 7B Instruct` | 4 |  | `mistral-7b-v0-3` (0.92), `mistral-7b-v0-2` (0.92), `mistral-7b-v0-1` (0.92) |
 | `Mistral Large 2 (2407)` | 4 |  | `mistral-large-2-jul-2024` (0.97), `mistral-large` (0.91), `mistral-large-4` (0.87) |
 | `Mistral Medium 3 (2505)` | 4 | `mistral-medium-3` | `mistral-medium-3` (0.97), `mistral-medium-3-1` (0.91), `mistral-medium-3-5` (0.91) |

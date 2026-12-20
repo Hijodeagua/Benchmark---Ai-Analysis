@@ -1226,6 +1226,12 @@ epoch,Muse Glimmer 1.5 (low),muse-glimmer-1-5,seed_alias,listed under Muse Glimm
 epoch,Muse Glimmer 1.5 (medium),muse-glimmer-1-5,seed_alias,listed under Muse Glimmer 1.5
 epoch,Muse Glimmer 1.5 (unknown),muse-glimmer-1-5,seed_alias,listed under Muse Glimmer 1.5
 epoch,Muse Glimmer 1.5 (xhigh),muse-glimmer-1-5,seed_alias,listed under Muse Glimmer 1.5
+epoch,Muse Glimmer 1.5 INT4,muse-glimmer-1-5-int4,seed,
+epoch,Muse Glimmer 1.5 INT4 (high),muse-glimmer-1-5-int4,seed_alias,listed under Muse Glimmer 1.5 INT4
+epoch,Muse Glimmer 1.5 INT4 (low),muse-glimmer-1-5-int4,seed_alias,listed under Muse Glimmer 1.5 INT4
+epoch,Muse Glimmer 1.5 INT4 (medium),muse-glimmer-1-5-int4,seed_alias,listed under Muse Glimmer 1.5 INT4
+epoch,Muse Glimmer 1.5 INT4 (unknown),muse-glimmer-1-5-int4,seed_alias,listed under Muse Glimmer 1.5 INT4
+epoch,Muse Glimmer 1.5 INT4 (xhigh),muse-glimmer-1-5-int4,seed_alias,listed under Muse Glimmer 1.5 INT4
 epoch,Muse Spark,muse-spark,seed,
 epoch,Muse Spark 1.1,muse-spark-1-1,seed,
 epoch,Muse Spark 1.1 (high),muse-spark-1-1,seed_alias,listed under Muse Spark 1.1
@@ -1255,6 +1261,11 @@ epoch,Muse Wonder (medium),muse-wonder,seed_alias,listed under Muse Wonder
 epoch,Muse Wonder (minimal),muse-wonder,seed_alias,listed under Muse Wonder
 epoch,Muse Wonder (unknown),muse-wonder,seed_alias,listed under Muse Wonder
 epoch,Muse Wonder (xhigh),muse-wonder,seed_alias,listed under Muse Wonder
+epoch,Muse-Glimmer-1.5-30B-GGUF_high,muse-glimmer-1-5-int4,seed_alias,listed under Muse Glimmer 1.5 INT4
+epoch,Muse-Glimmer-1.5-30B-GGUF_low,muse-glimmer-1-5-int4,seed_alias,listed under Muse Glimmer 1.5 INT4
+epoch,Muse-Glimmer-1.5-30B-GGUF_medium,muse-glimmer-1-5-int4,seed_alias,listed under Muse Glimmer 1.5 INT4
+epoch,Muse-Glimmer-1.5-30B-GGUF_unknown,muse-glimmer-1-5-int4,seed_alias,listed under Muse Glimmer 1.5 INT4
+epoch,Muse-Glimmer-1.5-30B-GGUF_xhigh,muse-glimmer-1-5-int4,seed_alias,listed under Muse Glimmer 1.5 INT4
 epoch,Muse-Glimmer-1.5-30B_high,muse-glimmer-1-5,seed_alias,listed under Muse Glimmer 1.5
 epoch,Muse-Glimmer-1.5-30B_low,muse-glimmer-1-5,seed_alias,listed under Muse Glimmer 1.5
 epoch,Muse-Glimmer-1.5-30B_medium,muse-glimmer-1-5,seed_alias,listed under Muse Glimmer 1.5

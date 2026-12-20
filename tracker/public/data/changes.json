@@ -1,58 +1,27 @@
 {
  "schema_version": "1.0",
- "date": "2026-12-19",
- "previous_date": "2026-12-18",
- "generated_at": "2026-12-19T12:17:24Z",
+ "date": "2026-12-20",
+ "previous_date": "2026-12-19",
+ "generated_at": "2026-12-20T12:25:23Z",
  "new_models": [
   {
-   "model_id": "arena~gemini-helium-xhigh",
-   "name": "Gemini Helium (xHigh)",
-   "lab": "Google DeepMind",
+   "model_id": "arena~mistral-5-flash-max",
+   "name": "Mistral 5 Flash (max)",
+   "lab": "Mistral AI",
    "domains": [
-    "coding",
-    "everyday",
-    "writing"
+    "agentic"
    ]
   },
   {
-   "model_id": "arena~seed-2-2-turbo",
-   "name": "Seed-2.2-turbo",
-   "lab": "ByteDance",
+   "model_id": "arena~mistral-5-nano-max",
+   "name": "Mistral 5 Nano (max)",
+   "lab": "Mistral AI",
    "domains": [
-    "coding"
+    "agentic"
    ]
   }
  ],
- "tier_changes": [
-  {
-   "domain": "writing",
-   "model_id": "claude-fable-5",
-   "name": "Claude Fable 5",
-   "from": 4,
-   "to": 3
-  },
-  {
-   "domain": "writing",
-   "model_id": "claude-opus-5-5",
-   "name": "Claude Opus 5.5",
-   "from": 3,
-   "to": 2
-  },
-  {
-   "domain": "writing",
-   "model_id": "gemini-4-hydrogen",
-   "name": "Gemini 4 Hydrogen",
-   "from": 4,
-   "to": 3
-  },
-  {
-   "domain": "writing",
-   "model_id": "gemini-4-neon",
-   "name": "Gemini 4 Neon",
-   "from": 2,
-   "to": 3
-  }
- ],
+ "tier_changes": [],
  "price_changes": [],
  "new_leaders": [],
  "sources_failed": [
@@ -65,7 +34,7 @@
  ],
  "counts": {
   "new_models": 2,
-  "tier_changes": 4,
+  "tier_changes": 0,
   "price_changes": 0,
   "new_leaders": 0,
   "sources_failed": 1
