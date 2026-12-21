@@ -1,23 +1,18 @@
 {
  "schema_version": "1.0",
- "date": "2026-12-20",
- "previous_date": "2026-12-19",
- "generated_at": "2026-12-20T12:25:23Z",
+ "date": "2026-12-21",
+ "previous_date": "2026-12-20",
+ "generated_at": "2026-12-21T15:30:36Z",
  "new_models": [
   {
-   "model_id": "arena~mistral-5-flash-max",
-   "name": "Mistral 5 Flash (max)",
-   "lab": "Mistral AI",
+   "model_id": "gemini-helium",
+   "name": "Gemini Helium",
+   "lab": "Google DeepMind",
    "domains": [
-    "agentic"
-   ]
-  },
-  {
-   "model_id": "arena~mistral-5-nano-max",
-   "name": "Mistral 5 Nano (max)",
-   "lab": "Mistral AI",
-   "domains": [
-    "agentic"
+    "agentic",
+    "coding",
+    "everyday",
+    "writing"
    ]
   }
  ],
@@ -33,7 +28,7 @@
   }
  ],
  "counts": {
-  "new_models": 2,
+  "new_models": 1,
   "tier_changes": 0,
   "price_changes": 0,
   "new_leaders": 0,

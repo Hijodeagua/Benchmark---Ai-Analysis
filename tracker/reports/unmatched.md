@@ -13,15 +13,14 @@ not a match.
 
 | Source | Names seen | Matched | Unmatched | Unmatched with a variant hint |
 |---|---:|---:|---:|---:|
-| arena | 490 | 263 | 227 | 52 |
-| epoch | 83 | 83 | 0 | 0 |
+| arena | 490 | 264 | 226 | 52 |
+| epoch | 84 | 84 | 0 | 0 |
 | openrouter | 138 | 106 | 32 | 0 |
 
-## arena (227)
+## arena (226)
 
 | Source name | Best tier on page | Variant of | Fuzzy suggestions (model_id, similarity) |
 |---|---:|---|---|
-| `Gemini Helium (xHigh)` | 1 |  | none |
 | `Claude Opus 4.5 (High, 32K, 20251101)` | 3 | `claude-opus-4-5` | `claude-opus-4-5` (0.85) |
 | `Qwen3.7-Max-Preview` | 3 | `qwen3-7-max` | `qwen-3-6-max-preview` (0.94) |
 | `Alpaca 13B` | 4 |  | none |

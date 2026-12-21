@@ -139,6 +139,7 @@ arena,Gemini 4 Hydrogen (High),gemini-4-hydrogen,auto_exact,
 arena,Gemini 4 Hydrogen (xHigh),gemini-4-hydrogen,auto_exact,
 arena,Gemini 4 Neon (High),gemini-4-neon,auto_exact,
 arena,Gemini 4 Neon (xHigh),gemini-4-neon,auto_exact,
+arena,Gemini Helium (xHigh),gemini-helium,auto_exact,
 arena,Gemma 2 27B IT,gemma-2-27b,auto_exact,
 arena,Gemma 2 9B IT,gemma-2-9b,auto_exact,
 arena,Gemma 3 12B IT,gemma-3-12b,auto_exact,
@@ -926,6 +927,13 @@ epoch,Gemini 4 Neon (low),gemini-4-neon,seed_alias,listed under Gemini 4 Neon
 epoch,Gemini 4 Neon (medium),gemini-4-neon,seed_alias,listed under Gemini 4 Neon
 epoch,Gemini 4 Neon (unknown),gemini-4-neon,seed_alias,listed under Gemini 4 Neon
 epoch,Gemini 4 Neon (xhigh),gemini-4-neon,seed_alias,listed under Gemini 4 Neon
+epoch,Gemini Helium,gemini-helium,seed,
+epoch,Gemini Helium (high),gemini-helium,seed_alias,listed under Gemini Helium
+epoch,Gemini Helium (low),gemini-helium,seed_alias,listed under Gemini Helium
+epoch,Gemini Helium (medium),gemini-helium,seed_alias,listed under Gemini Helium
+epoch,Gemini Helium (minimal),gemini-helium,seed_alias,listed under Gemini Helium
+epoch,Gemini Helium (unknown),gemini-helium,seed_alias,listed under Gemini Helium
+epoch,Gemini Helium (xhigh),gemini-helium,seed_alias,listed under Gemini Helium
 epoch,Gemini Robotics-ER 1.6,gemini-robotics-er-1-6,seed,
 epoch,Gemini Robotics-ER 1.6 Preview,gemini-robotics-er-1-6,seed_alias,listed under Gemini Robotics-ER 1.6
 epoch,Gemma 2 27B,gemma-2-27b,seed,
@@ -1936,6 +1944,12 @@ epoch,gemini-4-neon_medium,gemini-4-neon,seed_alias,listed under Gemini 4 Neon
 epoch,gemini-4-neon_unknown,gemini-4-neon,seed_alias,listed under Gemini 4 Neon
 epoch,gemini-4-neon_xhigh,gemini-4-neon,seed_alias,listed under Gemini 4 Neon
 epoch,gemini-exp-1206,gemini-2-0-flash-dec-2024,seed_alias,listed under Gemini 2.0 Flash (Dec 2024)
+epoch,gemini-helium_high,gemini-helium,seed_alias,listed under Gemini Helium
+epoch,gemini-helium_low,gemini-helium,seed_alias,listed under Gemini Helium
+epoch,gemini-helium_medium,gemini-helium,seed_alias,listed under Gemini Helium
+epoch,gemini-helium_minimal,gemini-helium,seed_alias,listed under Gemini Helium
+epoch,gemini-helium_unknown,gemini-helium,seed_alias,listed under Gemini Helium
+epoch,gemini-helium_xhigh,gemini-helium,seed_alias,listed under Gemini Helium
 epoch,gemini-robotics-er-1.5-preview,gemini-robotics-er-1-5-preview,seed,
 epoch,gemini-robotics-er-1.6-preview,gemini-robotics-er-1-6,seed_alias,listed under Gemini Robotics-ER 1.6
 epoch,gemma-2-27b,gemma-2-27b,seed_alias,listed under Gemma 2 27B

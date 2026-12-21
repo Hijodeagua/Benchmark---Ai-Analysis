@@ -1,5 +1,4 @@
 source,source_name,best_tier,suggested_model_id,basis,accept
-arena,Gemini Helium (xHigh),1,,,
 arena,"Claude Opus 4.5 (High, 32K, 20251101)",3,claude-opus-4-5,variant,
 arena,Qwen3.7-Max-Preview,3,qwen3-7-max,variant,
 arena,Alpaca 13B,4,,,

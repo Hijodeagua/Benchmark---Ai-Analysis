@@ -5,4 +5,4 @@ status to `rejected` if any is wrong.
 
 | Source | Source name | model_id |
 |---|---|---|
-| | none | |
+| arena | `Gemini Helium (xHigh)` | `gemini-helium` |
