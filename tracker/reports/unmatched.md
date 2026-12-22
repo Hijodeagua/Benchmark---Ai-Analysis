@@ -13,16 +13,15 @@ not a match.
 
 | Source | Names seen | Matched | Unmatched | Unmatched with a variant hint |
 |---|---:|---:|---:|---:|
-| arena | 490 | 264 | 226 | 52 |
-| epoch | 84 | 84 | 0 | 0 |
+| arena | 491 | 264 | 227 | 52 |
+| epoch | 86 | 86 | 0 | 0 |
 | openrouter | 138 | 106 | 32 | 0 |
 
-## arena (226)
+## arena (227)
 
 | Source name | Best tier on page | Variant of | Fuzzy suggestions (model_id, similarity) |
 |---|---:|---|---|
-| `Claude Opus 4.5 (High, 32K, 20251101)` | 3 | `claude-opus-4-5` | `claude-opus-4-5` (0.85) |
-| `Qwen3.7-Max-Preview` | 3 | `qwen3-7-max` | `qwen-3-6-max-preview` (0.94) |
+| `Kimi K3.2 Flash (Max)` | 3 |  | `kimi-k3` (0.75) |
 | `Alpaca 13B` | 4 |  | none |
 | `Amazon Nova 2 Lite` | 4 |  | `amazon-nova-lite` (0.97) |
 | `Amazon Nova Lite 1.0` | 4 |  | `amazon-nova-lite` (0.94) |
@@ -45,6 +44,7 @@ not a match.
 | `Claude 3.7 Sonnet (Thinking 32K, 20250219)` | 4 | `claude-3-7-sonnet` | `claude-3-7-sonnet` (0.8) |
 | `Claude Opus 4 (Thinking 16K, 20250514)` | 4 | `claude-opus-4` | `claude-opus-4` (0.78) |
 | `Claude Opus 4.1 (Thinking 16K, 20250805)` | 4 | `claude-opus-4-1` | `claude-opus-4-1` (0.78) |
+| `Claude Opus 4.5 (High, 32K, 20251101)` | 4 | `claude-opus-4-5` | `claude-opus-4-5` (0.85) |
 | `Claude Sonnet 4 (Thinking 32K, 20250514)` | 4 | `claude-sonnet-4` | `claude-sonnet-4` (0.79), `claude-sonnet-4-6` (0.75), `claude-sonnet-4-5` (0.75) |
 | `Claude Sonnet 4.5 (High, 32K, 20250929)` | 4 | `claude-sonnet-4-5` | `claude-sonnet-4-5` (0.86) |
 | `Code Llama 34B Instruct` | 4 |  | `llama-3-1-8b` (0.82), `llama-3-2-3b` (0.81), `llama-3-2-1b` (0.81) |
@@ -216,6 +216,7 @@ not a match.
 | `Qwen3-VL-235B-A22B-Thinking` | 4 |  | `qwen3-235b-a22b-thinking-jul-2025` (0.88) |
 | `Qwen3.5-Max-Preview` | 4 |  | `qwen-3-6-max-preview` (0.94) |
 | `Qwen3.7-Max (20260517)` | 4 | `qwen3-7-max` | `qwen2-5-max` (0.75) |
+| `Qwen3.7-Max-Preview` | 4 | `qwen3-7-max` | `qwen-3-6-max-preview` (0.94) |
 | `Qwen3.8-Flash-Next` | 4 |  | `qwen3-8-flash` (0.85), `qwen3-7-flash` (0.8), `qwen-3-6-flash` (0.8) |
 | `Reka Core (20240904)` | 4 |  | none |
 | `Reka Flash (20240904)` | 4 |  | none |

@@ -46,11 +46,13 @@ claude-opus-4-7,Claude Opus 4.7,Anthropic,2026-04-16,false,Claude Opus
 claude-opus-4-8,Claude Opus 4.8,Anthropic,2026-05-28,false,Claude Opus
 claude-opus-5,Claude Opus 5,Anthropic,2026-07-24,false,Claude Opus
 claude-opus-5-5,Claude Opus 5.5,Anthropic,2026-09-22,false,Claude Opus
+claude-opus-5-6,Claude Opus 5.6,Anthropic,2026-12-21,false,Claude Opus
 claude-sonnet-4,Claude Sonnet 4,Anthropic,2025-05-22,false,Claude Sonnet
 claude-sonnet-4-5,Claude Sonnet 4.5,Anthropic,2025-09-29,false,Claude Sonnet
 claude-sonnet-4-6,Claude Sonnet 4.6,Anthropic,2026-02-17,false,Claude Sonnet
 claude-sonnet-5,Claude Sonnet 5,Anthropic,2026-06-30,false,Claude Sonnet
 claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,2026-09-28,false,Claude Sonnet
+claude-sonnet-5-6,Claude Sonnet 5.6,Anthropic,2026-12-21,false,Claude Sonnet
 claude-strudel-v4-p,claude-strudel-v4-p,Anthropic,2025-05-22,false,claude strudel
 claude-strudel-v4-p-high,claude-strudel-v4-p_high,Anthropic,2025-05-22,false,claude strudel
 claude-strudel-v4-p-max,claude-strudel-v4-p_max,Anthropic,2025-05-22,false,claude strudel
@@ -261,6 +263,7 @@ gpt-6-astra,GPT-6 Astra,OpenAI,2026-09-03,false,GPT
 gpt-6-luna,GPT-6 Luna,OpenAI,2026-09-22,false,GPT
 gpt-6-luna-decisions,GPT-6 Luna Decisions,OpenAI,2026-09-22,false,GPT
 gpt-6-sol,GPT-6 Sol,OpenAI,2026-09-22,false,GPT
+gpt-ada,GPT-Ada,OpenAI,2026-12-21,false,GPT Ada
 gpt-j-6b,GPT-J-6B,EleutherAI,2021-08-05,true,GPT J
 gpt-neo-2-7b,GPT-Neo-2.7B,EleutherAI,2021-03-30,true,GPT Neo
 gpt-neox-20b,GPT-NeoX-20B,EleutherAI,2022-04-07,true,GPT NeoX

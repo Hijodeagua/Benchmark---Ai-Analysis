@@ -411,6 +411,13 @@ epoch,Claude Opus 5.5 (medium),claude-opus-5-5,seed_alias,listed under Claude Op
 epoch,Claude Opus 5.5 (unknown),claude-opus-5-5,seed_alias,listed under Claude Opus 5.5
 epoch,"Claude Opus 5.5 (with fallback, max)",claude-opus-5-5,seed_alias,listed under Claude Opus 5.5
 epoch,Claude Opus 5.5 (xhigh),claude-opus-5-5,seed_alias,listed under Claude Opus 5.5
+epoch,Claude Opus 5.6,claude-opus-5-6,seed,
+epoch,Claude Opus 5.6 (high),claude-opus-5-6,seed_alias,listed under Claude Opus 5.6
+epoch,Claude Opus 5.6 (low),claude-opus-5-6,seed_alias,listed under Claude Opus 5.6
+epoch,Claude Opus 5.6 (max),claude-opus-5-6,seed_alias,listed under Claude Opus 5.6
+epoch,Claude Opus 5.6 (medium),claude-opus-5-6,seed_alias,listed under Claude Opus 5.6
+epoch,Claude Opus 5.6 (unknown),claude-opus-5-6,seed_alias,listed under Claude Opus 5.6
+epoch,Claude Opus 5.6 (xhigh),claude-opus-5-6,seed_alias,listed under Claude Opus 5.6
 epoch,Claude Sonnet 4,claude-sonnet-4,seed,
 epoch,Claude Sonnet 4 (unknown thinking),claude-sonnet-4,seed_alias,listed under Claude Sonnet 4
 epoch,Claude Sonnet 4.5,claude-sonnet-4-5,seed,
@@ -452,6 +459,13 @@ epoch,Claude Sonnet 5.5 (max),claude-sonnet-5-5,seed_alias,listed under Claude S
 epoch,Claude Sonnet 5.5 (medium),claude-sonnet-5-5,seed_alias,listed under Claude Sonnet 5.5
 epoch,Claude Sonnet 5.5 (unknown),claude-sonnet-5-5,seed_alias,listed under Claude Sonnet 5.5
 epoch,Claude Sonnet 5.5 (xhigh),claude-sonnet-5-5,seed_alias,listed under Claude Sonnet 5.5
+epoch,Claude Sonnet 5.6,claude-sonnet-5-6,seed,
+epoch,Claude Sonnet 5.6 (high),claude-sonnet-5-6,seed_alias,listed under Claude Sonnet 5.6
+epoch,Claude Sonnet 5.6 (low),claude-sonnet-5-6,seed_alias,listed under Claude Sonnet 5.6
+epoch,Claude Sonnet 5.6 (max),claude-sonnet-5-6,seed_alias,listed under Claude Sonnet 5.6
+epoch,Claude Sonnet 5.6 (medium),claude-sonnet-5-6,seed_alias,listed under Claude Sonnet 5.6
+epoch,Claude Sonnet 5.6 (unknown),claude-sonnet-5-6,seed_alias,listed under Claude Sonnet 5.6
+epoch,Claude Sonnet 5.6 (xhigh),claude-sonnet-5-6,seed_alias,listed under Claude Sonnet 5.6
 epoch,CodeQwen1.5-7B,codeqwen1-5-7b,seed,
 epoch,Codestral,codestral,seed,
 epoch,Codestral Embed,codestral-embed,seed,
@@ -847,6 +861,9 @@ epoch,GPT-6.3 Astra (max),gpt-6-3-astra,seed_alias,listed under GPT-6.3 Astra
 epoch,GPT-6.3 Astra (medium),gpt-6-3-astra,seed_alias,listed under GPT-6.3 Astra
 epoch,GPT-6.3 Astra (unknown thinking),gpt-6-3-astra,seed_alias,listed under GPT-6.3 Astra
 epoch,GPT-6.3 Astra (xhigh),gpt-6-3-astra,seed_alias,listed under GPT-6.3 Astra
+epoch,GPT-Ada,gpt-ada,seed,
+epoch,GPT-Ada (max),gpt-ada,seed_alias,listed under GPT-Ada
+epoch,GPT-Ada (unknown thinking),gpt-ada,seed_alias,listed under GPT-Ada
 epoch,GPT-J-6B,gpt-j-6b,seed,
 epoch,GPT-Neo-2.7B,gpt-neo-2-7b,seed,
 epoch,GPT-NeoX-20B,gpt-neox-20b,seed,
@@ -1051,6 +1068,9 @@ epoch,Kimi K2.5 (instant),kimi-k2-5,seed_alias,listed under Kimi K2.5
 epoch,Kimi K2.6,kimi-k2-6,seed,
 epoch,Kimi K2.7 Code,kimi-k2-7-code,seed,
 epoch,Kimi K3,kimi-k3,seed,
+epoch,"Kimi K3 (Together, high)",kimi-k3,seed_alias,listed under Kimi K3
+epoch,"Kimi K3 (Together, low)",kimi-k3,seed_alias,listed under Kimi K3
+epoch,"Kimi K3 (Together, max)",kimi-k3,seed_alias,listed under Kimi K3
 epoch,Kimi K3 (high),kimi-k3,seed_alias,listed under Kimi K3
 epoch,Kimi K3 (low),kimi-k3,seed_alias,listed under Kimi K3
 epoch,Kimi K3 (max),kimi-k3,seed_alias,listed under Kimi K3
@@ -1675,6 +1695,12 @@ epoch,claude-opus-5-5_max,claude-opus-5-5,seed_alias,listed under Claude Opus 5.
 epoch,claude-opus-5-5_medium,claude-opus-5-5,seed_alias,listed under Claude Opus 5.5
 epoch,claude-opus-5-5_unknown,claude-opus-5-5,seed_alias,listed under Claude Opus 5.5
 epoch,claude-opus-5-5_xhigh,claude-opus-5-5,seed_alias,listed under Claude Opus 5.5
+epoch,claude-opus-5-6_high,claude-opus-5-6,seed_alias,listed under Claude Opus 5.6
+epoch,claude-opus-5-6_low,claude-opus-5-6,seed_alias,listed under Claude Opus 5.6
+epoch,claude-opus-5-6_max,claude-opus-5-6,seed_alias,listed under Claude Opus 5.6
+epoch,claude-opus-5-6_medium,claude-opus-5-6,seed_alias,listed under Claude Opus 5.6
+epoch,claude-opus-5-6_unknown,claude-opus-5-6,seed_alias,listed under Claude Opus 5.6
+epoch,claude-opus-5-6_xhigh,claude-opus-5-6,seed_alias,listed under Claude Opus 5.6
 epoch,claude-opus-5_high,claude-opus-5,seed_alias,listed under Claude Opus 5
 epoch,claude-opus-5_low,claude-opus-5,seed_alias,listed under Claude Opus 5
 epoch,claude-opus-5_max,claude-opus-5,seed_alias,listed under Claude Opus 5
@@ -1719,6 +1745,12 @@ epoch,claude-sonnet-5-5_max,claude-sonnet-5-5,seed_alias,listed under Claude Son
 epoch,claude-sonnet-5-5_medium,claude-sonnet-5-5,seed_alias,listed under Claude Sonnet 5.5
 epoch,claude-sonnet-5-5_unknown,claude-sonnet-5-5,seed_alias,listed under Claude Sonnet 5.5
 epoch,claude-sonnet-5-5_xhigh,claude-sonnet-5-5,seed_alias,listed under Claude Sonnet 5.5
+epoch,claude-sonnet-5-6_high,claude-sonnet-5-6,seed_alias,listed under Claude Sonnet 5.6
+epoch,claude-sonnet-5-6_low,claude-sonnet-5-6,seed_alias,listed under Claude Sonnet 5.6
+epoch,claude-sonnet-5-6_max,claude-sonnet-5-6,seed_alias,listed under Claude Sonnet 5.6
+epoch,claude-sonnet-5-6_medium,claude-sonnet-5-6,seed_alias,listed under Claude Sonnet 5.6
+epoch,claude-sonnet-5-6_unknown,claude-sonnet-5-6,seed_alias,listed under Claude Sonnet 5.6
+epoch,claude-sonnet-5-6_xhigh,claude-sonnet-5-6,seed_alias,listed under Claude Sonnet 5.6
 epoch,claude-sonnet-5_16K,claude-sonnet-5,seed_alias,listed under Claude Sonnet 5
 epoch,claude-sonnet-5_high,claude-sonnet-5,seed_alias,listed under Claude Sonnet 5
 epoch,claude-sonnet-5_low,claude-sonnet-5,seed_alias,listed under Claude Sonnet 5
@@ -2191,6 +2223,8 @@ epoch,gpt-6.3-astra_max,gpt-6-3-astra,seed_alias,listed under GPT-6.3 Astra
 epoch,gpt-6.3-astra_medium,gpt-6-3-astra,seed_alias,listed under GPT-6.3 Astra
 epoch,gpt-6.3-astra_unknown,gpt-6-3-astra,seed_alias,listed under GPT-6.3 Astra
 epoch,gpt-6.3-astra_xhigh,gpt-6-3-astra,seed_alias,listed under GPT-6.3 Astra
+epoch,gpt-ada_max,gpt-ada,seed_alias,listed under GPT-Ada
+epoch,gpt-ada_unknown,gpt-ada,seed_alias,listed under GPT-Ada
 epoch,gpt-j-6b,gpt-j-6b,seed_alias,listed under GPT-J-6B
 epoch,gpt-neo-2.7B,gpt-neo-2-7b,seed_alias,listed under GPT-Neo-2.7B
 epoch,gpt-neox-20b,gpt-neox-20b,seed_alias,listed under GPT-NeoX-20B
@@ -2287,6 +2321,9 @@ epoch,kimi-k2.5_none,kimi-k2-5,seed_alias,listed under Kimi K2.5
 epoch,kimi-k2.6,kimi-k2-6,seed_alias,listed under Kimi K2.6
 epoch,kimi-k2.6_none,kimi-k2-6,seed_alias,listed under Kimi K2.6
 epoch,kimi-k2.7-code,kimi-k2-7-code,seed_alias,listed under Kimi K2.7 Code
+epoch,kimi-k3-together_high,kimi-k3,seed_alias,listed under Kimi K3
+epoch,kimi-k3-together_low,kimi-k3,seed_alias,listed under Kimi K3
+epoch,kimi-k3-together_max,kimi-k3,seed_alias,listed under Kimi K3
 epoch,kimi-k3.1-pro-together_high,kimi-k3-1-pro,seed_alias,listed under Kimi K3.1 Pro
 epoch,kimi-k3.1-pro-together_low,kimi-k3-1-pro,seed_alias,listed under Kimi K3.1 Pro
 epoch,kimi-k3.1-pro-together_max,kimi-k3-1-pro,seed_alias,listed under Kimi K3.1 Pro
