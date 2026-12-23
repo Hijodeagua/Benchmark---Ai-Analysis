@@ -1,84 +1,19 @@
 {
  "schema_version": "1.0",
- "date": "2026-12-22",
- "previous_date": "2026-12-21",
- "generated_at": "2026-12-22T14:08:39Z",
+ "date": "2026-12-23",
+ "previous_date": "2026-12-22",
+ "generated_at": "2026-12-23T13:54:25Z",
  "new_models": [
   {
-   "model_id": "arena~kimi-k3-2-flash-max",
-   "name": "Kimi K3.2 Flash (Max)",
-   "lab": "Moonshot AI",
+   "model_id": "claude-sonnet-5-6",
+   "name": "Claude Sonnet 5.6",
+   "lab": "Anthropic",
    "domains": [
-    "agentic",
-    "coding"
+    "agentic"
    ]
   }
  ],
- "tier_changes": [
-  {
-   "domain": "coding",
-   "model_id": "gpt-6-astra",
-   "name": "GPT-6 Astra",
-   "from": 3,
-   "to": 4
-  },
-  {
-   "domain": "everyday",
-   "model_id": "claude-fable-5-2",
-   "name": "Claude Fable 5.2",
-   "from": 3,
-   "to": 4
-  },
-  {
-   "domain": "writing",
-   "model_id": "claude-fable-5-1",
-   "name": "Claude Fable 5.1",
-   "from": 4,
-   "to": 3
-  },
-  {
-   "domain": "writing",
-   "model_id": "claude-opus-4-6",
-   "name": "Claude Opus 4.6",
-   "from": 4,
-   "to": 3
-  },
-  {
-   "domain": "writing",
-   "model_id": "claude-opus-4-7",
-   "name": "Claude Opus 4.7",
-   "from": 4,
-   "to": 3
-  },
-  {
-   "domain": "writing",
-   "model_id": "gemini-3-7-flash",
-   "name": "Gemini 3.7 Flash",
-   "from": 4,
-   "to": 3
-  },
-  {
-   "domain": "writing",
-   "model_id": "gemini-3-8-flash",
-   "name": "Gemini 3.8 Flash",
-   "from": 4,
-   "to": 3
-  },
-  {
-   "domain": "writing",
-   "model_id": "gemini-4-neon",
-   "name": "Gemini 4 Neon",
-   "from": 3,
-   "to": 2
-  },
-  {
-   "domain": "writing",
-   "model_id": "muse-wonder",
-   "name": "Muse Wonder",
-   "from": 4,
-   "to": 3
-  }
- ],
+ "tier_changes": [],
  "price_changes": [],
  "new_leaders": [],
  "sources_failed": [
@@ -91,7 +26,7 @@
  ],
  "counts": {
   "new_models": 1,
-  "tier_changes": 9,
+  "tier_changes": 0,
   "price_changes": 0,
   "new_leaders": 0,
   "sources_failed": 1
