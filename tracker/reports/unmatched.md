@@ -13,7 +13,7 @@ not a match.
 
 | Source | Names seen | Matched | Unmatched | Unmatched with a variant hint |
 |---|---:|---:|---:|---:|
-| arena | 492 | 265 | 227 | 52 |
+| arena | 493 | 266 | 227 | 52 |
 | epoch | 87 | 87 | 0 | 0 |
 | openrouter | 138 | 106 | 32 | 0 |
 
@@ -21,7 +21,6 @@ not a match.
 
 | Source name | Best tier on page | Variant of | Fuzzy suggestions (model_id, similarity) |
 |---|---:|---|---|
-| `Kimi K3.2 Flash (Max)` | 3 |  | `kimi-k3` (0.75) |
 | `Alpaca 13B` | 4 |  | none |
 | `Amazon Nova 2 Lite` | 4 |  | `amazon-nova-lite` (0.97) |
 | `Amazon Nova Lite 1.0` | 4 |  | `amazon-nova-lite` (0.94) |
@@ -147,6 +146,7 @@ not a match.
 | `Kimi K2 Preview (0711)` | 4 |  | `kimi-k2-jul-2025` (0.76) |
 | `Kimi K2 Preview (0905)` | 4 |  | `kimi-k2-jul-2025` (0.76) |
 | `Kimi K2.5 (Thinking)` | 4 | `kimi-k2-5` | `kimi-k2-thinking` (0.97) |
+| `Kimi K3.2 Flash (Max)` | 4 |  | `kimi-k3` (0.75) |
 | `Koala 13B` | 4 |  | none |
 | `Ling-flash-2.0` | 4 |  | none |
 | `Llama 2 70B SteerLM Chat` | 4 |  | `llama-2-70b` (0.79), `llama-2-7b` (0.75) |

@@ -1,21 +1,78 @@
 {
  "schema_version": "1.0",
- "date": "2026-12-23",
- "previous_date": "2026-12-22",
- "generated_at": "2026-12-23T13:54:25Z",
+ "date": "2026-12-24",
+ "previous_date": "2026-12-23",
+ "generated_at": "2026-12-24T13:58:30Z",
  "new_models": [
   {
-   "model_id": "claude-sonnet-5-6",
-   "name": "Claude Sonnet 5.6",
+   "model_id": "claude-opus-5-6",
+   "name": "Claude Opus 5.6",
    "lab": "Anthropic",
    "domains": [
-    "agentic"
+    "agentic",
+    "coding"
    ]
   }
  ],
- "tier_changes": [],
+ "tier_changes": [
+  {
+   "domain": "agentic",
+   "model_id": "gemini-4-neon",
+   "name": "Gemini 4 Neon",
+   "from": 3,
+   "to": 4
+  },
+  {
+   "domain": "coding",
+   "model_id": "arena~kimi-k3-2-flash-max",
+   "name": "Kimi K3.2 Flash (Max)",
+   "from": 3,
+   "to": 4
+  },
+  {
+   "domain": "coding",
+   "model_id": "claude-fable-5-2",
+   "name": "Claude Fable 5.2",
+   "from": 2,
+   "to": 3
+  },
+  {
+   "domain": "coding",
+   "model_id": "claude-opus-5-5",
+   "name": "Claude Opus 5.5",
+   "from": 2,
+   "to": 3
+  },
+  {
+   "domain": "coding",
+   "model_id": "claude-sonnet-5-5",
+   "name": "Claude Sonnet 5.5",
+   "from": 3,
+   "to": 4
+  },
+  {
+   "domain": "coding",
+   "model_id": "gpt-6-2-astra",
+   "name": "GPT-6.2 Astra",
+   "from": 3,
+   "to": 4
+  }
+ ],
  "price_changes": [],
- "new_leaders": [],
+ "new_leaders": [
+  {
+   "domain": "writing",
+   "feed": "arena:text_style_control:creative_writing",
+   "previous": {
+    "model_id": "gemini-4-carbon",
+    "name": "Gemini 4 Carbon"
+   },
+   "current": {
+    "model_id": "gpt-6-3-astra",
+    "name": "GPT-6.3 Astra"
+   }
+  }
+ ],
  "sources_failed": [
   {
    "source": "aa",
@@ -26,9 +83,9 @@
  ],
  "counts": {
   "new_models": 1,
-  "tier_changes": 0,
+  "tier_changes": 6,
   "price_changes": 0,
-  "new_leaders": 0,
+  "new_leaders": 1,
   "sources_failed": 1
  }
 }

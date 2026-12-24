@@ -1,5 +1,4 @@
 source,source_name,best_tier,suggested_model_id,basis,accept
-arena,Kimi K3.2 Flash (Max),3,kimi-k3,fuzzy 0.75,
 arena,Alpaca 13B,4,,,
 arena,Amazon Nova 2 Lite,4,amazon-nova-lite,fuzzy 0.97,
 arena,Amazon Nova Lite 1.0,4,amazon-nova-lite,fuzzy 0.94,
@@ -125,6 +124,7 @@ arena,KAT-Coder-Pro V1,4,,,
 arena,Kimi K2 Preview (0711),4,kimi-k2-jul-2025,fuzzy 0.76,
 arena,Kimi K2 Preview (0905),4,kimi-k2-jul-2025,fuzzy 0.76,
 arena,Kimi K2.5 (Thinking),4,kimi-k2-5,variant,
+arena,Kimi K3.2 Flash (Max),4,kimi-k3,fuzzy 0.75,
 arena,Koala 13B,4,,,
 arena,Ling-flash-2.0,4,,,
 arena,Llama 2 70B SteerLM Chat,4,llama-2-70b,fuzzy 0.79,

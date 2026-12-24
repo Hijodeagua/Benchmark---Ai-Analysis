@@ -381,6 +381,7 @@ minimax-m2-1,MiniMax-M2.1,MiniMax,2025-12-23,true,MiniMax
 minimax-m2-5,MiniMax-M2.5,MiniMax,2026-02-12,true,MiniMax
 minimax-m2-7,MiniMax-M2.7,MiniMax,2026-03-18,true,MiniMax
 minimax-m3,MiniMax-M3,MiniMax,2026-06-01,true,MiniMax
+ministral-3-3b,Ministral 3 3B,Mistral AI,2025-12-02,true,Ministral
 ministral-3b,Ministral 3B,Mistral AI,2024-10-16,false,Ministral
 ministral-8b,Ministral 8B,Mistral AI,2024-10-16,true,Ministral
 mistral-5-flash-preview,Mistral 5 Flash Preview,Mistral AI,2026-12-17,true,Mistral

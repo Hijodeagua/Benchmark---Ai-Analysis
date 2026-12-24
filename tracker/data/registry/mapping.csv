@@ -26,6 +26,7 @@ arena,Claude Opus 5 (High),claude-opus-5,auto_exact,
 arena,Claude Opus 5 (Max),claude-opus-5,auto_exact,
 arena,Claude Opus 5.5 (High),claude-opus-5-5,auto_exact,
 arena,Claude Opus 5.5 (Max),claude-opus-5-5,auto_exact,
+arena,Claude Opus 5.6 (High),claude-opus-5-6,auto_exact,
 arena,Claude Sonnet 4 (20250514),claude-sonnet-4,auto_exact,
 arena,Claude Sonnet 4.5 (20250929),claude-sonnet-4-5,auto_exact,
 arena,Claude Sonnet 4.6,claude-sonnet-4-6,auto_exact,
@@ -1172,6 +1173,7 @@ epoch,MiniMax-M2.5,minimax-m2-5,seed,
 epoch,MiniMax-M2.7,minimax-m2-7,seed,
 epoch,MiniMax-M3,minimax-m3,seed,
 epoch,MiniMax-M3_none,minimax-m3,seed_alias,listed under MiniMax-M3
+epoch,Ministral 3 3B,ministral-3-3b,seed,
 epoch,Ministral 3B,ministral-3b,seed,
 epoch,Ministral 8B,ministral-8b,seed,
 epoch,Ministral-3B,ministral-3b,seed_alias,listed under Ministral 3B
@@ -1922,6 +1924,7 @@ epoch,gemini-3-deep-think-preview,gemini-3-deep-think,seed_alias,listed under Ge
 epoch,gemini-3-flash-preview,gemini-3-flash,seed_alias,listed under Gemini 3 Flash
 epoch,gemini-3-flash-preview_high,gemini-3-flash,seed_alias,listed under Gemini 3 Flash
 epoch,gemini-3-flash-preview_low,gemini-3-flash,seed_alias,listed under Gemini 3 Flash
+epoch,gemini-3-flash-preview_medium,gemini-3-flash,seed_alias,listed under Gemini 3 Flash
 epoch,gemini-3-flash-preview_minimal,gemini-3-flash,seed_alias,listed under Gemini 3 Flash
 epoch,gemini-3-pro-preview,gemini-3-pro,seed_alias,listed under Gemini 3 Pro
 epoch,gemini-3-pro-preview_low,gemini-3-pro,seed_alias,listed under Gemini 3 Pro
@@ -2368,6 +2371,7 @@ epoch,mimo-v2.5-pro,mimo-v2-5-pro,seed_alias,listed under MiMo-V2.5-Pro
 epoch,mimo-v2.6-flash,mimo-v2-6-flash,seed_alias,listed under MiMo-V2.6 Flash
 epoch,mimo-v2.6-pro,mimo-v2-6-pro,seed_alias,listed under MiMo-V2.6 Pro
 epoch,ministral-3b-2410,ministral-3b,seed_alias,listed under Ministral 3B
+epoch,ministral-3b-2512,ministral-3-3b,seed_alias,listed under Ministral 3 3B
 epoch,ministral-8b-2410,ministral-8b,seed_alias,listed under Ministral 8B
 epoch,mistral-5-0-flash_high,mistral-5-flash-preview,seed_alias,listed under Mistral 5 Flash Preview
 epoch,mistral-5-0-flash_low,mistral-5-flash-preview,seed_alias,listed under Mistral 5 Flash Preview
