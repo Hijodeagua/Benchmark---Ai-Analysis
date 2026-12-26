@@ -1,0 +1,19 @@
+{
+  "note": "Phase 3 pilot (protocol section 12). Four writers x six backfill launches. Window: release - 7 days to release + 14 days.",
+  "window_days_before": 7,
+  "window_days_after": 14,
+  "writers": [
+    {"id": "W01", "kind": "substack", "host": "www.oneusefulthing.org"},
+    {"id": "W02", "kind": "willison", "host": "simonwillison.net"},
+    {"id": "W03", "kind": "substack", "host": "thezvi.substack.com"},
+    {"id": "W04", "kind": "substack", "host": "garymarcus.substack.com"}
+  ],
+  "launches": [
+    {"launch_id": "deepseek-r1", "release_date": "2025-01-20", "keywords": ["deepseek-r1", "deepseek r1", "r1"], "require_any": ["deepseek"]},
+    {"launch_id": "gpt-5", "release_date": "2025-08-07", "keywords": ["gpt-5", "gpt 5", "gpt5"]},
+    {"launch_id": "gemini-3-pro", "release_date": "2025-11-18", "keywords": ["gemini 3", "gemini-3"]},
+    {"launch_id": "claude-opus-4-5", "release_date": "2025-11-24", "keywords": ["opus 4.5", "opus-4.5", "opus-4-5"]},
+    {"launch_id": "gpt-5-5", "release_date": "2026-04-23", "keywords": ["gpt-5.5", "gpt 5.5", "gpt5.5"]},
+    {"launch_id": "claude-fable-5", "release_date": "2026-06-09", "keywords": ["fable 5", "fable-5", "fable"]}
+  ]
+}
