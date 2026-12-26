@@ -1,0 +1,23 @@
+{
+  "name": "ai-model-tracker-web",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "copy-data": "node scripts/copy-data.mjs",
+    "dev": "npm run copy-data && next dev",
+    "build": "npm run copy-data && next build",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.11.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}
