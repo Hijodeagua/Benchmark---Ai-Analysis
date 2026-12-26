@@ -1,74 +1,10 @@
 {
  "schema_version": "1.0",
- "date": "2026-12-25",
- "previous_date": "2026-12-24",
- "generated_at": "2026-12-25T13:54:18Z",
+ "date": "2026-12-26",
+ "previous_date": "2026-12-25",
+ "generated_at": "2026-12-26T13:13:03Z",
  "new_models": [],
- "tier_changes": [
-  {
-   "domain": "writing",
-   "model_id": "claude-fable-5",
-   "name": "Claude Fable 5",
-   "from": 3,
-   "to": 4
-  },
-  {
-   "domain": "writing",
-   "model_id": "claude-fable-5-1",
-   "name": "Claude Fable 5.1",
-   "from": 3,
-   "to": 4
-  },
-  {
-   "domain": "writing",
-   "model_id": "claude-opus-4-6",
-   "name": "Claude Opus 4.6",
-   "from": 3,
-   "to": 4
-  },
-  {
-   "domain": "writing",
-   "model_id": "claude-opus-4-7",
-   "name": "Claude Opus 4.7",
-   "from": 3,
-   "to": 4
-  },
-  {
-   "domain": "writing",
-   "model_id": "claude-opus-5-5",
-   "name": "Claude Opus 5.5",
-   "from": 2,
-   "to": 3
-  },
-  {
-   "domain": "writing",
-   "model_id": "gemini-3-7-flash",
-   "name": "Gemini 3.7 Flash",
-   "from": 3,
-   "to": 4
-  },
-  {
-   "domain": "writing",
-   "model_id": "gemini-3-8-flash",
-   "name": "Gemini 3.8 Flash",
-   "from": 3,
-   "to": 4
-  },
-  {
-   "domain": "writing",
-   "model_id": "gemini-4-hydrogen",
-   "name": "Gemini 4 Hydrogen",
-   "from": 3,
-   "to": 4
-  },
-  {
-   "domain": "writing",
-   "model_id": "muse-wonder",
-   "name": "Muse Wonder",
-   "from": 3,
-   "to": 4
-  }
- ],
+ "tier_changes": [],
  "price_changes": [],
  "new_leaders": [],
  "sources_failed": [
@@ -81,7 +17,7 @@
  ],
  "counts": {
   "new_models": 0,
-  "tier_changes": 9,
+  "tier_changes": 0,
   "price_changes": 0,
   "new_leaders": 0,
   "sources_failed": 1
