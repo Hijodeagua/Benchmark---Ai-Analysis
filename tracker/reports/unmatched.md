@@ -256,6 +256,7 @@ not a match.
 | `deepseek/deepseek-v4-flash-vision-exp` | 1 |  | `deepseek-v4-flash` (0.84), `deepseek-v4-1-flash` (0.82), `deepseek-v4-flash-0731` (0.77) |
 | `google/gemma-4-26b-a4b-it` | 1 |  | `gemma-4-26b-a4b` (0.92), `gemma-3-4b` (0.75), `gemma-2-9b` (0.75) |
 | `inclusionai/ling-3.0-flash` | 1 |  | none |
+| `inclusionai/ling-3.0-flash-fin` | 1 |  | none |
 | `inclusionai/ling-3.0-flash-vl` | 1 |  | none |
 | `inclusionai/ling-3.1-flash` | 1 |  | none |
 | `meta/muse-glimmer-30b` | 1 |  | `muse-glimmer` (0.88), `muse-glimmer-1-5` (0.85) |
@@ -271,7 +272,6 @@ not a match.
 | `z-ai/glm-5.3-flashx` | 1 |  | `glm-5-3-flash` (0.95), `glm-4-7-flash` (0.76) |
 | `google/gemini-nano-banana-2.1` | 2 |  | none |
 | `ibm-granite/granite-4.2-8b` | 2 |  | `granite-4-0-1b` (0.82), `granite-4-1-30b` (0.78) |
-| `inclusionai/ling-3.0-flash-fin` | 2 |  | none |
 | `nvidia/nemotron-3.5-lightning` | 2 |  | none |
 | `upstage/solar-pro4` | 2 |  | `solar-pro-3` (0.89), `sonar` (0.82) |
 | `z-ai/glm-4.6v` | 2 |  | `glm-4-6` (0.91), `glm-4` (0.8) |
