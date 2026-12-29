@@ -169,6 +169,7 @@ arena,Kimi K2.6,kimi-k2-6,auto_exact,
 arena,Kimi K2.7 Code,kimi-k2-7-code,auto_exact,
 arena,Kimi K3 (Max),kimi-k3,auto_exact,
 arena,Kimi K3.1 Pro (Max),kimi-k3-1-pro,auto_exact,
+arena,Kimi K3.2 Flash (Max),kimi-k3-2-flash,auto_exact,
 arena,LLaMA 13B,llama-13b,auto_exact,
 arena,Laguna M.1,laguna-m-1,auto_exact,
 arena,Laguna XS.2,laguna-xs-2,auto_exact,
@@ -209,6 +210,7 @@ arena,Muse Ember (Max),muse-ember,auto_exact,
 arena,Muse Ember 1.0 (Max),muse-ember,auto_exact,
 arena,Muse Ember 1.1 (Max),muse-ember-1-1,auto_exact,
 arena,Muse Glimmer,muse-glimmer,auto_exact,
+arena,Muse Glimmer 1.5 (xhigh),muse-glimmer-1-5,auto_exact,
 arena,Muse Spark,muse-spark,auto_exact,
 arena,Muse Spark 1.1,muse-spark-1-1,auto_exact,
 arena,Muse Spark 1.2 (xHigh),muse-spark-1-2,auto_exact,
@@ -514,6 +516,12 @@ epoch,DeepSeek V4.1 Flash 1017 (max),deepseek-v4-1-flash-1017,seed_alias,listed 
 epoch,DeepSeek V4.1 Flash 1017 (medium),deepseek-v4-1-flash-1017,seed_alias,listed under DeepSeek V4.1 Flash 1017
 epoch,DeepSeek V4.1 Flash 1017 (none),deepseek-v4-1-flash-1017,seed_alias,listed under DeepSeek V4.1 Flash 1017
 epoch,DeepSeek V4.1 Flash 1017 (unknown),deepseek-v4-1-flash-1017,seed_alias,listed under DeepSeek V4.1 Flash 1017
+epoch,DeepSeek V4.1 Flash 1214,deepseek-v4-1-flash-1214,seed,
+epoch,DeepSeek V4.1 Flash 1214 (high),deepseek-v4-1-flash-1214,seed_alias,listed under DeepSeek V4.1 Flash 1214
+epoch,DeepSeek V4.1 Flash 1214 (low),deepseek-v4-1-flash-1214,seed_alias,listed under DeepSeek V4.1 Flash 1214
+epoch,DeepSeek V4.1 Flash 1214 (max),deepseek-v4-1-flash-1214,seed_alias,listed under DeepSeek V4.1 Flash 1214
+epoch,DeepSeek V4.1 Flash 1214 (none),deepseek-v4-1-flash-1214,seed_alias,listed under DeepSeek V4.1 Flash 1214
+epoch,DeepSeek V4.1 Flash 1214 (unknown),deepseek-v4-1-flash-1214,seed_alias,listed under DeepSeek V4.1 Flash 1214
 epoch,DeepSeek v4 (unknown),deepseek-v4-flash,seed_alias,listed under DeepSeek-V4-Flash
 epoch,DeepSeek v4 Flash (high),deepseek-v4-flash,seed_alias,listed under DeepSeek-V4-Flash
 epoch,DeepSeek v4 Flash (max),deepseek-v4-flash,seed_alias,listed under DeepSeek-V4-Flash
@@ -1088,6 +1096,13 @@ epoch,Kimi K3.1 Pro (low),kimi-k3-1-pro,seed_alias,listed under Kimi K3.1 Pro
 epoch,Kimi K3.1 Pro (max),kimi-k3-1-pro,seed_alias,listed under Kimi K3.1 Pro
 epoch,Kimi K3.1 Pro (unknown),kimi-k3-1-pro,seed_alias,listed under Kimi K3.1 Pro
 epoch,Kimi K3.1 Pro (xhigh),kimi-k3-1-pro,seed_alias,listed under Kimi K3.1 Pro
+epoch,Kimi K3.2 Flash,kimi-k3-2-flash,seed,
+epoch,Kimi K3.2 Flash (high),kimi-k3-2-flash,seed_alias,listed under Kimi K3.2 Flash
+epoch,Kimi K3.2 Flash (low),kimi-k3-2-flash,seed_alias,listed under Kimi K3.2 Flash
+epoch,Kimi K3.2 Flash (max),kimi-k3-2-flash,seed_alias,listed under Kimi K3.2 Flash
+epoch,Kimi K3.2 Flash (medium),kimi-k3-2-flash,seed_alias,listed under Kimi K3.2 Flash
+epoch,Kimi K3.2 Flash (unknown),kimi-k3-2-flash,seed_alias,listed under Kimi K3.2 Flash
+epoch,Kimi K3.2 Flash (xhigh),kimi-k3-2-flash,seed_alias,listed under Kimi K3.2 Flash
 epoch,Kimi-Dev-72B,kimi-dev-72b,seed_alias,listed under Kimi Dev 72b
 epoch,Kimi-K2-Instruct,kimi-k2-jul-2025,seed_alias,listed under Kimi K2 (Jul 2025)
 epoch,Kimi-K2-Instruct-0905,kimi-k2-sep-2025,seed_alias,listed under Kimi K2 (Sep 2025)
@@ -1826,6 +1841,11 @@ epoch,deepseek-v4.1-flash-1017_max,deepseek-v4-1-flash-1017,seed_alias,listed un
 epoch,deepseek-v4.1-flash-1017_medium,deepseek-v4-1-flash-1017,seed_alias,listed under DeepSeek V4.1 Flash 1017
 epoch,deepseek-v4.1-flash-1017_none,deepseek-v4-1-flash-1017,seed_alias,listed under DeepSeek V4.1 Flash 1017
 epoch,deepseek-v4.1-flash-1017_unknown,deepseek-v4-1-flash-1017,seed_alias,listed under DeepSeek V4.1 Flash 1017
+epoch,deepseek-v4.1-flash-1214_high,deepseek-v4-1-flash-1214,seed_alias,listed under DeepSeek V4.1 Flash 1214
+epoch,deepseek-v4.1-flash-1214_low,deepseek-v4-1-flash-1214,seed_alias,listed under DeepSeek V4.1 Flash 1214
+epoch,deepseek-v4.1-flash-1214_max,deepseek-v4-1-flash-1214,seed_alias,listed under DeepSeek V4.1 Flash 1214
+epoch,deepseek-v4.1-flash-1214_none,deepseek-v4-1-flash-1214,seed_alias,listed under DeepSeek V4.1 Flash 1214
+epoch,deepseek-v4.1-flash-1214_unknown,deepseek-v4-1-flash-1214,seed_alias,listed under DeepSeek V4.1 Flash 1214
 epoch,deepseek-v4.1-flash_high,deepseek-v4-1-flash,seed_alias,listed under DeepSeek V4.1 Flash
 epoch,deepseek-v4.1-flash_low,deepseek-v4-1-flash,seed_alias,listed under DeepSeek V4.1 Flash
 epoch,deepseek-v4.1-flash_max,deepseek-v4-1-flash,seed_alias,listed under DeepSeek V4.1 Flash
@@ -2338,6 +2358,12 @@ epoch,kimi-k3.1-pro_low,kimi-k3-1-pro,seed_alias,listed under Kimi K3.1 Pro
 epoch,kimi-k3.1-pro_max,kimi-k3-1-pro,seed_alias,listed under Kimi K3.1 Pro
 epoch,kimi-k3.1-pro_unknown,kimi-k3-1-pro,seed_alias,listed under Kimi K3.1 Pro
 epoch,kimi-k3.1-pro_xhigh,kimi-k3-1-pro,seed_alias,listed under Kimi K3.1 Pro
+epoch,kimi-k3.2-flash_high,kimi-k3-2-flash,seed_alias,listed under Kimi K3.2 Flash
+epoch,kimi-k3.2-flash_low,kimi-k3-2-flash,seed_alias,listed under Kimi K3.2 Flash
+epoch,kimi-k3.2-flash_max,kimi-k3-2-flash,seed_alias,listed under Kimi K3.2 Flash
+epoch,kimi-k3.2-flash_medium,kimi-k3-2-flash,seed_alias,listed under Kimi K3.2 Flash
+epoch,kimi-k3.2-flash_unknown,kimi-k3-2-flash,seed_alias,listed under Kimi K3.2 Flash
+epoch,kimi-k3.2-flash_xhigh,kimi-k3-2-flash,seed_alias,listed under Kimi K3.2 Flash
 epoch,kimi-k3_high,kimi-k3,seed_alias,listed under Kimi K3
 epoch,kimi-k3_low,kimi-k3,seed_alias,listed under Kimi K3
 epoch,kimi-k3_max,kimi-k3,seed_alias,listed under Kimi K3

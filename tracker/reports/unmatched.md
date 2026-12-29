@@ -13,7 +13,7 @@ not a match.
 
 | Source | Names seen | Matched | Unmatched | Unmatched with a variant hint |
 |---|---:|---:|---:|---:|
-| arena | 495 | 268 | 227 | 52 |
+| arena | 497 | 270 | 227 | 52 |
 | epoch | 87 | 87 | 0 | 0 |
 | openrouter | 137 | 105 | 32 | 0 |
 
@@ -57,8 +57,8 @@ not a match.
 | `DeepSeek-V4-Flash Preview (High)` | 4 |  | `deepseek-v4-flash` (0.84), `deepseek-v4-1-flash` (0.83), `deepseek-v4-flash-0731` (0.78) |
 | `DeepSeek-V4-Pro (High, 20260813)` | 4 |  | `deepseek-v4-pro` (0.81), `deepseek-v4-pro-0813` (0.81) |
 | `DeepSeek-V4-Pro Preview (High)` | 4 |  | `deepseek-v4-pro` (0.83), `deepseek-v4-pro-0813` (0.76) |
-| `DeepSeek-V4.1-Flash-20261017 (Max)` | 4 |  | `deepseek-v4-1-flash-1017` (0.92), `deepseek-v4-1-flash` (0.83), `deepseek-v4-flash-0731` (0.82) |
-| `DeepSeek-V4.1-Flash-20261214 (Max)` | 4 |  | `deepseek-v4-1-flash-1017` (0.84), `deepseek-v4-1-flash` (0.83), `deepseek-v4-flash-0731` (0.82) |
+| `DeepSeek-V4.1-Flash-20261017 (Max)` | 4 |  | `deepseek-v4-1-flash-1017` (0.92), `deepseek-v4-1-flash-1214` (0.84), `deepseek-v4-1-flash` (0.83) |
+| `DeepSeek-V4.1-Flash-20261214 (Max)` | 4 |  | `deepseek-v4-1-flash-1214` (0.92), `deepseek-v4-1-flash-1017` (0.84), `deepseek-v4-1-flash` (0.83) |
 | `Devstral 2` | 4 |  | `devstral-small-2` (0.78), `codestral` (0.78) |
 | `Devstral Medium (2507)` | 4 |  | `mistral-medium-3-1` (0.8), `mistral-medium-3` (0.8), `magistral-medium-1-2` (0.76) |
 | `Dola Seed 2.0 Pro` | 4 |  | `doubao-seed-2-0-pro` (0.86), `doubao-seed-2-1-pro` (0.79) |
@@ -138,6 +138,7 @@ not a match.
 | `Hy4` | 4 |  | none |
 | `Hy4 Flash` | 4 |  | none |
 | `Hy4 preview` | 4 |  | none |
+| `Hy4.1 Flash (High)` | 4 |  | none |
 | `INTELLECT-3` | 4 |  | `intellect-1` (0.9), `intellect-math` (0.78) |
 | `InternLM2.5 20B Chat` | 4 |  | `internlm-20b` (0.79), `internlm-chat-20b` (0.75) |
 | `Jamba 1.5 Large` | 4 |  | none |
@@ -146,7 +147,6 @@ not a match.
 | `Kimi K2 Preview (0711)` | 4 |  | `kimi-k2-jul-2025` (0.76) |
 | `Kimi K2 Preview (0905)` | 4 |  | `kimi-k2-jul-2025` (0.76) |
 | `Kimi K2.5 (Thinking)` | 4 | `kimi-k2-5` | `kimi-k2-thinking` (0.97) |
-| `Kimi K3.2 Flash (Max)` | 4 |  | `kimi-k3` (0.75) |
 | `Koala 13B` | 4 |  | none |
 | `Ling-flash-2.0` | 4 |  | none |
 | `Llama 2 70B SteerLM Chat` | 4 |  | `llama-2-70b` (0.79), `llama-2-7b` (0.75) |
