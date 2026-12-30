@@ -5,5 +5,4 @@ status to `rejected` if any is wrong.
 
 | Source | Source name | model_id |
 |---|---|---|
-| arena | `Kimi K3.2 Flash (Max)` | `kimi-k3-2-flash` |
-| arena | `Muse Glimmer 1.5 (xhigh)` | `muse-glimmer-1-5` |
+| arena | `Claude Opus 5.6 (Max)` | `claude-opus-5-6` |
