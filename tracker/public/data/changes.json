@@ -1,53 +1,10 @@
 {
  "schema_version": "1.0",
- "date": "2026-12-30",
- "previous_date": "2026-12-29",
- "generated_at": "2026-12-30T14:25:33Z",
+ "date": "2026-12-31",
+ "previous_date": "2026-12-30",
+ "generated_at": "2026-12-31T14:37:19Z",
  "new_models": [],
- "tier_changes": [
-  {
-   "domain": "coding",
-   "model_id": "claude-fable-5-2",
-   "name": "Claude Fable 5.2",
-   "from": 3,
-   "to": 2
-  },
-  {
-   "domain": "coding",
-   "model_id": "claude-opus-5-5",
-   "name": "Claude Opus 5.5",
-   "from": 3,
-   "to": 2
-  },
-  {
-   "domain": "coding",
-   "model_id": "claude-opus-5-6",
-   "name": "Claude Opus 5.6",
-   "from": 2,
-   "to": 1
-  },
-  {
-   "domain": "coding",
-   "model_id": "claude-sonnet-5-5",
-   "name": "Claude Sonnet 5.5",
-   "from": 4,
-   "to": 3
-  },
-  {
-   "domain": "coding",
-   "model_id": "gpt-6-2-astra",
-   "name": "GPT-6.2 Astra",
-   "from": 4,
-   "to": 3
-  },
-  {
-   "domain": "coding",
-   "model_id": "kimi-k3-2-flash",
-   "name": "Kimi K3.2 Flash",
-   "from": 4,
-   "to": 3
-  }
- ],
+ "tier_changes": [],
  "price_changes": [],
  "new_leaders": [],
  "sources_failed": [
@@ -60,7 +17,7 @@
  ],
  "counts": {
   "new_models": 0,
-  "tier_changes": 6,
+  "tier_changes": 0,
   "price_changes": 0,
   "new_leaders": 0,
   "sources_failed": 1

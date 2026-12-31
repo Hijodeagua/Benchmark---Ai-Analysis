@@ -5,4 +5,4 @@ status to `rejected` if any is wrong.
 
 | Source | Source name | model_id |
 |---|---|---|
-| arena | `Claude Opus 5.6 (Max)` | `claude-opus-5-6` |
+| | none | |
