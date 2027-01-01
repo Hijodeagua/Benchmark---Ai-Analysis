@@ -15,7 +15,7 @@ not a match.
 |---|---:|---:|---:|---:|
 | arena | 498 | 271 | 227 | 52 |
 | epoch | 87 | 87 | 0 | 0 |
-| openrouter | 122 | 94 | 28 | 0 |
+| openrouter | 102 | 79 | 23 | 0 |
 
 ## arena (227)
 
@@ -249,7 +249,7 @@ not a match.
 | `Zephyr 7B Beta` | 4 |  | none |
 | `Zephyr ORPO 141B A35B v0.1` | 4 |  | none |
 
-## openrouter (28)
+## openrouter (23)
 
 | Source name | Best tier on page | Variant of | Fuzzy suggestions (model_id, similarity) |
 |---|---:|---|---|
@@ -261,10 +261,6 @@ not a match.
 | `minimax/minimax-m3.1-flash` | 1 |  | `minimax-m3` (0.75) |
 | `nvidia/nemotron-3.5-lightning` | 1 |  | none |
 | `nvidia/nemotron-3.5-super-vl` | 1 |  | `nemotron-3-super` (0.9) |
-| `openai/gpt-5.6-luna-pro` | 1 |  | `gpt-5-6-luna` (0.86), `gpt-6-luna` (0.8) |
-| `openai/gpt-5.6-sol-pro` | 1 |  | `gpt-5-6-sol` (0.88), `gpt-6-sol` (0.78), `gpt-5-pro` (0.78) |
-| `openai/gpt-6-astra-pro` | 1 |  | `gpt-6-astra` (0.89), `gpt-6-2-astra` (0.86), `gpt-6-3-astra` (0.82) |
-| `openai/gpt-6-luna-pro` | 1 |  | `gpt-6-luna` (0.84), `gpt-5-6-luna` (0.8) |
 | `qwen/qwen3.8-2.4t-a95b` | 1 |  | none |
 | `reflection/beam-1.0-501b-a23b` | 1 |  | none |
 | `tencent/hy4-preview` | 1 |  | none |
@@ -275,9 +271,8 @@ not a match.
 | `upstage/solar-pro4` | 2 |  | `solar-pro-3` (0.89), `sonar` (0.82) |
 | `deepseek/deepseek-chat-v3.1` | 3 |  | `deepseek-v3-2` (0.89), `deepseek-v3-1` (0.85), `deepseek-v3` (0.8) |
 | `nvidia/nemotron-3-nano-30b-a3b` | 3 |  | none |
-| `openai/gpt-4o` | 3 |  | `gpt-5-4` (0.8), `gpt-4v` (0.8), `gpt-4-5` (0.8) |
 | `qwen/qwen3-235b-a22b-2507` | 3 |  | `qwen3-235b-a22b` (0.87), `qwen3-235b-a22b-thinking-jul-2025` (0.81), `qwen3-235b-a22b-instruct-jul-2025` (0.81) |
 | `qwen/qwen3-coder` | 3 |  | `qwen3-coder-plus` (0.83), `qwen3-coder-next` (0.83), `qwen2-5-coder-7b` (0.78) |
 | `qwen/qwen3-vl-235b-a22b-instruct` | 3 |  | `qwen3-235b-a22b-instruct-jul-2025` (0.88), `qwen2-5-72b` (0.8), `qwen2-5-32b` (0.75) |
 | `qwen/qwen3-vl-30b-a3b-instruct` | 3 |  | `qwen3-30b-a3b-instruct-jul-2025` (0.86), `qwen3-next-80b-a3b-instruct` (0.82), `qwen2-vl-7b-instruct` (0.79) |
-| `qwen/qwen3-vl-8b-instruct` | 4 |  | `qwen2-vl-7b-instruct` (0.88), `qwen2-vl-72b-instruct` (0.86), `qwen2-5-3b` (0.85) |
+| `qwen/qwen3-vl-8b-instruct` | 3 |  | `qwen2-vl-7b-instruct` (0.88), `qwen2-vl-72b-instruct` (0.86), `qwen2-5-3b` (0.85) |
