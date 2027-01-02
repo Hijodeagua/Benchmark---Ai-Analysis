@@ -1,12 +1,25 @@
 {
  "schema_version": "1.0",
- "date": "2027-01-01",
- "previous_date": "2026-12-31",
- "generated_at": "2027-01-01T15:00:36Z",
+ "date": "2027-01-02",
+ "previous_date": "2027-01-01",
+ "generated_at": "2027-01-02T13:48:23Z",
  "new_models": [],
  "tier_changes": [],
  "price_changes": [],
- "new_leaders": [],
+ "new_leaders": [
+  {
+   "domain": "agentic",
+   "feed": "openrouter:tau2_airline",
+   "previous": {
+    "model_id": "qwen3-5-397b-a17b",
+    "name": "Qwen3.5 397B-A17B"
+   },
+   "current": {
+    "model_id": "openrouter~muse-glimmer-30b",
+    "name": "meta/muse-glimmer-30b"
+   }
+  }
+ ],
  "sources_failed": [
   {
    "source": "aa",
@@ -19,7 +32,7 @@
   "new_models": 0,
   "tier_changes": 0,
   "price_changes": 0,
-  "new_leaders": 0,
+  "new_leaders": 1,
   "sources_failed": 1
  }
 }
