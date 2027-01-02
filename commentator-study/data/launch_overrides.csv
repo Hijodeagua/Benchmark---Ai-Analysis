@@ -1,0 +1,196 @@
+launch_id,action,merge_into,release_date,class,display_name,open_weights,note
+qwen3-8-max,merge,qwen-3-8-max,,flagship,,,"Duplicate of qwen-3-8-max (same launch, same date). Official launch was Aug 3 China time; a Max-Preview shipped via Qoder on 2026-07-19 and weights followed 2026-08-13."
+qwen3-235b-a22b-no,merge,qwen3-235b-a22b,,flagship,,,No-thinking mode variant of qwen3-235b-a22b; one release per the reasoning-mode rule.
+muse-wonder-max,merge,muse-wonder,,flagship,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+muse-wonder-full,merge,muse-wonder,2026-10-12,flagship,,,"JUDGMENT CALL. Launched 2026-10-12 in the same announcement as Muse Wonder (id muse-wonder-full-1.0), but only inside paid Muse Code plans, not on the API, so it fails the distinct-API-string test. Folded into muse-wonder. If you want it as its own unit, flip to y and use 2026-10-12."
+muse-spark-1-3-max,merge,muse-spark-1-3,,flagship,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+kimi-k3-max,merge,kimi-k3,,flagship,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+kimi-k2,keep,,2025-07-11,flagship,Kimi K2,,"Original Kimi K2 open-weight launch, a distinct release from K2.5 and K2.6. Date from memory, not re-searched today."
+kimi-k2-5-instant,merge,kimi-k2-5,,flagship,,,Instant (non-thinking) mode of kimi-k2-5; same release.
+grok-4-fast-chat,merge,grok-4-fast,,mid,,,Non-reasoning endpoint of grok-4-fast; same release.
+grok-4-fast-reasoning,merge,grok-4-fast,,mid,,,Reasoning endpoint of grok-4-fast; same release.
+grok-4-20-beta1,merge,grok-4-20,,flagship,,,Beta build of grok-4-20 (already in registry at 2026-02-17); preview and GA are one release.
+grok-4-20-beta-0309-reasoning,merge,grok-4-20,,flagship,,,Dated beta snapshot plus mode variant of grok-4-20; log as update event.
+grok-4-20-multi-agent,merge,grok-4-20,,flagship,,,"Multi-agent mode of grok-4-20; mode attribute, not a new release."
+grok-4-1-fast-reasoning,merge,grok-4-1-fast,,mid,,,Reasoning endpoint of grok-4-1-fast; same release.
+grok-4-3,keep,,2026-04-17,flagship,Grok 4.3,,"Distinct release, not a duplicate of grok-4. Beta went to SuperGrok and Premium+ on 2026-04-17 with no launch post (Epoch uses this date). API launch was 2026-04-30. Used first availability per the preview rule."
+gpt-6-sol-max,merge,gpt-6-sol,,flagship,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+gpt-6-luna-max,merge,gpt-6-luna,,small,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+gpt-6-astra-max,merge,gpt-6-astra,,flagship,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+gpt-6-1-sol-max,merge,gpt-6-1-sol,,flagship,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+gpt-5-2-chat,merge,gpt-5-2,,flagship,,,"ChatGPT snapshot alias (GPT-5.2 Instant), which shipped with GPT-5.2 on 2025-12-11. A Feb 2026 refresh is an update event at most."
+gpt-5-chat,merge,gpt-5,,flagship,,,ChatGPT snapshot alias of GPT-5; same release as gpt-5.
+gpt-5-3-chat,keep,,2026-03-03,flagship,GPT-5.3 Instant,,"Rename to GPT-5.3 Instant. Separately announced by OpenAI on 2026-03-03 (API string gpt-5.3-chat-latest), and there is no base GPT-5.3 row. Consistent with the existing gpt-5-5-instant row."
+glm-5-2-max,merge,glm-5-2,,flagship,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+glm-5-3-max,keep,,2026-08-14,flagship,GLM-5.3,false,"Rename to GLM-5.3 and drop the max suffix; registry has no base GLM-5.3 row. Launched 2026-08-14 China time (Aug 13 US) via Coding Plan and ZCode. Weights were held about two weeks for safety review, so open_weights was false at launch."
+gemini-2-5-pro,merge,gemini-2-5-pro-jun-2025,,flagship,,,"Duplicate of gemini-2-5-pro-jun-2025. The 06-24 date looks like a provider listing date, not a launch."
+gemini-2-5-flash,merge,gemini-2-5-flash-jun-2025,,mid,,,Duplicate of gemini-2-5-flash-jun-2025 (GA 2025-06-17).
+gemini-2-0-flash,merge,gemini-2-0-flash-feb-2025,,mid,,,Exact duplicate of gemini-2-0-flash-feb-2025 (same date).
+claude-opus-5-5-max,merge,claude-opus-5-5,,flagship,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+claude-opus-5-max,merge,claude-opus-5,,flagship,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+claude-fable-5-1-max,merge,claude-fable-5-1,,flagship,,,Reasoning-effort (max) variant of the same weights; fold into base release as a mode attribute.
+step-2,drop,,,flagship,,,Out of window. Step-2 launched officially at WAIC in July 2024; 2025-01-15 is a tracker or listing date.
+step-1o-vision-32k-highres,drop,,,flagship,,,"LOW CONFIDENCE. Context and resolution SKU of Step-1o vision, no separate launch announcement found."
+qwen2-5-vl-72b,keep,,2025-01-26,flagship,,,Qwen2.5-VL family launch. Weights and blog went up 2025-01-26 US time; the repo changelog says 2025-01-28.
+qwen-plus,drop,,,mid,,,Rolling alias with no discrete launch event; snapshots under it are update events.
+hunyuan-turbo,drop,,,mid,,,Out of window. Hunyuan Turbo dates to 2024; superseded by Turbo S on 2025-02-27.
+hunyuan-turbos,keep,,2025-02-27,flagship,Hunyuan Turbo S,,"Hunyuan Turbo S, officially released 2025-02-27 on Tencent Cloud API."
+command-a-03,keep,,2025-03-13,flagship,,,"Cohere Command A (command-a-03-2025). Date from memory, not re-searched today."
+gemma-3n-e4b,keep,,,small,,,"Date is right: Gemma 3n preview was announced 2025-05-20 at I/O. Class set to small (on-device, 4B effective), matching the gemma-3-4b row."
+gemini-2-5-flash-lite,keep,,2025-06-17,small,,,"Preview launched 2025-06-17 alongside 2.5 Flash and Pro GA. Date from memory, not re-searched today."
+minimax-m1,keep,,2025-06-16,flagship,,,"MiniMax-M1 open-weight launch. Date from memory, not re-searched today."
+longcat-flash-chat,keep,,2025-09-01,mid,,,Released and open-sourced 2025-09-01 (some trackers say 08-29). Confirm Meituan is on your versioned frontier-vendor list.
+qwen3-next-80b-a3b,keep,,2025-09-11,flagship,,,Weights on Hugging Face 2025-09-11; announcement coverage 09-12 China time.
+gemini-2-5-flash-preview-09,merge,gemini-2-5-flash-sep-2025,,mid,,,Duplicate of gemini-2-5-flash-sep-2025 (2025-09-25).
+qwen3-vl-235b-a22b,keep,,2025-09-23,flagship,,,"Qwen3-VL launch. Date from memory, not re-searched today."
+gemini-2-5-flash-lite-preview-09-2025-no,keep,,2025-09-25,small,Gemini 2.5 Flash-Lite (Sep 2025),,JUDGMENT CALL. Rename to Gemini 2.5 Flash-Lite (Sep 2025) and drop the no-thinking suffix. Announced as a capability update in the same 2025-09-25 post as the Flash Sep 2025 row you already keep. Drop it if you would rather treat it as an update event on gemini-2-5-flash-lite.
+ernie-5-0,keep,,2025-11-13,flagship,ERNIE 5.0,,Unveiled at Baidu World 2025-11-13 with the preview live on ERNIE Bot and Qianfan the same day. Official GA followed in January 2026 (update event).
+kimi-k2-thinking-turbo,keep,,2025-11-06,flagship,Kimi K2 Thinking,,"Rename to Kimi K2 Thinking; turbo is only the faster serving tier and there is no base K2 Thinking row. Date from memory, not re-searched today."
+dola-seed-2-0,keep,,2026-02-14,flagship,Doubao Seed 2.0,,"Doubao Seed 2.0 (Dola is the international Doubao brand, as named on Arena). Family launched 2026-02-14."
+qwen3-5-max,keep,,2026-03-20,flagship,Qwen3.5-Max,,"UNCERTAIN. Only found as Qwen3.5-Max-Preview: added to Arena 2026-03-19, announced 03-20, with release promised within two weeks. I could not confirm a GA or API date. If it never got an API string it fails your inclusion rule; verify before locking."
+gemma-4-31b,keep,,2026-04-02,flagship,,,"Gemma 4 family launch, same day as the gemma-4-26b-a4b row."
+dola-seed-2-0-pro,merge,dola-seed-2-0,,flagship,,,"Duplicate of dola-seed-2-0. Seed 2.0 Pro was the flagship tier of the 2026-02-14 launch, not a later release."
+qwen3-6-plus,keep,,2026-03-30,mid,,,Preview was live on OpenRouter as qwen3.6-plus-preview on 2026-03-30; official launch post 2026-04-02. Used first availability per the preview rule; keep 04-02 if you anchor to the launch post.
+ernie-5-1,keep,,2026-05-09,flagship,ERNIE 5.1,,"Official release 2026-05-09 on Qianfan and ERNIE Bot. An Arena-only preview appeared 2026-04-30, which is probably what the 04-29 date reflects."
+qwen3-6-max,keep,,2026-04-20,flagship,Qwen3.6-Max,,Exists only as Qwen3.6-Max-Preview. Released 2026-04-20 on Qwen Studio and Model Studio API; OpenRouter listed it 04-27.
+seed-2-1-pro,keep,,2026-06-23,flagship,,,Seed 2.1 officially released 2026-06-23 (FORCE conference). An Arena-only Seed-2.1-Pro-Preview appeared 2026-06-19.
+qwen3-8-27b,keep,,2026-08-14,flagship,,,"Open weights released 2026-08-14, one day after the Qwen3.8-Max weights."
+hy4,keep,,2026-08-28,flagship,Tencent Hy4,,"Shipped as Tencent Hy4 preview, released and open-sourced 2026-08-28. The later full Hy4 release is an update event."
+qwen3-8-flash-next,keep,,2026-08-26,mid,,,Open weights released 2026-08-26. Qwen3.8-Flash is the hosted production version of the same model; treat as one release.
+deepseek-v4-1-flash-max,keep,,2026-09-10,mid,DeepSeek-V4.1-Flash,,Rename to DeepSeek-V4.1-Flash and drop the max suffix; registry has no base row. API and open weights both went live 2026-09-10.
+llama-3-2-11b-vision,drop,,2024-09-25,flagship,,,Out of window. Llama 3.2 launched 2024-09-25; the Oct 2026 date is a provider listing artifact.
+llama-3-2-90b-vision,drop,,2024-09-25,flagship,,,Out of window. Llama 3.2 launched 2024-09-25; the Oct 2026 date is a provider listing artifact.
+code-llama-34b,drop,,2023-08-24,flagship,,,Out of window. Code Llama launched 2023-08-24; the Oct 2026 date is a provider listing artifact.
+code-llama-70b,drop,,2024-01-29,flagship,,,Out of window. Code Llama 70B launched 2024-01-29; the Oct 2026 date is a provider listing artifact.
+deepseek-r1,keep,,,flagship,,,
+qwen2-5-max,keep,,,flagship,,,"FLAG (from memory): I recall the launch as 2025-01-28 or 01-29, not 01-25."
+o3-mini,keep,,,small,,,
+gemini-2-0-flash-feb-2025,keep,,,mid,,,
+gemini-2-0-flash-lite,keep,,,small,,,
+claude-3-7-sonnet,keep,,,mid,,,
+gpt-4-5,keep,,,flagship,,,
+gemma-3-27b,keep,,,flagship,,,
+gemma-3-12b,keep,,,flagship,,,
+gemma-3-4b,keep,,,small,,,
+deepseek-v3-mar-2025,keep,,,flagship,,,
+grok-3,keep,,,flagship,,,"FLAG (not date-checked, from memory): Grok 3 launched to users 2025-02-17; 04-09 is the API date. Under the first-availability rule the sentiment window was February."
+grok-3-mini,keep,,,small,,,"FLAG (from memory): same as grok-3; consumer launch was 2025-02-17, 04-09 is the API date."
+gpt-4-1,keep,,,flagship,,,
+gpt-4-1-mini,keep,,,small,,,
+gpt-4-1-nano,keep,,,small,,,
+o3,keep,,,flagship,,,
+o4-mini,keep,,,small,,,
+qwen3-235b-a22b,keep,,,flagship,,,
+qwen3-32b,keep,,,flagship,,,
+claude-opus-4,keep,,,flagship,,,
+claude-sonnet-4,keep,,,mid,,,
+deepseek-r1-may-2025,keep,,,flagship,,,
+gemini-2-5-pro-jun-2025,keep,,,flagship,,,FLAG (from memory): Gemini 2.5 Pro was first public as an experimental model on 2025-03-25. Under the preview rule that is the release and 06-05 is a snapshot update.
+gemini-2-5-flash-jun-2025,keep,,,mid,,,
+grok-4,keep,,,flagship,,,
+qwen3-coder-480b-a35b,keep,,,flagship,,,"FLAG (from memory): I recall the launch as 2025-07-22, not 07-31."
+glm-4-5,keep,,,flagship,,,"FLAG (from memory): I recall the launch as 2025-07-28, not 08-03."
+claude-opus-4-1,keep,,,flagship,,,
+gpt-oss-120b,keep,,,flagship,,,
+gpt-oss-20b,keep,,,flagship,,,
+gpt-5,keep,,,flagship,,,
+gpt-5-mini,keep,,,small,,,
+gpt-5-nano,keep,,,small,,,
+deepseek-v3-1,keep,,,flagship,,,
+grok-code-fast-1,keep,,,mid,,,
+grok-4-fast,keep,,,mid,,,
+deepseek-v3-1-terminus,keep,,,flagship,,,
+qwen3-max,keep,,,flagship,,,
+gemini-2-5-flash-sep-2025,keep,,,mid,,,
+claude-sonnet-4-5,keep,,,mid,,,
+deepseek-v3-2-exp,keep,,,flagship,,,
+glm-4-6,keep,,,flagship,,,
+claude-haiku-4-5,keep,,,small,,,
+minimax-m2,keep,,,flagship,,,
+gpt-5-1-codex,keep,,,flagship,,,
+gpt-5-1-codex-mini,keep,,,small,,,
+gpt-5-1,keep,,,flagship,,,
+grok-4-1,keep,,,flagship,,,
+gemini-3-pro,keep,,,flagship,,,
+grok-4-1-fast,keep,,,mid,,,
+claude-opus-4-5,keep,,,flagship,,,
+deepseek-v3-2,keep,,,flagship,,,
+gpt-5-2,keep,,,flagship,,,
+gemini-3-flash,keep,,,mid,,,
+gpt-5-2-codex,keep,,,flagship,,,
+glm-4-7,keep,,,flagship,,,
+minimax-m2-1,keep,,,flagship,,,
+kimi-k2-5,keep,,,flagship,,,
+claude-opus-4-6,keep,,,flagship,,,
+gpt-5-3-codex,keep,,,flagship,,,
+glm-5,keep,,,flagship,,,
+minimax-m2-5,keep,,,flagship,,,
+qwen3-5-397b-a17b,keep,,,flagship,,,
+claude-sonnet-4-6,keep,,,mid,,,
+grok-4-20,keep,,,flagship,,,
+gemini-3-1-pro,keep,,,flagship,,,
+gemini-3-1-flash-lite,keep,,,small,,,
+gpt-5-4,keep,,,flagship,,,
+gpt-5-4-mini,keep,,,small,,,
+gpt-5-4-nano,keep,,,small,,,
+minimax-m2-7,keep,,,flagship,,,
+gemma-4-26b-a4b,keep,,,flagship,,,
+glm-5-1,keep,,,flagship,,,
+muse-spark,keep,,,flagship,,,
+claude-opus-4-7,keep,,,flagship,,,
+kimi-k2-6,keep,,,flagship,,,
+gpt-5-5,keep,,,flagship,,,
+mimo-v2-5-pro,keep,,,flagship,,,
+deepseek-v4-flash,keep,,,mid,,,
+deepseek-v4-pro,keep,,,flagship,,,
+gpt-5-5-instant,keep,,,flagship,,,
+gemini-3-5-flash,keep,,,mid,,,
+qwen3-7-max,keep,,,flagship,,,
+claude-opus-4-8,keep,,,flagship,,,
+grok-build-0-1,keep,,,flagship,,,
+minimax-m3,keep,,,flagship,,,
+claude-fable-5,keep,,,flagship,,,
+glm-5-2,keep,,,flagship,,,
+claude-sonnet-5,keep,,,mid,,,
+grok-4-5,keep,,,flagship,,,
+gpt-5-6-luna,keep,,,small,,,
+gpt-5-6-sol,keep,,,flagship,,,
+gpt-5-6-terra,keep,,,mid,,,
+muse-spark-1-1,keep,,,flagship,,,
+kimi-k3,keep,,,flagship,,,
+gemini-3-5-flash-lite,keep,,,small,,,
+gemini-3-6-flash,keep,,,mid,,,
+claude-opus-5,keep,,,flagship,,,
+qwen-3-8-max,keep,,,flagship,,,"Verified today: official launch 2026-08-03 China time (Aug 2 US). A Max-Preview was usable via Qoder from 2026-07-19, so the preview rule would move this to 07-19."
+muse-spark-1-2,keep,,,flagship,,,
+muse-glimmer,keep,,,flagship,,,
+grok-4-6,keep,,,flagship,,,
+gemini-3-7-flash,keep,,,mid,,,
+glm-5-3-flash,keep,,,mid,,,
+claude-fable-5-1,keep,,,flagship,,,
+qwen3-8-max-0902,keep,,,flagship,,,FLAG: dated snapshot of Qwen3.8-Max. Keep as its own release only if Alibaba announced it as a capability change; otherwise log as an update event on qwen-3-8-max.
+gemini-3-8-flash,keep,,,mid,,,
+muse-spark-1-3,keep,,,flagship,,,
+gpt-6-astra,keep,,,flagship,,,
+grok-4-7,keep,,,flagship,,,
+mimo-v2-6-pro,keep,,,flagship,,,
+claude-opus-5-5,keep,,,flagship,,,
+gpt-6-luna,keep,,,small,,,
+gpt-6-sol,keep,,,flagship,,,
+claude-sonnet-5-5,keep,,,mid,,,
+gpt-6-1-sol,keep,,,flagship,,,
+claude-haiku-5-5,keep,,,small,,,
+muse-wonder,keep,,,flagship,,,
+gemini-4-argon,keep,,,flagship,,,
+muse-spark-open,keep,,,flagship,,,
+kimi-k3-1-pro,keep,,,flagship,,,
+gpt-6-1-terra,keep,,,mid,,,
+claude-fable-5-2,keep,,,flagship,,,
+muse-ember,keep,,,small,,,
+gemini-4-carbon,keep,,,flagship,,,
+gemini-4-hydrogen,keep,,,flagship,,,
+qwen4-max,keep,,,flagship,,,
+gpt-6-2-astra,keep,,,flagship,,,
+gpt-6-2-sol,keep,,,flagship,,,
+gemini-4-neon,keep,,,flagship,,,
+muse-ember-1-1,keep,,,small,,,

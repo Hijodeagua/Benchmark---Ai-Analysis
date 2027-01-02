@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "changes.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "date", "previous_date", "generated_at", "new_models", "tier_changes",
+               "price_changes", "new_leaders", "sources_failed", "counts"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "previous_date": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "generated_at": {"type": "string"},
+    "new_models": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+      "required": ["model_id", "name", "lab", "domains"],
+      "properties": {"model_id": {"type": "string"}, "name": {"type": "string"}, "lab": {"type": "string"},
+                     "domains": {"type": "array", "items": {"type": "string"}}}}},
+    "tier_changes": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+      "required": ["domain", "model_id", "name", "from", "to"],
+      "properties": {"domain": {"type": "string"}, "model_id": {"type": "string"}, "name": {"type": "string"},
+                     "from": {"type": "integer", "minimum": 1, "maximum": 4}, "to": {"type": "integer", "minimum": 1, "maximum": 4}}}},
+    "price_changes": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+      "required": ["model_id", "name", "source", "field", "from", "to", "pct"],
+      "properties": {"model_id": {"type": "string"}, "name": {"type": "string"}, "source": {"enum": ["aa", "openrouter"]},
+                     "field": {"enum": ["input", "output", "blended"]}, "from": {"type": "number"}, "to": {"type": "number"},
+                     "pct": {"type": "number"}}}},
+    "new_leaders": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+      "required": ["domain", "feed", "previous", "current"],
+      "properties": {"domain": {"type": "string"}, "feed": {"type": "string"},
+                     "previous": {"$ref": "#/$defs/ref"}, "current": {"$ref": "#/$defs/ref"}}}},
+    "sources_failed": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+      "required": ["source", "status", "message", "last_success"],
+      "properties": {"source": {"type": "string"}, "status": {"enum": ["failed", "skipped", "schema_changed"]},
+                     "message": {"type": "string"}, "last_success": {"type": ["string", "null"]}}}},
+    "counts": {"type": "object", "additionalProperties": {"type": "integer"},
+      "required": ["new_models", "tier_changes", "price_changes", "new_leaders", "sources_failed"]}
+  },
+  "$defs": {
+    "ref": {"type": ["object", "null"], "additionalProperties": false, "required": ["model_id", "name"],
+            "properties": {"model_id": {"type": "string"}, "name": {"type": "string"}}}
+  }
+}
