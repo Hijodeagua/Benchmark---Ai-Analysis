@@ -190,3 +190,20 @@ def test_overrides(arena, reg):
     assert not la.loc["alpha-2", "class_reviewed"]  # no override row: still unreviewed
     # Alpha 2 now owns the mini's Arena entries as variants.
     assert la.loc["alpha-2", "variants"] == 3
+
+
+def test_arena_ranks_by_launch_not_entry():
+    # Lab X has four effort variants of one model above model Y; Y is still second.
+    rows = pd.DataFrame({"launch_id": ["x", "x", "x", "x", "y"], "rating": [1500, 1499, 1498, 1497, 1400],
+                         "rating_lower": [1495, 1494, 1493, 1492, 1395], "rating_upper": [1505, 1504, 1503, 1502, 1405]})
+    b = O.arena_board(rows).set_index("launch_id")
+    assert b.loc["y", "rank"] == 2 and b.loc["y", "rank_ub"] == 2 and b.loc["x", "rank"] == 1
+
+
+def test_collect_helpers():
+    from study.collect import matches, to_text
+    assert to_text("<p>GPT-5 is <b>great</b></p><blockquote>quoted</blockquote>").startswith("GPT-5 is great")
+    L = {"keywords": ["deepseek-r1", "r1"], "require_any": ["deepseek"]}
+    assert matches("The R1 model from DeepSeek", L) == ["r1:1"]
+    assert matches("Formula R1 racing", L) == []
+    assert matches("r10 and br1", {"keywords": ["r1"]}) == []

@@ -10,23 +10,21 @@ from study.names import Registry, base_name, slug
 
 
 def arena_board(rows: pd.DataFrame) -> pd.DataFrame:
-    """Rank one leaderboard and collapse variants to one row per launch (best variant).
+    """Rank one leaderboard by launch, not by entry.
 
-    rank_ub is 1 + the number of entries whose lower bound is above this entry's
-    upper bound. Tier 1 = rank_ub of 1 (statistically tied for first).
+    Each launch keeps its best entry (highest rating; effort and thinking variants
+    count for their launch). Ranks and rank upper bounds are then computed among
+    launches, so one lab's many variants do not push other models down the list.
+    rank_ub = 1 + the number of other launches whose lower bound is above this
+    launch's upper bound. Tier 1 = rank_ub of 1 (statistically tied for first).
     """
-    r = rows.copy()
-    r["rank"] = r["rating"].rank(ascending=False, method="min").astype(int)
-    lowers = sorted(r["rating_lower"].tolist())
+    import bisect
+    best = rows.sort_values("rating", ascending=False).groupby("launch_id", as_index=False).first()
+    best["rank"] = best["rating"].rank(ascending=False, method="min").astype(int)
+    lowers = sorted(best["rating_lower"].tolist())
     n = len(lowers)
-
-    def ub(upper):
-        import bisect
-        return 1 + n - bisect.bisect_right(lowers, upper)
-    r["rank_ub"] = r["rating_upper"].map(ub)
-    r["score"] = r["rating"]
-    best = r.sort_values("rank").groupby("launch_id", as_index=False).first()
-    best["rank_ub"] = r.groupby("launch_id")["rank_ub"].min().reindex(best["launch_id"]).values
+    best["rank_ub"] = best["rating_upper"].map(lambda u: 1 + n - bisect.bisect_right(lowers, u))
+    best["score"] = best["rating"]
     best["tier"] = [tier(u == 1, k) for u, k in zip(best["rank_ub"], best["rank"])]
     return best[["launch_id", "score", "rank", "rank_ub", "tier"]]
 
